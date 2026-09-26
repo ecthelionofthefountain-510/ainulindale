@@ -12,7 +12,6 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
-  interpolate,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -20,6 +19,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Sheet } from '@/components/sheet';
 import { CATEGORIES, TOTAL_WORKS, Work, WORKS } from '@/data/works';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
@@ -29,7 +29,6 @@ const INK = '#3a2c14';
 const INK_SOFT = '#7a6a45';
 const RUBRIC = '#8a3324'; // the red of an illuminated capital
 const GREEN = '#5f7a2e';
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 /** One spread = one part of the legendarium; a frontispiece opens the book. */
 interface Spread {
@@ -163,8 +162,7 @@ function PartSpread({ spread }: { spread: Spread }) {
 
 export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { readCount } = useReading();
-  const { height, width } = useWindowDimensions();
-  const panelH = height * PANEL_RATIO;
+  const { width } = useWindowDimensions();
 
   const [page, setPage] = useState(0);
   // The pager sits inside the leather padding, so it's narrower than the window;
@@ -175,24 +173,14 @@ export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () =
   const turn = useSharedValue(0);
   const startX = useSharedValue(0);
 
-  const slide = useSharedValue(1);
   useEffect(() => {
-    slide.value = withTiming(open ? 0 : 1, { duration: 400, easing: Easing.out(Easing.cubic) });
     if (!open) {
       setPage(0); // re-open to the title page next time
       turn.value = 0;
     }
-  }, [open, slide, turn]);
+  }, [open, turn]);
 
   const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: turn.value }] }));
-
-  const sheetStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateY: slide.value * (panelH + 80) },
-      { scale: interpolate(slide.value, [0, 1], [1, 0.92]) },
-    ],
-  }));
-  const backdropStyle = useAnimatedStyle(() => ({ opacity: (1 - slide.value) * 0.55 }));
 
   const pct = Math.round((readCount / TOTAL_WORKS) * 100);
   const spreads = useMemo<Spread[]>(
@@ -236,72 +224,81 @@ export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () =
   );
 
   return (
-    <View style={[StyleSheet.absoluteFill, { pointerEvents: open ? 'auto' : 'none' }]}>
-      <AnimatedPressable style={[styles.backdrop, backdropStyle]} onPress={onClose} accessibilityLabel="Close the book" />
-      <Animated.View style={[styles.sheet, { height: panelH }, sheetStyle]}>
-        <View style={styles.spine} />
-        <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel="Close">
-          <MaterialCommunityIcons name="close" size={18} color="#f2e6c8" />
-        </Pressable>
-
-        <GestureDetector gesture={pan}>
-          <View style={styles.pager} onLayout={(e) => setPagerW(e.nativeEvent.layout.width)}>
-            <Animated.View style={[styles.pagerRow, rowStyle]}>
-              <View style={[styles.spread, { width: pagerW }]}>
-                <Frontispiece pct={pct} onJump={goTo} />
-              </View>
-              {spreads.map((s) => (
-                <View key={s.key} style={[styles.spread, { width: pagerW }]}>
-                  <PartSpread spread={s} />
-                </View>
-              ))}
-            </Animated.View>
-            {/* The stacked fore-edges of the pages on each side of the open book. */}
-            <View pointerEvents="none" style={styles.edgeStackL}>
-              <LinearGradient
-                colors={['rgba(120,92,50,0.4)', 'rgba(120,92,50,0)']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={StyleSheet.absoluteFill}
-              />
-            </View>
-            <View pointerEvents="none" style={styles.edgeStackR}>
-              <LinearGradient
-                colors={['rgba(120,92,50,0)', 'rgba(120,92,50,0.4)']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={StyleSheet.absoluteFill}
-              />
-            </View>
-          </View>
-        </GestureDetector>
-        <View pointerEvents="none" style={styles.ribbon} />
-
-        <View style={styles.footer}>
-          <Pressable
-            onPress={() => goTo(page - 1)}
-            disabled={page === 0}
-            style={styles.chevron}
-            accessibilityRole="button"
-            accessibilityLabel="Previous page">
-            <MaterialCommunityIcons name="chevron-left" size={22} color={page === 0 ? '#c8b090' : INK} />
-          </Pressable>
-          <View style={styles.dots}>
-            {Array.from({ length: pageCount }).map((_, i) => (
-              <View key={i} style={[styles.dot, i === page && styles.dotActive]} />
-            ))}
-          </View>
-          <Pressable
-            onPress={() => goTo(page + 1)}
-            disabled={page === pageCount - 1}
-            style={styles.chevron}
-            accessibilityRole="button"
-            accessibilityLabel="Next page">
-            <MaterialCommunityIcons name="chevron-right" size={22} color={page === pageCount - 1 ? '#c8b090' : INK} />
-          </Pressable>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      closeLabel="Close the book"
+      heightRatio={PANEL_RATIO}
+      dim={0.55}
+      duration={400}
+      shrink
+      style={styles.sheet}
+      header={
+        <View style={styles.spineGrab}>
+          <View style={styles.spine} />
         </View>
-      </Animated.View>
-    </View>
+      }>
+      <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel="Close">
+        <MaterialCommunityIcons name="close" size={18} color="#f2e6c8" />
+      </Pressable>
+
+      <GestureDetector gesture={pan}>
+        <View style={styles.pager} onLayout={(e) => setPagerW(e.nativeEvent.layout.width)}>
+          <Animated.View style={[styles.pagerRow, rowStyle]}>
+            <View style={[styles.spread, { width: pagerW }]}>
+              <Frontispiece pct={pct} onJump={goTo} />
+            </View>
+            {spreads.map((s) => (
+              <View key={s.key} style={[styles.spread, { width: pagerW }]}>
+                <PartSpread spread={s} />
+              </View>
+            ))}
+          </Animated.View>
+          {/* The stacked fore-edges of the pages on each side of the open book. */}
+          <View pointerEvents="none" style={styles.edgeStackL}>
+            <LinearGradient
+              colors={['rgba(120,92,50,0.4)', 'rgba(120,92,50,0)']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </View>
+          <View pointerEvents="none" style={styles.edgeStackR}>
+            <LinearGradient
+              colors={['rgba(120,92,50,0)', 'rgba(120,92,50,0.4)']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </View>
+        </View>
+      </GestureDetector>
+      <View pointerEvents="none" style={styles.ribbon} />
+
+      <View style={styles.footer}>
+        <Pressable
+          onPress={() => goTo(page - 1)}
+          disabled={page === 0}
+          style={styles.chevron}
+          accessibilityRole="button"
+          accessibilityLabel="Previous page">
+          <MaterialCommunityIcons name="chevron-left" size={22} color={page === 0 ? '#c8b090' : INK} />
+        </Pressable>
+        <View style={styles.dots}>
+          {Array.from({ length: pageCount }).map((_, i) => (
+            <View key={i} style={[styles.dot, i === page && styles.dotActive]} />
+          ))}
+        </View>
+        <Pressable
+          onPress={() => goTo(page + 1)}
+          disabled={page === pageCount - 1}
+          style={styles.chevron}
+          accessibilityRole="button"
+          accessibilityLabel="Next page">
+          <MaterialCommunityIcons name="chevron-right" size={22} color={page === pageCount - 1 ? '#c8b090' : INK} />
+        </Pressable>
+      </View>
+    </Sheet>
   );
 }
 
@@ -311,12 +308,7 @@ function roman(n: number) {
 }
 
 const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000' },
   sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     backgroundColor: '#3f2a15', // leather binding
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
@@ -326,7 +318,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#25170a',
   },
-  spine: { width: 46, height: 4, borderRadius: 3, backgroundColor: '#6b4a24', alignSelf: 'center', marginBottom: 8 },
+  // A taller grab area around the spine so it's easy to drag the book down.
+  spineGrab: { marginTop: -10, paddingTop: 10, paddingBottom: 8 },
+  spine: { width: 46, height: 4, borderRadius: 3, backgroundColor: '#6b4a24', alignSelf: 'center' },
   close: {
     position: 'absolute',
     top: 12,

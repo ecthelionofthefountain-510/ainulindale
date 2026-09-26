@@ -1,15 +1,15 @@
 /**
  * The Shire — Bag End as a living room you stand inside. Tilt to look around;
  * the hearth breathes and dust drifts in the window light. Tap the bookshelf to
- * open your reading log; the window, hearth and chair are where lore, trials and
- * your journey will live — "soon" for now, so the pattern reads across the app.
+ * open your reading log. The window and hearth point the way to Rivendell's lore
+ * and Mordor's trials; the chair (your journey) is still "soon".
  */
 import { useCallback, useState } from 'react';
 
 import { BookshelfPanel } from '@/components/bookshelf-panel';
 import { Embers } from '@/components/embers';
 import { HearthGlow } from '@/components/scene/hearth-glow';
-import { SceneToast } from '@/components/scene/scene-toast';
+import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 import { WindowBreeze } from '@/components/scene/window-breeze';
 
@@ -17,16 +17,16 @@ const BAG_END = require('../../assets/scenes/bag-end.jpg');
 
 export default function ShireScene() {
   const [panelOpen, setPanelOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
 
-  const say = useCallback((text: string) => setToast(text), []);
+  const say = useCallback((text: string) => setToast({ text, at: Date.now() }), []);
 
   // Coordinates tuned to the real Bag End art: shelves left, round window upper
   // right (a touch lower/centred), stone hearth lower left, armchair centre-right.
   const hotspots: Hotspot[] = [
     { id: 'bookshelf', x: 0.02, y: 0.13, w: 0.38, h: 0.39, label: 'The bookshelf', onPress: () => setPanelOpen(true) },
-    { id: 'window', x: 0.54, y: 0.24, w: 0.42, h: 0.26, label: 'The round window', onPress: () => say('The window · the lore of Rivendell, soon') },
-    { id: 'hearth', x: 0.0, y: 0.53, w: 0.28, h: 0.29, label: 'The hearth', onPress: () => say('The hearth · the trials of Mordor, soon') },
+    { id: 'window', x: 0.54, y: 0.24, w: 0.42, h: 0.26, label: 'The round window', onPress: () => say('Far east past the window, Rivendell keeps the lore of Arda') },
+    { id: 'hearth', x: 0.0, y: 0.53, w: 0.28, h: 0.29, label: 'The hearth', onPress: () => say('The fire in the hearth — its kin burns in Mordor, where the trials wait') },
     { id: 'chair', x: 0.42, y: 0.52, w: 0.55, h: 0.36, label: 'The reading chair', onPress: () => say('The reading chair · your journey, soon') },
   ];
 
@@ -46,7 +46,7 @@ export default function ShireScene() {
           <Embers count={10} color="rgba(255,238,200,0.5)" />
         </SceneOverlay>
       }>
-      <SceneToast text={toast} onDone={() => setToast(null)} />
+      <SceneToast toast={toast} onDone={() => setToast(null)} />
       <BookshelfPanel open={panelOpen} onClose={() => setPanelOpen(false)} />
     </SceneView>
   );

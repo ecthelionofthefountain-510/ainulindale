@@ -14,7 +14,7 @@ import { AchievementsPanel } from '@/components/achievements-panel';
 import { ArchivesPanel } from '@/components/archives-panel';
 import { Embers } from '@/components/embers';
 import { HearthGlow } from '@/components/scene/hearth-glow';
-import { SceneToast } from '@/components/scene/scene-toast';
+import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 
 const MINAS_TIRITH = require('../../assets/scenes/minas-tirith.jpg');
@@ -22,8 +22,8 @@ const MINAS_TIRITH = require('../../assets/scenes/minas-tirith.jpg');
 export default function MinasTirithScene() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [archivesOpen, setArchivesOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  const say = useCallback((text: string) => setToast(text), []);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const say = useCallback((text: string) => setToast({ text, at: Date.now() }), []);
 
   // Tuned to the real art: the Hall of the Kings entrance is centre, the Tower of
   // Ecthelion rises upper-centre, the White Tree stands in the fountain lower-left.
@@ -48,7 +48,7 @@ export default function MinasTirithScene() {
           <Embers count={10} color="rgba(240,244,255,0.7)" />
         </SceneOverlay>
       }>
-      <SceneToast text={toast} onDone={() => setToast(null)} />
+      <SceneToast toast={toast} onDone={() => setToast(null)} />
       <AchievementsPanel open={panelOpen} onClose={() => setPanelOpen(false)} />
       <ArchivesPanel open={archivesOpen} onClose={() => setArchivesOpen(false)} />
     </SceneView>

@@ -12,7 +12,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Embers } from '@/components/embers';
 import { HearthGlow } from '@/components/scene/hearth-glow';
-import { SceneToast } from '@/components/scene/scene-toast';
+import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 import { TrialPanel } from '@/components/trial-panel';
 
@@ -20,8 +20,8 @@ const MORDOR = require('../../assets/scenes/mordor.jpg');
 
 export default function MordorScene() {
   const [panelOpen, setPanelOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  const say = useCallback((text: string) => setToast(text), []);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const say = useCallback((text: string) => setToast({ text, at: Date.now() }), []);
 
   // Tuned to the real art: the forge-lit iron gate fills the centre, the wall
   // torch is on the left, the dark tower stands in the archway upper-right.
@@ -47,7 +47,7 @@ export default function MordorScene() {
           <Embers count={22} color="#ff6a3f" />
         </SceneOverlay>
       }>
-      <SceneToast text={toast} onDone={() => setToast(null)} />
+      <SceneToast toast={toast} onDone={() => setToast(null)} />
       <TrialPanel open={panelOpen} onClose={() => setPanelOpen(false)} />
     </SceneView>
   );

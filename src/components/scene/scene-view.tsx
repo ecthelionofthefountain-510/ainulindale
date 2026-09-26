@@ -12,7 +12,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ReactNode, useCallback, useEffect } from 'react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, {
@@ -25,6 +25,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { useBackGuard } from '@/hooks/use-back-guard';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion, RegionKey } from '@/theme/regions';
 
@@ -84,12 +85,20 @@ export function SceneView({
   // Leaving flies back out: the room pulls away and fades into a whoosh, then the
   // map takes over (and pulls back to the chart from this same place).
   const exit = useSharedValue(0);
-  const goBack = useCallback(() => router.back(), [router]);
+  const [leaving, setLeaving] = useState(false);
+  // Opened straight from a link there's no map beneath to go back to — go to it.
+  const goBack = useCallback(() => (router.canGoBack() ? router.back() : router.replace('/')), [router]);
   const leave = () => {
+    if (leaving) return;
+    setLeaving(true);
     exit.value = withTiming(1, { duration: 360, easing: Easing.in(Easing.cubic) }, (done) => {
       if (done) runOnJS(goBack)();
     });
   };
+
+  // The system back gesture flies out the same way as "the map" (an open sheet
+  // registers its own guard on top, so back closes that first).
+  useBackGuard(!leaving, leave);
 
   // Fly in and land: the room arrives from far out with a forward pitch, then
   // decelerates level to rest. Opacity is never gated on enter (the navigator

@@ -6,98 +6,86 @@
  * person or a union A ⚭ B), a 'fork' (a house splitting in two) and a 'reunion'
  * (a highlighted culminating figure or joining).
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { LINEAGES } from '@/data/lineages';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
 const t = getRegion('rivendell');
-const PANEL_RATIO = 0.86;
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const SHEET = regionSheetStyle(t, '#12282d');
 
 export function LineagePanel({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { height } = useWindowDimensions();
-  const panelH = height * PANEL_RATIO;
-  const progress = useSharedValue(1);
   const [houseId, setHouseId] = useState<string>(LINEAGES[0].id);
   const house = LINEAGES.find((l) => l.id === houseId) ?? LINEAGES[0];
 
-  useEffect(() => {
-    progress.value = withTiming(open ? 0 : 1, { duration: 380, easing: Easing.out(Easing.cubic) });
-  }, [open, progress]);
-
-  const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: progress.value * (panelH + 80) }] }));
-  const backdropStyle = useAnimatedStyle(() => ({ opacity: (1 - progress.value) * 0.5 }));
-
   return (
-    <View style={[StyleSheet.absoluteFill, { pointerEvents: open ? 'auto' : 'none' }]}>
-      <AnimatedPressable style={[styles.backdrop, backdropStyle]} onPress={onClose} accessibilityLabel="Close the houses" />
-      <Animated.View style={[styles.sheet, { height: panelH }, sheetStyle]}>
-        <View style={styles.grip} />
-        <View style={styles.head}>
-          <View style={styles.headText}>
-            <Text style={styles.title}>The Houses</Text>
-            <Text style={styles.tagline}>Lineages of Middle-earth · {LINEAGES.length} houses</Text>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      closeLabel="Close the houses"
+      heightRatio={0.86}
+      style={SHEET}
+      header={
+        <SheetHeader
+          theme={t}
+          title="The Houses"
+          tagline={<>Lineages of Middle-earth · {LINEAGES.length} houses</>}
+          onClose={onClose}
+          spacing={4}
+        />
+      }>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chipRow}
+        style={styles.chipScroll}>
+        {LINEAGES.map((l) => {
+          const active = l.id === house.id;
+          return (
+            <Pressable
+              key={l.id}
+              onPress={() => setHouseId(l.id)}
+              style={[styles.chip, active && styles.chipActive]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={l.title}>
+              <Text style={[styles.chipText, active && styles.chipTextActive]}>{l.chip}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      <ScrollView style={styles.list} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <Text style={styles.lede}>{house.title}</Text>
+        <Text style={styles.sub}>{house.subtitle}</Text>
+
+        {house.nodes.map((node, i) => (
+          <View key={i} style={styles.group}>
+            {i > 0 ? <Descent /> : null}
+
+            {node.kind === 'fork' ? (
+              <>
+                <PersonCard names={node.heading} note={node.note} tone="fork" />
+                <View style={styles.branches}>
+                  <BranchCard person={node.left} />
+                  <BranchCard person={node.right} />
+                </View>
+              </>
+            ) : (
+              <PersonCard
+                names={node.names}
+                epithet={node.epithet}
+                note={node.note}
+                tone={node.kind === 'reunion' ? 'reunion' : 'line'}
+              />
+            )}
           </View>
-          <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel="Close">
-            <MaterialCommunityIcons name="close" size={20} color={t.accent} />
-          </Pressable>
-        </View>
-
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipRow}
-          style={styles.chipScroll}>
-          {LINEAGES.map((l) => {
-            const active = l.id === house.id;
-            return (
-              <Pressable
-                key={l.id}
-                onPress={() => setHouseId(l.id)}
-                style={[styles.chip, active && styles.chipActive]}
-                accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={l.title}>
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{l.chip}</Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-
-        <ScrollView style={styles.list} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-          <Text style={styles.lede}>{house.title}</Text>
-          <Text style={styles.sub}>{house.subtitle}</Text>
-
-          {house.nodes.map((node, i) => (
-            <View key={i} style={styles.group}>
-              {i > 0 ? <Descent /> : null}
-
-              {node.kind === 'fork' ? (
-                <>
-                  <PersonCard names={node.heading} note={node.note} tone="fork" />
-                  <View style={styles.branches}>
-                    <BranchCard person={node.left} />
-                    <BranchCard person={node.right} />
-                  </View>
-                </>
-              ) : (
-                <PersonCard
-                  names={node.names}
-                  epithet={node.epithet}
-                  note={node.note}
-                  tone={node.kind === 'reunion' ? 'reunion' : 'line'}
-                />
-              )}
-            </View>
-          ))}
-        </ScrollView>
-      </Animated.View>
-    </View>
+        ))}
+      </ScrollView>
+    </Sheet>
   );
 }
 
@@ -143,33 +131,6 @@ function BranchCard({ person }: { person: { names: string; epithet?: string; not
 }
 
 const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000' },
-  sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#12282d',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    paddingHorizontal: 18,
-    paddingTop: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: t.border,
-  },
-  grip: { width: 40, height: 4, borderRadius: 3, backgroundColor: t.border, alignSelf: 'center', marginBottom: 10 },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
-  headText: { flex: 1 },
-  title: { fontFamily: AppFonts.display, fontSize: 28, color: t.accent },
-  tagline: { fontFamily: AppFonts.bodyItalic, fontSize: 13, color: t.textMuted, marginTop: -2 },
-  close: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: t.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 
   chipScroll: { flexGrow: 0, marginTop: 6, marginBottom: 2 },
   chipRow: { gap: 7, paddingVertical: 4, paddingRight: 8 },

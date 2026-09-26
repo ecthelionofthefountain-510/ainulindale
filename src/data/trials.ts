@@ -1,6 +1,6 @@
 /**
  * Trials of Mordor — the quiz bank. Each question has four answers and the index
- * of the true one. A starting set of lore trials, easy to grow (and later to
+ * of the true one (as written; `dealTrials` shuffles them for play). A starting set of lore trials, easy to grow (and later to
  * tier by difficulty as the "descent" deepens).
  */
 
@@ -49,3 +49,24 @@ export const TRIALS: Trial[] = [
     answer: 1,
   },
 ];
+
+function shuffle<T>(items: readonly T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** The trials in a random order, each with its answers shuffled (and `answer` re-pointed). */
+export function dealTrials(): Trial[] {
+  return shuffle(TRIALS).map((trial) => {
+    const order = shuffle([0, 1, 2, 3]);
+    return {
+      ...trial,
+      options: order.map((i) => trial.options[i]) as Trial['options'],
+      answer: order.indexOf(trial.answer),
+    };
+  });
+}

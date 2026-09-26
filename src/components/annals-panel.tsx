@@ -5,87 +5,72 @@
  * and event nodes threaded down through the Ages of the World. The lineages of
  * the Houses live apart, on the reading desk — see the LineagePanel.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { ANNALS } from '@/data/annals';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
 const t = getRegion('rivendell');
-const PANEL_RATIO = 0.86;
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const SHEET = regionSheetStyle(t, '#12282d');
 const EVENT_COUNT = ANNALS.reduce((n, era) => n + era.events.length, 0);
 
 export function AnnalsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { height } = useWindowDimensions();
-  const panelH = height * PANEL_RATIO;
-  const progress = useSharedValue(1);
-
-  useEffect(() => {
-    progress.value = withTiming(open ? 0 : 1, { duration: 380, easing: Easing.out(Easing.cubic) });
-  }, [open, progress]);
-
-  const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: progress.value * (panelH + 80) }] }));
-  const backdropStyle = useAnimatedStyle(() => ({ opacity: (1 - progress.value) * 0.5 }));
-
   return (
-    <View style={[StyleSheet.absoluteFill, { pointerEvents: open ? 'auto' : 'none' }]}>
-      <AnimatedPressable style={[styles.backdrop, backdropStyle]} onPress={onClose} accessibilityLabel="Close the annals" />
-      <Animated.View style={[styles.sheet, { height: panelH }, sheetStyle]}>
-        <View style={styles.grip} />
-        <View style={styles.head}>
-          <View style={styles.headText}>
-            <Text style={styles.title}>Annals of Arda</Text>
-            <Text style={styles.tagline}>The Ages of the World · {EVENT_COUNT} entries</Text>
-          </View>
-          <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel="Close">
-            <MaterialCommunityIcons name="close" size={20} color={t.accent} />
-          </Pressable>
-        </View>
-
-        <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-          {ANNALS.map((era, ei) => (
-            <View key={era.id}>
-              <View style={styles.row}>
-                <View style={styles.rail}>
-                  {ei > 0 ? <View style={styles.railLineTop} /> : null}
-                  <View style={styles.railLineBottom} />
-                  <View style={styles.eraNode} />
-                </View>
-                <View style={styles.eraHead}>
-                  <Text style={styles.eraName}>{era.name}</Text>
-                  <Text style={styles.eraSpan}>{era.span}</Text>
-                  <Text style={styles.eraNote}>{era.note}</Text>
-                </View>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      closeLabel="Close the annals"
+      heightRatio={0.86}
+      style={SHEET}
+      header={
+        <SheetHeader
+          theme={t}
+          title="Annals of Arda"
+          tagline={<>The Ages of the World · {EVENT_COUNT} entries</>}
+          onClose={onClose}
+        />
+      }>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {ANNALS.map((era, ei) => (
+          <View key={era.id}>
+            <View style={styles.row}>
+              <View style={styles.rail}>
+                {ei > 0 ? <View style={styles.railLineTop} /> : null}
+                <View style={styles.railLineBottom} />
+                <View style={styles.eraNode} />
               </View>
-
-              {era.events.map((ev, evi) => {
-                const last = ei === ANNALS.length - 1 && evi === era.events.length - 1;
-                return (
-                  <View key={`${era.id}-${evi}`} style={styles.row}>
-                    <View style={styles.rail}>
-                      <View style={styles.railLineTop} />
-                      {last ? null : <View style={styles.railLineBottom} />}
-                      <View style={styles.node} />
-                    </View>
-                    <View style={styles.event}>
-                      <View style={styles.yearChip}>
-                        <Text style={styles.yearText}>{ev.year}</Text>
-                      </View>
-                      <Text style={styles.eventTitle}>{ev.title}</Text>
-                      <Text style={styles.eventBody}>{ev.body}</Text>
-                    </View>
-                  </View>
-                );
-              })}
+              <View style={styles.eraHead}>
+                <Text style={styles.eraName}>{era.name}</Text>
+                <Text style={styles.eraSpan}>{era.span}</Text>
+                <Text style={styles.eraNote}>{era.note}</Text>
+              </View>
             </View>
-          ))}
-        </ScrollView>
-      </Animated.View>
-    </View>
+
+            {era.events.map((ev, evi) => {
+              const last = ei === ANNALS.length - 1 && evi === era.events.length - 1;
+              return (
+                <View key={`${era.id}-${evi}`} style={styles.row}>
+                  <View style={styles.rail}>
+                    <View style={styles.railLineTop} />
+                    {last ? null : <View style={styles.railLineBottom} />}
+                    <View style={styles.node} />
+                  </View>
+                  <View style={styles.event}>
+                    <View style={styles.yearChip}>
+                      <Text style={styles.yearText}>{ev.year}</Text>
+                    </View>
+                    <Text style={styles.eventTitle}>{ev.title}</Text>
+                    <Text style={styles.eventBody}>{ev.body}</Text>
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+        ))}
+      </ScrollView>
+    </Sheet>
   );
 }
 
@@ -94,33 +79,6 @@ const RAIL_CENTER = 16; // where the line/nodes sit within the gutter
 const NODE_TOP = 7; // vertical offset so nodes line up with the year/era heading
 
 const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000' },
-  sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#12282d',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    paddingHorizontal: 18,
-    paddingTop: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: t.border,
-  },
-  grip: { width: 40, height: 4, borderRadius: 3, backgroundColor: t.border, alignSelf: 'center', marginBottom: 10 },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
-  headText: { flex: 1 },
-  title: { fontFamily: AppFonts.display, fontSize: 28, color: t.accent },
-  tagline: { fontFamily: AppFonts.bodyItalic, fontSize: 13, color: t.textMuted, marginTop: -2 },
-  close: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: t.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 
   scroll: { paddingTop: 12, paddingBottom: 48 },
 
