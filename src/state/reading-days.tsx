@@ -10,12 +10,13 @@ import { AppState } from 'react-native';
 const STORAGE_KEY = 'arda.days.v1';
 
 const two = (n: number) => String(n).padStart(2, '0');
-const keyOf = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+/** The local calendar day, as "2026-12-30". */
+export const dayOf = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
 
 /** The calendar day `offset` days from `key`; safe across clock changes. */
 export function shiftDay(key: string, offset: number): string {
   const [y, m, d] = key.split('-').map(Number);
-  return keyOf(new Date(y, m - 1, d + offset));
+  return dayOf(new Date(y, m - 1, d + offset));
 }
 
 /** Days in a row ending at `key`, which counts as 0 if it was not read. */
@@ -53,7 +54,7 @@ const ReadingDaysContext = createContext<ReadingDaysState | null>(null);
 export function ReadingDaysProvider({ children }: { children: React.ReactNode }) {
   const [days, setDays] = useState<Set<string>>(new Set());
   const [ready, setReady] = useState(false);
-  const [today, setToday] = useState(() => keyOf(new Date()));
+  const [today, setToday] = useState(() => dayOf(new Date()));
 
   useEffect(() => {
     (async () => {
@@ -78,7 +79,7 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
 
   // The app may lie open past midnight, or be picked up again the next morning.
   useEffect(() => {
-    const refresh = () => setToday(keyOf(new Date()));
+    const refresh = () => setToday(dayOf(new Date()));
     const timer = setInterval(refresh, 30_000);
     const sub = AppState.addEventListener('change', refresh);
     return () => {
@@ -88,7 +89,7 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const toggleToday = useCallback(() => {
-    const now = keyOf(new Date());
+    const now = dayOf(new Date());
     setToday(now);
     setDays((prev) => {
       const next = new Set(prev);
@@ -98,7 +99,7 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const markToday = useCallback(() => {
-    const now = keyOf(new Date());
+    const now = dayOf(new Date());
     setToday(now);
     setDays((prev) => (prev.has(now) ? prev : new Set(prev).add(now)));
   }, []);
