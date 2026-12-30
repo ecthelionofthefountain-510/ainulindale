@@ -39,11 +39,11 @@ export function MapMarker({
   }, [pulse, breathe]);
 
   const ring = useAnimatedStyle(() => ({
-    opacity: interpolate(pulse.value, [0, 1], [0.4, 0]),
+    opacity: interpolate(pulse.value, [0, 1], [0.75, 0]),
     transform: [{ scale: interpolate(pulse.value, [0, 1], [0.5, 2.6]) }],
   }));
   const core = useAnimatedStyle(() => ({
-    opacity: interpolate(breathe.value, [0, 1], [0.4, 0.8]),
+    opacity: interpolate(breathe.value, [0, 1], [0.85, 1]),
     transform: [{ scale: interpolate(breathe.value, [0, 1], [0.85, 1.12]) }],
   }));
 
@@ -58,7 +58,7 @@ export function MapMarker({
         <Text style={styles.labelText}>{name}</Text>
       </View>
       <Animated.View style={[styles.markerRing, { borderColor: glow }, ring]} />
-      <Animated.View style={[styles.markerCore, { backgroundColor: glow, shadowColor: glow }, core]} />
+      <Animated.View style={[styles.markerCore, { backgroundColor: glow, boxShadow: `0 0 9px 3px ${glow}` }, core]} />
     </Pressable>
   );
 }
@@ -87,12 +87,11 @@ const styles = StyleSheet.create({
   },
   markerRing: { position: 'absolute', width: 24, height: 24, borderRadius: 12, borderWidth: 2 },
   markerCore: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    shadowOpacity: 0.95,
-    shadowRadius: 7,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 6,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    // A dark rim, or the paler glows are lost on the parchment.
+    borderWidth: 2,
+    borderColor: '#2a180b',
   },
 });
