@@ -45,7 +45,7 @@ export const ANNALS: AnnalEra[] = [
       {
         year: 'the Vision',
         title: 'The World is shown',
-        body: 'Ilúvatar unveils a vision of the World their Music has wrought — its seas and lands, and the coming of Elves and Men. It is shown only to the Dominion of Men, then taken away.',
+        body: 'Ilúvatar unveils a vision of the World their Music has wrought — its seas and lands, and the coming of Elves and Men. It is taken away before the end can be seen.',
       },
       {
         year: 'Eä',

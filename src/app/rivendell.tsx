@@ -1,7 +1,7 @@
 /**
  * Rivendell — the Last Homely House as a hall you stand inside. A great stained
  * window pours pale light over ivy and tall shelves; a chandelier of candles
- * glimmers overhead. Three objects answer: the shelves open the Compendium of
+ * glimmers overhead. Three objects answer: the shelves hold eight books of
  * lore, the stained window the Annals of Arda (the timeline), and the reading
  * desk unrolls the Houses — the genealogies of Middle-earth.
  *
