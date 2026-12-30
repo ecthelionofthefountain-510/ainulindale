@@ -3,15 +3,15 @@
  * of Middle-earth: the Shire in the northwest, Rivendell in the mountain valley,
  * Minas Tirith in the centre and Mordor's volcano to the southeast. Each place
  * bears a marker you tap to journey there; the marker coords are fractions of the
- * map image, tuned to where each place sits on it.
+ * map image, so they stay on their places however much of it a screen can show.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
@@ -34,22 +34,33 @@ const MIDDLE_EARTH = require('../../assets/middle-earth.webp');
 interface MarkerDef {
   region: RegionKey;
   route: string;
-  /** Fractional position on the chart (0..1). */
+  /** Position as fractions of the chart image (0..1). */
   x: number;
   y: number;
 }
 
 const MARKERS: MarkerDef[] = [
-  { region: 'shire', route: '/shire', x: 0.12, y: 0.25 },
-  { region: 'rivendell', route: '/rivendell', x: 0.42, y: 0.28 },
-  { region: 'minas-tirith', route: '/minas-tirith', x: 0.44, y: 0.57 },
-  { region: 'mordor', route: '/mordor', x: 0.8, y: 0.69 },
+  { region: 'shire', route: '/shire', x: 0.185, y: 0.25 },
+  { region: 'rivendell', route: '/rivendell', x: 0.435, y: 0.283 },
+  { region: 'minas-tirith', route: '/minas-tirith', x: 0.482, y: 0.622 },
+  { region: 'mordor', route: '/mordor', x: 0.835, y: 0.7 },
 ];
+
+const CHART_RATIO = 768 / 1376;
+
+/** The chart covers a tall screen, losing a little at the sides, and is shown whole on a wide one. */
+function chartRect(width: number, height: number) {
+  const w = Math.max(height * CHART_RATIO, width / height < 0.7 ? width : 0);
+  const h = w / CHART_RATIO;
+  return { left: (width - w) / 2, top: (height - h) / 2, width: w, height: h };
+}
 
 export default function MapScreen() {
   const router = useRouter();
   const { readCount } = useReading();
-  const { width, height } = useWindowDimensions();
+  const [{ width, height }, setBox] = useState({ width: 0, height: 0 });
+  const chart = chartRect(width || 1, height || 1);
+  const wide = chart.left > 0;
 
   // Tapping a place "dives" the chart toward it — zoom in on the marker and fade,
   // then travel there. Reset on return so the map is whole again.
@@ -68,8 +79,8 @@ export default function MapScreen() {
 
   const go = useCallback((route: string) => router.navigate(route as never), [router]);
   const enterPlace = (m: MarkerDef) => {
-    tx.value = m.x;
-    ty.value = m.y;
+    tx.value = (chart.left + m.x * chart.width) / width;
+    ty.value = (chart.top + m.y * chart.height) / height;
     // Accelerate the whole way in — a flight that gathers speed toward the place.
     dive.value = withTiming(1, { duration: 520, easing: Easing.in(Easing.cubic) }, (done) => {
       if (done) runOnJS(go)(m.route);
@@ -93,31 +104,38 @@ export default function MapScreen() {
   const flashStyle = useAnimatedStyle(() => ({ opacity: interpolate(dive.value, [0, 0.65, 1], [0, 0, 0.72]) }));
 
   return (
-    <View style={styles.root}>
+    <View
+      style={[styles.root, wide && styles.rootWide]}
+      onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       <StatusBar style="dark" animated />
 
       <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
-        <Image source={MIDDLE_EARTH} style={StyleSheet.absoluteFill} contentFit="cover" />
-        {MARKERS.map((m) => (
-          <MapMarker
-            key={m.region}
-            name={getRegion(m.region).name}
-            glow={getRegion(m.region).glow}
-            x={m.x}
-            y={m.y}
-            onEnter={() => enterPlace(m)}
-          />
-        ))}
+        {width > 0 ? (
+          <View style={[styles.chart, chart]}>
+            <Image source={MIDDLE_EARTH} style={StyleSheet.absoluteFill} contentFit="fill" />
+            {MARKERS.map((m) => (
+              <MapMarker
+                key={m.region}
+                name={getRegion(m.region).name}
+                glow={getRegion(m.region).glow}
+                x={m.x}
+                y={m.y}
+                onEnter={() => enterPlace(m)}
+              />
+            ))}
+          </View>
+        ) : null}
       </Animated.View>
 
-      <Vignette rgb="58,38,20" strength={0.4} />
-
-      <LinearGradient
-        colors={['rgba(244,235,212,0.92)', 'rgba(244,235,212,0.5)', 'rgba(244,235,212,0)']}
-        locations={[0, 0.6, 1]}
-        pointerEvents="none"
-        style={styles.headerScrim}
-      />
+      <View style={[styles.haze, wide && { left: chart.left, right: chart.left }]}>
+        <Vignette rgb="58,38,20" strength={0.4} />
+        <LinearGradient
+          colors={['rgba(244,235,212,0.92)', 'rgba(244,235,212,0.5)', 'rgba(244,235,212,0)']}
+          locations={[0, 0.6, 1]}
+          pointerEvents="none"
+          style={styles.headerScrim}
+        />
+      </View>
 
       <SafeAreaView edges={['top']} pointerEvents="box-none">
         <View style={styles.header} pointerEvents="box-none">
@@ -150,6 +168,9 @@ export default function MapScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#c9aa7c', overflow: 'hidden' },
+  rootWide: { backgroundColor: '#2a1c12' },
+  chart: { position: 'absolute' },
+  haze: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: '24%' },
   diveFlash: { backgroundColor: '#0a0e24' },
 

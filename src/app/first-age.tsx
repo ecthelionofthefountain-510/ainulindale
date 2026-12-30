@@ -97,17 +97,13 @@ export default function FirstAgeScreen() {
               style={styles.headerScrim}
             />
             {PLACES.map((p) => (
-              <View key={p.id} style={[styles.label, p.nameAbove && styles.labelAbove, { left: `${p.x * 100}%`, top: `${p.y * 100}%` }]}>
-                <Text style={styles.labelText}>{p.name}</Text>
-              </View>
-            ))}
-            {PLACES.map((p) => (
               <MapMarker
                 key={p.id}
                 name={p.name}
                 glow={p.glow}
                 x={p.x}
                 y={p.y}
+              nameAbove={p.nameAbove}
                 onEnter={() => {
                   setPlace(p);
                   setOpen(true);
@@ -212,19 +208,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'rgba(46,28,15,0.72)',
   },
-  // Centred just beneath the drawing it names; the marker above takes the touch.
-  label: { position: 'absolute', width: 120, marginLeft: -60, marginTop: 17, alignItems: 'center', pointerEvents: 'none' },
-  labelAbove: { marginTop: -36 },
-  labelText: {
-    fontFamily: AppFonts.displayMedium,
-    fontSize: 15,
-    lineHeight: 17,
-    color: '#2a180b',
-    paddingHorizontal: 6,
-    borderRadius: 8,
-    backgroundColor: 'rgba(226,200,156,0.78)',
-  },
-
   headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 118, pointerEvents: 'none' },
   header: { alignItems: 'center', paddingTop: 10, pointerEvents: 'none' },
   title: { fontFamily: AppFonts.displayItalic, fontSize: 34, color: '#3a2413', letterSpacing: 0.5 },
