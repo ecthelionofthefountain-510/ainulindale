@@ -8,6 +8,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { CLIMB_FLOORS } from '@/data/trials';
 import { RIVENDELL_MILE, ROAD_LENGTH } from '@/data/road';
 import { TOTAL_WORKS } from '@/data/works';
 import { FULL_BLOOM } from '@/data/white-tree';
@@ -29,6 +30,8 @@ interface Deeds {
   longest: number;
   /** Longest run of true answers in the trials. */
   answers: number;
+  /** Highest floor of the Dark Tower. */
+  tower: number;
   /** Pages read in the chair, and so miles walked. */
   pages: number;
   finished: HeroId[];
@@ -56,6 +59,8 @@ const ACHIEVEMENTS: Achievement[] = [
   { icon: 'tree', title: 'The White Tree Blooms', detail: `Read ${FULL_BLOOM} days in a row`, unlocked: ({ longest }) => longest >= FULL_BLOOM },
   { icon: 'candle', title: 'A Light in Dark Places', detail: 'Answer ten trials right in a row', unlocked: ({ answers }) => answers >= 10 },
   { icon: 'fire-circle', title: 'The Undying Flame', detail: `Answer ${FULL_FIRE} trials right in a row`, unlocked: ({ answers }) => answers >= FULL_FIRE },
+  { icon: 'eye', title: 'Under the Eye', detail: `Climb ${CLIMB_FLOORS / 2} floors of the Dark Tower`, unlocked: ({ tower }) => tower >= CLIMB_FLOORS / 2 },
+  { icon: 'chess-rook', title: 'The Topmost Tower', detail: `Climb all ${CLIMB_FLOORS} floors of the Dark Tower`, unlocked: ({ tower }) => tower >= CLIMB_FLOORS },
   { icon: 'star-four-points', title: 'Into the Elder Days', detail: 'Finish a tale of the First Age', unlocked: ({ finished }) => finished.length >= 1 },
   { icon: 'sword-cross', title: 'Day Shall Come Again', detail: 'Win a battle of the First Age', unlocked: ({ won }) => won.length >= 1 },
   { icon: 'fire', title: 'The Doom of the Noldor', detail: 'Finish the tales of Fëanor and Fingolfin', unlocked: ({ finished }) => includesAll(finished, ['feanor', 'fingolfin']) },
@@ -68,9 +73,9 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
   const { readCount } = useReading();
   const { longest } = useReadingDays();
   const { finished, won } = useTales();
-  const { longest: answers } = useTrials();
+  const { longest: answers, tower } = useTrials();
   const { pages } = useJournal();
-  const deeds: Deeds = { readCount, pages, longest, answers, finished, won };
+  const deeds: Deeds = { readCount, pages, longest, answers, tower, finished, won };
 
   const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 

@@ -1,12 +1,12 @@
 /**
  * How you have fared in the trials of Mordor, persisted locally: true answers in
- * a row (at any depth, from one sitting to the next) and the best round at each
- * depth. An answer counts the moment it is given, so leaving a trial saves nothing.
+ * a row (at any depth, from one sitting to the next), the best round at each
+ * depth, and the highest floor of the Dark Tower. The climb does not touch the row. An answer counts the moment it is given, so leaving a trial saves nothing.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-import { ROUND_LENGTH, TIERS } from '@/data/trials';
+import { CLIMB_FLOORS, ROUND_LENGTH, TIERS } from '@/data/trials';
 
 const STORAGE_KEY = 'arda.trials.v1';
 
@@ -20,13 +20,16 @@ interface TrialsRecord {
   right: number;
   /** Best score by tier id; a tier never finished is absent. */
   best: Record<string, number>;
+  /** Highest floor reached in the Dark Tower. */
+  tower: number;
 }
 
-const FRESH: TrialsRecord = { streak: 0, longest: 0, right: 0, best: {} };
+const FRESH: TrialsRecord = { streak: 0, longest: 0, right: 0, best: {}, tower: 0 };
 
 interface TrialsState extends TrialsRecord {
   recordAnswer: (right: boolean) => void;
   recordRound: (tierId: string, score: number) => void;
+  recordFloor: (floor: number) => void;
 }
 
 const TrialsContext = createContext<TrialsState | null>(null);
@@ -44,7 +47,7 @@ function sanitise(raw: unknown): TrialsRecord {
   }
   const streak = count(saved.streak);
   const longest = Math.max(streak, count(saved.longest));
-  return { streak, longest, right: Math.max(longest, count(saved.right)), best };
+  return { streak, longest, right: Math.max(longest, count(saved.right)), best, tower: Math.min(CLIMB_FLOORS, count(saved.tower)) };
 }
 
 export function TrialsProvider({ children }: { children: React.ReactNode }) {
@@ -80,9 +83,13 @@ export function TrialsProvider({ children }: { children: React.ReactNode }) {
     setRecord((r) => ({ ...r, best: { ...r.best, [tierId]: Math.max(r.best[tierId] ?? 0, score) } }));
   }, []);
 
+  const recordFloor = useCallback((floor: number) => {
+    setRecord((r) => (floor > r.tower ? { ...r, tower: floor } : r));
+  }, []);
+
   const value = useMemo<TrialsState>(
-    () => ({ ...record, recordAnswer, recordRound }),
-    [record, recordAnswer, recordRound],
+    () => ({ ...record, recordAnswer, recordRound, recordFloor }),
+    [record, recordAnswer, recordRound, recordFloor],
   );
 
   return <TrialsContext.Provider value={value}>{children}</TrialsContext.Provider>;

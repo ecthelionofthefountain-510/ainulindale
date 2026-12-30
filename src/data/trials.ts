@@ -408,13 +408,17 @@ export const TIERS: TrialTier[] = [
   { id: 'gate', name: 'The Iron Gate', level: 'Warm-up', trials: GATE },
   { id: 'easy', name: 'The Ash Road', level: 'Easy', trials: EASY },
   { id: 'medium', name: 'The Winding Stair', level: 'Medium', trials: MEDIUM },
-  { id: 'hard', name: 'The Dark Tower', level: 'Hard', trials: HARD },
+  { id: 'hard', name: 'Shelob’s Lair', level: 'Hard', trials: HARD },
   { id: 'very-hard', name: 'The Pits of Angband', level: 'Very hard', trials: VERY_HARD },
   { id: 'impossible', name: 'The Void', level: 'Impossible', trials: IMPOSSIBLE },
 ];
 
 /** The most questions asked in one sitting. */
 export const ROUND_LENGTH = 10;
+
+/** The Dark Tower's climb: so many floors to each tier, from the gate to the void. */
+const FLOORS_PER_TIER = 4;
+export const CLIMB_FLOORS = FLOORS_PER_TIER * TIERS.length;
 
 function shuffle<T>(items: readonly T[]): T[] {
   const out = [...items];
@@ -437,4 +441,16 @@ export function dealTrials(tier: TrialTier): Trial[] {
         answer: order.indexOf(trial.answer),
       };
     });
+}
+
+/** A question on the climb, with the name of the tier it came from. */
+export type ClimbTrial = Trial & { tier: string };
+
+/** One climb: a question for each floor, darkening as you rise. */
+export function dealClimb(): ClimbTrial[] {
+  return TIERS.flatMap((tier) =>
+    dealTrials(tier)
+      .slice(0, FLOORS_PER_TIER)
+      .map((trial) => ({ ...trial, tier: tier.name })),
+  );
 }
