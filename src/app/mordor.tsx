@@ -26,9 +26,9 @@ export default function MordorScene() {
   // Tuned to the real art: the forge-lit iron gate fills the centre, the wall
   // torch is on the left, the dark tower stands in the archway upper-right.
   const hotspots: Hotspot[] = [
-    { id: 'gate', x: 0.26, y: 0.5, w: 0.48, h: 0.36, label: 'The iron gate', onPress: () => setPanelOpen(true) },
-    { id: 'brazier', x: 0.02, y: 0.36, w: 0.24, h: 0.2, label: 'The torch', onPress: () => say('The brazier · your streak of trials, soon') },
-    { id: 'tower', x: 0.54, y: 0.07, w: 0.36, h: 0.36, label: 'The dark tower', onPress: () => setPanelOpen(true) },
+    { id: 'gate', x: 0.26, y: 0.5, w: 0.48, h: 0.36, name: 'The iron gate', detail: 'The Trial', onPress: () => setPanelOpen(true) },
+    { id: 'brazier', x: 0.02, y: 0.36, w: 0.24, h: 0.2, name: 'The torch', soon: true, onPress: () => say('The brazier · your streak of trials, soon') },
+    { id: 'tower', x: 0.62, y: 0.07, w: 0.36, h: 0.36, name: 'The dark tower', detail: 'The Trial', onPress: () => setPanelOpen(true) },
   ];
 
   return (

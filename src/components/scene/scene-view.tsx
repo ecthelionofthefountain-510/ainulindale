@@ -1,8 +1,8 @@
 /**
  * SceneView — the heart of the "living wallpaper" navigation. A region is a
  * place you stand inside: a full-bleed image (or placeholder art) with animated
- * light layers on top (a breathing hearth, drifting motes) and invisible
- * hotspots over objects that act as the buttons. No tab bar — you came here from
+ * light layers on top (a breathing hearth, drifting motes) and hotspots over
+ * objects that act as the buttons, each with a quiet caption. No tab bar — you came here from
  * the map, and "the map" chip takes you back. The image is held at a slight zoom
  * so real art has bleed at the edges; the "living" feel comes from the ambient
  * light overlays, not from tilting the phone.
@@ -33,14 +33,19 @@ import { getRegion, RegionKey } from '@/theme/regions';
 /** How much the world image is zoomed, leaving bleed room at the edges for real art. */
 const WORLD_SCALE = 1.08;
 
-/** A tappable region over an object in the scene. Coords are fractions of the screen. */
+/** A tappable region over an object in the scene. Coords are fractions of the stage. */
 export interface Hotspot {
   id: string;
   x: number;
   y: number;
   w: number;
   h: number;
-  label: string;
+  /** The object itself, e.g. "The great hall". */
+  name: string;
+  /** What it opens, in a few words. */
+  detail?: string;
+  /** Not built yet: the caption is dimmed and says so. */
+  soon?: boolean;
   onPress: () => void;
 }
 
@@ -126,20 +131,22 @@ export function SceneView({
     <View style={styles.root}>
       <StatusBar style="light" animated />
 
-      <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
-        {image ? (
-          <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" />
-        ) : (
-          placeholder ?? <PlaceholderArt region={region} />
-        )}
-        {hotspots.map((h) => (
-          <HotspotButton key={h.id} spec={h} accent={t.glow} />
-        ))}
-      </Animated.View>
+      <View style={styles.stage}>
+        <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
+          {image ? (
+            <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" />
+          ) : (
+            placeholder ?? <PlaceholderArt region={region} />
+          )}
+          {hotspots.map((h) => (
+            <HotspotButton key={h.id} spec={h} accent={t.glow} quiet={zoomed} />
+          ))}
+        </Animated.View>
 
-      {overlays}
+        {overlays}
 
-      <Vignette rgb="0,0,0" strength={0.34} />
+        <Vignette rgb="0,0,0" strength={0.34} />
+      </View>
 
       <SafeAreaView style={styles.chrome} edges={['top']} pointerEvents="box-none">
         <Animated.View style={[styles.topRow, chromeStyle]} pointerEvents="box-none">
@@ -172,7 +179,7 @@ export function SceneOverlay({ children }: { children: ReactNode }) {
   );
 }
 
-function HotspotButton({ spec, accent }: { spec: Hotspot; accent: string }) {
+function HotspotButton({ spec, accent, quiet }: { spec: Hotspot; accent: string; quiet: boolean }) {
   const pressed = useSharedValue(0);
   const pulse = useSharedValue(0);
 
@@ -184,6 +191,15 @@ function HotspotButton({ spec, accent }: { spec: Hotspot; accent: string }) {
     opacity: interpolate(pulse.value, [0, 1], [0.5, 0]),
     transform: [{ scale: interpolate(pulse.value, [0, 1], [0.7, 2.1]) }],
   }));
+  // The captions step aside while a panel is open.
+  const hush = useSharedValue(0);
+  useEffect(() => {
+    hush.value = withTiming(quiet ? 1 : 0, { duration: 260 });
+  }, [quiet, hush]);
+  const shown = spec.soon ? 0.62 : 1;
+  const caption = useAnimatedStyle(() => ({ opacity: shown * (1 - hush.value) }));
+
+  const detail = spec.soon ? 'Soon' : spec.detail;
   const fill = useAnimatedStyle(() => ({
     backgroundColor: `rgba(255,235,180,${pressed.value * 0.14})`,
     borderColor: `rgba(255,235,180,${pressed.value * 0.6})`,
@@ -199,7 +215,7 @@ function HotspotButton({ spec, accent }: { spec: Hotspot; accent: string }) {
       }}
       onPress={spec.onPress}
       accessibilityRole="button"
-      accessibilityLabel={spec.label}
+      accessibilityLabel={detail ? `${spec.name}, ${detail}` : spec.name}
       style={[
         styles.hotspot,
         { left: `${spec.x * 100}%`, top: `${spec.y * 100}%`, width: `${spec.w * 100}%`, height: `${spec.h * 100}%` },
@@ -208,6 +224,11 @@ function HotspotButton({ spec, accent }: { spec: Hotspot; accent: string }) {
       <View style={styles.hotspotCenter} pointerEvents="none">
         <Animated.View style={[styles.hotspotRing, { borderColor: accent }, ring]} />
         <View style={[styles.hotspotDot, { backgroundColor: accent }]} />
+        <Animated.View style={[styles.caption, caption]}>
+          <View style={styles.captionShade} />
+          <Text style={styles.captionName}>{spec.name}</Text>
+          {detail ? <Text style={styles.captionDetail}>{detail}</Text> : null}
+        </Animated.View>
       </View>
     </Pressable>
   );
@@ -240,7 +261,42 @@ function PlaceholderArt({ region }: { region: RegionKey }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0b0705', overflow: 'hidden' },
+  // The scenes are painted for a phone. On anything wider the stage keeps that
+  // shape, so the objects and their hotspots stay together.
+  stage: { height: '100%', aspectRatio: 0.5, maxWidth: '100%', alignSelf: 'center', overflow: 'hidden' },
   chrome: { ...StyleSheet.absoluteFill },
+  caption: { position: 'absolute', top: '50%', marginTop: 12, width: 176, alignItems: 'center' },
+  // A soft pool of shadow, so the words hold on bright stone and window light.
+  captionShade: {
+    position: 'absolute',
+    top: 8,
+    bottom: 8,
+    left: 44,
+    right: 44,
+    borderRadius: 20,
+    backgroundColor: 'rgba(8,6,4,0.4)',
+    boxShadow: '0 0 20px 16px rgba(8,6,4,0.4)',
+  },
+  captionName: {
+    fontFamily: AppFonts.displayItalic,
+    fontSize: 18,
+    lineHeight: 19,
+    textAlign: 'center',
+    color: '#fbf3dc',
+    textShadowColor: 'rgba(0,0,0,0.95)',
+    textShadowRadius: 7,
+    textShadowOffset: { width: 0, height: 1 },
+  },
+  captionDetail: {
+    fontFamily: AppFonts.bodyMedium,
+    fontSize: 13,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: '#ecd9a8',
+    textShadowColor: 'rgba(0,0,0,0.95)',
+    textShadowRadius: 6,
+    textShadowOffset: { width: 0, height: 1 },
+  },
   topRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',

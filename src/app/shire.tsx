@@ -24,10 +24,10 @@ export default function ShireScene() {
   // Coordinates tuned to the real Bag End art: shelves left, round window upper
   // right (a touch lower/centred), stone hearth lower left, armchair centre-right.
   const hotspots: Hotspot[] = [
-    { id: 'bookshelf', x: 0.02, y: 0.13, w: 0.38, h: 0.39, label: 'The bookshelf', onPress: () => setPanelOpen(true) },
-    { id: 'window', x: 0.54, y: 0.24, w: 0.42, h: 0.26, label: 'The round window', onPress: () => say('Far east past the window, Rivendell keeps the lore of Arda') },
-    { id: 'hearth', x: 0.0, y: 0.53, w: 0.28, h: 0.29, label: 'The hearth', onPress: () => say('The fire in the hearth — its kin burns in Mordor, where the trials wait') },
-    { id: 'chair', x: 0.42, y: 0.52, w: 0.55, h: 0.36, label: 'The reading chair', onPress: () => say('The reading chair · your journey, soon') },
+    { id: 'bookshelf', x: 0.02, y: 0.13, w: 0.38, h: 0.39, name: 'The bookshelf', detail: 'Your reading log', onPress: () => setPanelOpen(true) },
+    { id: 'window', x: 0.54, y: 0.24, w: 0.42, h: 0.26, name: 'The round window', onPress: () => say('Far east past the window, Rivendell keeps the lore of Arda') },
+    { id: 'hearth', x: 0.0, y: 0.53, w: 0.28, h: 0.29, name: 'The hearth', onPress: () => say('The fire in the hearth — its kin burns in Mordor, where the trials wait') },
+    { id: 'chair', x: 0.42, y: 0.52, w: 0.55, h: 0.36, name: 'The reading chair', soon: true, onPress: () => say('The reading chair · your journey, soon') },
   ];
 
   return (

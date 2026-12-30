@@ -29,9 +29,9 @@ export default function RivendellScene() {
   // Tuned to the real art: shelves fill the left wall, the tall stained window is
   // centre-right, the reading desk sits lower-right under the candle.
   const hotspots: Hotspot[] = [
-    { id: 'shelves', x: 0.0, y: 0.22, w: 0.36, h: 0.55, label: 'The great shelves · lore', onPress: () => setPanelOpen(true) },
-    { id: 'window', x: 0.46, y: 0.05, w: 0.37, h: 0.62, label: 'The stained window · the Annals of Arda', onPress: () => setAnnalsOpen(true) },
-    { id: 'desk', x: 0.55, y: 0.72, w: 0.44, h: 0.26, label: 'The reading desk · the Houses of Middle-earth', onPress: () => setLineageOpen(true) },
+    { id: 'shelves', x: 0.0, y: 0.22, w: 0.42, h: 0.55, name: 'The great shelves', detail: 'Lore of Arda', onPress: () => setPanelOpen(true) },
+    { id: 'window', x: 0.46, y: 0.05, w: 0.37, h: 0.62, name: 'The stained window', detail: 'The Annals of Arda', onPress: () => setAnnalsOpen(true) },
+    { id: 'desk', x: 0.55, y: 0.72, w: 0.44, h: 0.26, name: 'The reading desk', detail: 'The great Houses', onPress: () => setLineageOpen(true) },
   ];
 
   return (

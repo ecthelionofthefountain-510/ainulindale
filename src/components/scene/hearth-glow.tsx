@@ -2,7 +2,9 @@
  * A warm, breathing pool of firelight for a hearth. Pure light — position it
  * over the fireplace in a scene and let it flicker.
  */
+import { Image } from 'expo-image';
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -11,6 +13,9 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+
+/** A white spot fading to nothing, tinted to the colour of the fire. */
+const GLOW = require('../../../assets/glow.png');
 
 export function HearthGlow({
   left = '10%',
@@ -29,41 +34,15 @@ export function HearthGlow({
     flick.value = withRepeat(withTiming(1, { duration: 2200, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [flick]);
 
-  // Two stacked circles fake a soft radial falloff cross-platform: a faint wide
-  // halo and a slightly brighter core, both breathing together.
-  const halo = useAnimatedStyle(() => ({
-    opacity: interpolate(flick.value, [0, 1], [0.14, 0.26]),
-    transform: [{ scale: interpolate(flick.value, [0, 1], [1.0, 1.14]) }],
+  const breath = useAnimatedStyle(() => ({
+    opacity: interpolate(flick.value, [0, 1], [0.34, 0.58]),
+    transform: [{ scale: interpolate(flick.value, [0, 1], [1.7, 1.95]) }],
   }));
-  const core = useAnimatedStyle(() => ({
-    opacity: interpolate(flick.value, [0, 1], [0.18, 0.34]),
-    transform: [{ scale: interpolate(flick.value, [0, 1], [0.66, 0.76]) }],
-  }));
-
-  const base = { position: 'absolute' as const, left: left as any, top: top as any, backgroundColor: color };
 
   return (
-    <>
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          base,
-          {
-            width: size,
-            height: size,
-            borderRadius: size / 2,
-            shadowColor: color,
-            shadowOpacity: 0.8,
-            shadowRadius: 50,
-            shadowOffset: { width: 0, height: 0 },
-          },
-          halo,
-        ]}
-      />
-      <Animated.View
-        pointerEvents="none"
-        style={[base, { width: size, height: size, borderRadius: size / 2 }, core]}
-      />
-    </>
+    <Animated.View
+      style={[{ position: 'absolute', left: left as any, top: top as any, width: size, height: size, pointerEvents: 'none' }, breath]}>
+      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor={color} />
+    </Animated.View>
   );
 }

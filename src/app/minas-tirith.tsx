@@ -28,9 +28,9 @@ export default function MinasTirithScene() {
   // Tuned to the real art: the Hall of the Kings entrance is centre, the Tower of
   // Ecthelion rises upper-centre, the White Tree stands in the fountain lower-left.
   const hotspots: Hotspot[] = [
-    { id: 'hall', x: 0.3, y: 0.46, w: 0.44, h: 0.32, label: 'The great hall · deeds', onPress: () => setPanelOpen(true) },
-    { id: 'tower', x: 0.37, y: 0.05, w: 0.22, h: 0.4, label: 'The Tower of Ecthelion · the Archives', onPress: () => setArchivesOpen(true) },
-    { id: 'tree', x: 0.14, y: 0.54, w: 0.27, h: 0.34, label: 'The White Tree', onPress: () => say('The White Tree · your streaks, soon') },
+    { id: 'hall', x: 0.3, y: 0.46, w: 0.44, h: 0.32, name: 'The great hall', detail: 'Your deeds', onPress: () => setPanelOpen(true) },
+    { id: 'tower', x: 0.37, y: 0.05, w: 0.22, h: 0.4, name: 'The Tower of Ecthelion', detail: 'Your reading, tallied', onPress: () => setArchivesOpen(true) },
+    { id: 'tree', x: 0.14, y: 0.54, w: 0.27, h: 0.34, name: 'The White Tree', soon: true, onPress: () => say('The White Tree · your streaks, soon') },
   ];
 
   return (
