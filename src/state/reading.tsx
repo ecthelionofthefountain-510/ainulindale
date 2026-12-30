@@ -13,6 +13,7 @@ interface ReadingState {
   readIds: Set<string>;
   isRead: (id: string) => boolean;
   toggle: (id: string) => void;
+  markRead: (id: string) => void;
   readCount: number;
 }
 
@@ -52,15 +53,28 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
     [persist],
   );
 
+  const markRead = useCallback(
+    (id: string) => {
+      setReadIds((prev) => {
+        if (prev.has(id)) return prev;
+        const next = new Set(prev).add(id);
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
   const value = useMemo<ReadingState>(
     () => ({
       ready,
       readIds,
       isRead: (id: string) => readIds.has(id),
       toggle,
+      markRead,
       readCount: readIds.size,
     }),
-    [ready, readIds, toggle],
+    [ready, readIds, toggle, markRead],
   );
 
   return <ReadingContext.Provider value={value}>{children}</ReadingContext.Provider>;

@@ -8,9 +8,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { RIVENDELL_MILE, ROAD_LENGTH } from '@/data/road';
 import { TOTAL_WORKS } from '@/data/works';
 import { FULL_BLOOM } from '@/data/white-tree';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
+import { useJournal } from '@/state/journal';
 import { useReading } from '@/state/reading';
 import { useReadingDays } from '@/state/reading-days';
 import { useTales } from '@/state/tales';
@@ -27,6 +29,8 @@ interface Deeds {
   longest: number;
   /** Longest run of true answers in the trials. */
   answers: number;
+  /** Pages read in the chair, and so miles walked. */
+  pages: number;
   finished: HeroId[];
   won: HeroId[];
 }
@@ -46,6 +50,8 @@ const ACHIEVEMENTS: Achievement[] = [
   { icon: 'bookshelf', title: 'A Well-Stocked Hobbit-hole', detail: 'Read five works', unlocked: ({ readCount }) => readCount >= 5 },
   { icon: 'book-multiple', title: 'Halfway Through the Ages', detail: 'Read half the legendarium', unlocked: ({ readCount }) => readCount >= Math.ceil(TOTAL_WORKS / 2) },
   { icon: 'crown', title: 'Master of the Lore', detail: 'Read every work', unlocked: ({ readCount }) => readCount >= TOTAL_WORKS },
+  { icon: 'walk', title: 'The Last Homely House', detail: `Read ${RIVENDELL_MILE} pages, and reach Rivendell`, unlocked: ({ pages }) => pages >= RIVENDELL_MILE },
+  { icon: 'image-filter-hdr', title: 'To the Cracks of Doom', detail: `Read ${ROAD_LENGTH.toLocaleString('en')} pages, and reach Mount Doom`, unlocked: ({ pages }) => pages >= ROAD_LENGTH },
   { icon: 'sprout', title: 'The Sapling on Mindolluin', detail: 'Read seven days in a row', unlocked: ({ longest }) => longest >= 7 },
   { icon: 'tree', title: 'The White Tree Blooms', detail: `Read ${FULL_BLOOM} days in a row`, unlocked: ({ longest }) => longest >= FULL_BLOOM },
   { icon: 'candle', title: 'A Light in Dark Places', detail: 'Answer ten trials right in a row', unlocked: ({ answers }) => answers >= 10 },
@@ -63,7 +69,8 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
   const { longest } = useReadingDays();
   const { finished, won } = useTales();
   const { longest: answers } = useTrials();
-  const deeds: Deeds = { readCount, longest, answers, finished, won };
+  const { pages } = useJournal();
+  const deeds: Deeds = { readCount, pages, longest, answers, finished, won };
 
   const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 

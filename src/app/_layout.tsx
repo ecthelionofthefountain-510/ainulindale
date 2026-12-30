@@ -15,6 +15,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { JournalProvider } from '@/state/journal';
 import { ReadingProvider } from '@/state/reading';
 import { ReadingDaysProvider } from '@/state/reading-days';
 import { TalesProvider } from '@/state/tales';
@@ -43,18 +44,20 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <ReadingProvider>
           <ReadingDaysProvider>
-            <TrialsProvider>
-              <TalesProvider>
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    contentStyle: { backgroundColor: '#0a0e24' },
-                    animation: 'fade',
-                    animationDuration: 260,
-                  }}
-                />
-              </TalesProvider>
-            </TrialsProvider>
+            <JournalProvider>
+              <TrialsProvider>
+                <TalesProvider>
+                  <Stack
+                    screenOptions={{
+                      headerShown: false,
+                      contentStyle: { backgroundColor: '#0a0e24' },
+                      animation: 'fade',
+                      animationDuration: 260,
+                    }}
+                  />
+                </TalesProvider>
+              </TrialsProvider>
+            </JournalProvider>
           </ReadingDaysProvider>
         </ReadingProvider>
       </SafeAreaProvider>

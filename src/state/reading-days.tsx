@@ -45,6 +45,7 @@ interface ReadingDaysState {
   longest: number;
   /** Mark today as read, or take it back. */
   toggleToday: () => void;
+  markToday: () => void;
 }
 
 const ReadingDaysContext = createContext<ReadingDaysState | null>(null);
@@ -96,6 +97,12 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
     });
   }, []);
 
+  const markToday = useCallback(() => {
+    const now = keyOf(new Date());
+    setToday(now);
+    setDays((prev) => (prev.has(now) ? prev : new Set(prev).add(now)));
+  }, []);
+
   const value = useMemo<ReadingDaysState>(
     () => ({
       today,
@@ -104,8 +111,9 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
       streak: currentStreak(days, today),
       longest: longestStreak(days),
       toggleToday,
+      markToday,
     }),
-    [today, days, toggleToday],
+    [today, days, toggleToday, markToday],
   );
 
   return <ReadingDaysContext.Provider value={value}>{children}</ReadingDaysContext.Provider>;
