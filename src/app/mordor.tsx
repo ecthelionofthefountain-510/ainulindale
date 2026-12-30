@@ -2,32 +2,43 @@
  * Mordor — a descent into the dark. You stand deep in a stone fortress: torches
  * gutter on the walls, a forge-glow seeps up from below, and a great iron gate
  * bars the way down. The gate and the far tower both open the Trial, with
- * its deepening tiers; the brazier is "soon".
+ * its deepening tiers; the wall torch burns higher with true answers in a row.
  *
  * Placeholder art — swap MordorArt for the real image and keep the hotspots.
  */
 import { LinearGradient } from 'expo-linear-gradient';
-import { useCallback, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Embers } from '@/components/embers';
 import { HearthGlow } from '@/components/scene/hearth-glow';
-import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
+import { MORDOR_RATIO, TorchFire } from '@/components/torch-fire';
+import { TorchPanel } from '@/components/torch-panel';
 import { TrialPanel } from '@/components/trial-panel';
+import { whenHistorySettles } from '@/hooks/use-back-guard';
+import { useTrials } from '@/state/trials';
 
 const MORDOR = require('../../assets/scenes/mordor.webp');
 
 export default function MordorScene() {
   const [panelOpen, setPanelOpen] = useState(false);
-  const [toast, setToast] = useState<Toast | null>(null);
-  const say = useCallback((text: string) => setToast({ text, at: Date.now() }), []);
+  const [torchOpen, setTorchOpen] = useState(false);
+  const { streak } = useTrials();
+
+  // From the torch to the Trial: one sheet has to be gone before the next opens.
+  const toTrial = useRef(false);
+  useEffect(() => {
+    if (torchOpen || !toTrial.current) return;
+    toTrial.current = false;
+    whenHistorySettles(() => setPanelOpen(true));
+  }, [torchOpen]);
 
   // Tuned to the real art: the forge-lit iron gate fills the centre, the wall
   // torch is on the left, the dark tower stands in the archway upper-right.
   const hotspots: Hotspot[] = [
     { id: 'gate', x: 0.26, y: 0.5, w: 0.48, h: 0.36, name: 'The iron gate', detail: 'The Trial', onPress: () => setPanelOpen(true) },
-    { id: 'brazier', x: 0.02, y: 0.36, w: 0.24, h: 0.2, name: 'The torch', soon: true, onPress: () => say('The brazier · your streak of trials, soon') },
+    { id: 'brazier', x: 0.02, y: 0.36, w: 0.24, h: 0.2, name: 'The torch', detail: streak > 0 ? `${streak} in a row` : 'Your streak', onPress: () => setTorchOpen(true) },
     { id: 'tower', x: 0.62, y: 0.07, w: 0.36, h: 0.36, name: 'The dark tower', detail: 'The Trial', onPress: () => setPanelOpen(true) },
   ];
 
@@ -39,7 +50,8 @@ export default function MordorScene() {
       subtitle="prove your lore in the fire"
       hotspots={hotspots}
       placeholder={<MordorArt />}
-      zoomed={panelOpen}
+      zoomed={panelOpen || torchOpen}
+      onImage={{ ratio: MORDOR_RATIO, children: <TorchFire streak={streak} /> }}
       overlays={
         <SceneOverlay>
           <HearthGlow left="40%" top="78%" size={200} color="#ff5a1e" />
@@ -47,8 +59,15 @@ export default function MordorScene() {
           <Embers count={22} color="#ff6a3f" />
         </SceneOverlay>
       }>
-      <SceneToast toast={toast} onDone={() => setToast(null)} />
       <TrialPanel open={panelOpen} onClose={() => setPanelOpen(false)} />
+      <TorchPanel
+        open={torchOpen}
+        onClose={() => setTorchOpen(false)}
+        onEnterTrial={() => {
+          toTrial.current = true;
+          setTorchOpen(false);
+        }}
+      />
     </SceneView>
   );
 }

@@ -1,6 +1,7 @@
 /**
  * Deeds of Renown — Minas Tirith's achievements, revealed when you enter the
- * halls of the kings. Deeds are earned by reading, and in the tales of the First Age. Slides up like
+ * halls of the kings. Deeds are earned by reading, in the
+ * tales of the First Age, and in the trials of Mordor. Slides up like
  * the other regions' sheets so Gondor belongs to the same app.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -13,6 +14,7 @@ import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { useReading } from '@/state/reading';
 import { useReadingDays } from '@/state/reading-days';
 import { useTales } from '@/state/tales';
+import { FULL_FIRE, useTrials } from '@/state/trials';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
@@ -23,6 +25,8 @@ interface Deeds {
   readCount: number;
   /** Longest run of reading days. */
   longest: number;
+  /** Longest run of true answers in the trials. */
+  answers: number;
   finished: HeroId[];
   won: HeroId[];
 }
@@ -44,6 +48,8 @@ const ACHIEVEMENTS: Achievement[] = [
   { icon: 'crown', title: 'Master of the Lore', detail: 'Read every work', unlocked: ({ readCount }) => readCount >= TOTAL_WORKS },
   { icon: 'sprout', title: 'The Sapling on Mindolluin', detail: 'Read seven days in a row', unlocked: ({ longest }) => longest >= 7 },
   { icon: 'tree', title: 'The White Tree Blooms', detail: `Read ${FULL_BLOOM} days in a row`, unlocked: ({ longest }) => longest >= FULL_BLOOM },
+  { icon: 'candle', title: 'A Light in Dark Places', detail: 'Answer ten trials right in a row', unlocked: ({ answers }) => answers >= 10 },
+  { icon: 'fire-circle', title: 'The Undying Flame', detail: `Answer ${FULL_FIRE} trials right in a row`, unlocked: ({ answers }) => answers >= FULL_FIRE },
   { icon: 'star-four-points', title: 'Into the Elder Days', detail: 'Finish a tale of the First Age', unlocked: ({ finished }) => finished.length >= 1 },
   { icon: 'sword-cross', title: 'Day Shall Come Again', detail: 'Win a battle of the First Age', unlocked: ({ won }) => won.length >= 1 },
   { icon: 'fire', title: 'The Doom of the Noldor', detail: 'Finish the tales of Fëanor and Fingolfin', unlocked: ({ finished }) => includesAll(finished, ['feanor', 'fingolfin']) },
@@ -56,7 +62,8 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
   const { readCount } = useReading();
   const { longest } = useReadingDays();
   const { finished, won } = useTales();
-  const deeds: Deeds = { readCount, longest, finished, won };
+  const { longest: answers } = useTrials();
+  const deeds: Deeds = { readCount, longest, answers, finished, won };
 
   const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 

@@ -18,6 +18,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ReadingProvider } from '@/state/reading';
 import { ReadingDaysProvider } from '@/state/reading-days';
 import { TalesProvider } from '@/state/tales';
+import { TrialsProvider } from '@/state/trials';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -42,16 +43,18 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <ReadingProvider>
           <ReadingDaysProvider>
-            <TalesProvider>
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: '#0a0e24' },
-                  animation: 'fade',
-                  animationDuration: 260,
-                }}
-              />
-            </TalesProvider>
+            <TrialsProvider>
+              <TalesProvider>
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: '#0a0e24' },
+                    animation: 'fade',
+                    animationDuration: 260,
+                  }}
+                />
+              </TalesProvider>
+            </TrialsProvider>
           </ReadingDaysProvider>
         </ReadingProvider>
       </SafeAreaProvider>

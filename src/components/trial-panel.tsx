@@ -10,6 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { dealTrials, ROUND_LENGTH, TIERS, Trial, TrialTier } from '@/data/trials';
+import { useTrials } from '@/state/trials';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
@@ -37,6 +38,7 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
+  const { streak, recordAnswer, recordRound } = useTrials();
 
   // A fresh deal each time: questions and their answers in a new order.
   const begin = (chosen: TrialTier) => {
@@ -58,12 +60,15 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
 
   const choose = (i: number) => {
     if (answered) return;
+    const right = i === trial.answer;
     setSelected(i);
-    if (i === trial.answer) setScore((s) => s + 1);
+    recordAnswer(right);
+    if (right) setScore((s) => s + 1);
   };
 
   const next = () => {
     if (isLast) {
+      if (tier) recordRound(tier.id, score);
       setDone(true);
     } else {
       setIndex((n) => n + 1);
@@ -122,6 +127,7 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
             {score} / {deck.length}
           </Text>
           <Text style={styles.resultText}>{judgement(score, deck.length)}</Text>
+          {streak > 0 ? <Text style={styles.resultStreak}>The torch burns: {streak} right in a row</Text> : null}
           <Pressable onPress={() => begin(tier)} style={styles.primaryBtn} accessibilityRole="button">
             <MaterialCommunityIcons name="restart" size={18} color="#f2ddd4" />
             <Text style={styles.primaryText}>Face it again</Text>
@@ -171,6 +177,15 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
           </View>
 
           {answered ? (
+            <View style={styles.torch}>
+              <MaterialCommunityIcons name="fire" size={18} color={streak > 0 ? t.accentSoft : t.textMuted} />
+              <Text style={[styles.torchText, streak === 0 && { color: t.textMuted }]}>
+                {streak > 0 ? `${streak} right in a row` : 'The torch burns low'}
+              </Text>
+            </View>
+          ) : null}
+
+          {answered ? (
             <Pressable onPress={next} style={styles.primaryBtn} accessibilityRole="button">
               <Text style={styles.primaryText}>{isLast ? 'See your judgement' : 'Next trial'}</Text>
               <MaterialCommunityIcons name="arrow-right" size={18} color="#f2ddd4" />
@@ -213,13 +228,17 @@ const styles = StyleSheet.create({
   },
   optionText: { fontFamily: AppFonts.body, fontSize: 17, flex: 1 },
 
+  torch: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 16 },
+  torchText: { fontFamily: AppFonts.bodyItalic, fontSize: 16, color: t.accentSoft },
+
   primaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    marginTop: 22,
+    marginTop: 14,
     paddingVertical: 14,
+    paddingHorizontal: 24,
     borderRadius: 12,
     backgroundColor: t.accent,
   },
@@ -229,5 +248,6 @@ const styles = StyleSheet.create({
 
   result: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingBottom: 40 },
   resultScore: { fontFamily: AppFonts.display, fontSize: 52, color: t.accentSoft },
+  resultStreak: { fontFamily: AppFonts.bodyMedium, fontSize: 16, color: t.accentSoft },
   resultText: { fontFamily: AppFonts.bodyItalic, fontSize: 17, color: t.text, textAlign: 'center', paddingHorizontal: 20 },
 });
