@@ -40,13 +40,13 @@ interface MarkerDef {
 }
 
 const MARKERS: MarkerDef[] = [
-  { region: 'shire', route: '/shire', x: 0.185, y: 0.25 },
-  { region: 'rivendell', route: '/rivendell', x: 0.435, y: 0.283 },
-  { region: 'minas-tirith', route: '/minas-tirith', x: 0.482, y: 0.622 },
-  { region: 'mordor', route: '/mordor', x: 0.835, y: 0.7 },
+  { region: 'shire', route: '/shire', x: 0.215, y: 0.397 },
+  { region: 'rivendell', route: '/rivendell', x: 0.438, y: 0.489 },
+  { region: 'minas-tirith', route: '/minas-tirith', x: 0.518, y: 0.703 },
+  { region: 'mordor', route: '/mordor', x: 0.767, y: 0.689 },
 ];
 
-const CHART_RATIO = 768 / 1376;
+const CHART_RATIO = 941 / 1872;
 
 /** The chart covers a tall screen, losing a little at the sides, and is shown whole on a wide one. */
 function chartRect(width: number, height: number) {

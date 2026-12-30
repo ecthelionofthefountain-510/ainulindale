@@ -13,16 +13,16 @@ export interface Stage {
 }
 
 export const STAGES: Stage[] = [
-  { name: 'Bag End', mile: 0, x: 0.1, y: 0.2, label: 'above' },
-  { name: 'Bree', mile: 135, x: 0.205, y: 0.228 },
-  { name: 'Weathertop', mile: 240, x: 0.29, y: 0.232 },
-  { name: 'Rivendell', mile: 458, x: 0.435, y: 0.29, label: 'left' },
-  { name: 'Moria', mile: 800, x: 0.47, y: 0.395 },
-  { name: 'Lothlórien', mile: 920, x: 0.535, y: 0.465, label: 'left' },
-  { name: 'Rauros', mile: 1309, x: 0.715, y: 0.53, label: 'right' },
-  { name: 'the Dead Marshes', mile: 1400, x: 0.765, y: 0.6 },
-  { name: 'Cirith Ungol', mile: 1650, x: 0.75, y: 0.68 },
-  { name: 'Mount Doom', mile: 1779, x: 0.86, y: 0.695, label: 'below' },
+  { name: 'Bag End', mile: 0, x: 0.218, y: 0.408, label: 'below' },
+  { name: 'Bree', mile: 135, x: 0.385, y: 0.391 },
+  { name: 'Weathertop', mile: 240, x: 0.465, y: 0.425 },
+  { name: 'Rivendell', mile: 458, x: 0.435, y: 0.493, label: 'left' },
+  { name: 'Moria', mile: 800, x: 0.475, y: 0.549 },
+  { name: 'Lothlórien', mile: 920, x: 0.54, y: 0.573, label: 'left' },
+  { name: 'Rauros', mile: 1309, x: 0.592, y: 0.614, label: 'right' },
+  { name: 'the Dead Marshes', mile: 1400, x: 0.655, y: 0.636 },
+  { name: 'Cirith Ungol', mile: 1650, x: 0.64, y: 0.703 },
+  { name: 'Mount Doom', mile: 1779, x: 0.767, y: 0.692, label: 'below' },
 ];
 
 export const ROAD_LENGTH = STAGES[STAGES.length - 1].mile;

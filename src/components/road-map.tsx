@@ -11,11 +11,11 @@ import { ROAD_LENGTH, roadPoint, Stage, STAGES } from '@/data/road';
 import { AppFonts } from '@/theme/fonts';
 
 const MIDDLE_EARTH = require('../../assets/middle-earth.webp');
-const CHART = { w: 768, h: 1376 };
+const CHART = { w: 941, h: 1872 };
 
 /** The part of the chart shown, as fractions of its height; its whole width is. */
-const TOP = 0.13;
-const BOTTOM = 0.77;
+const TOP = 0.27;
+const BOTTOM = 0.785;
 
 const pct = (n: number): `${number}%` => `${n * 100}%`;
 const at = (p: { x: number; y: number }) => ({ left: pct(p.x), top: pct(p.y) });
