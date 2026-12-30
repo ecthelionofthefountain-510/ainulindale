@@ -147,6 +147,11 @@ export default function FirstAgeScreen() {
         style={SHEET}
         header={<SheetHeader theme={t} title={place.name} tagline={place.tagline} onClose={() => setOpen(false)} spacing={12} />}>
         <ScrollView contentContainerStyle={styles.heroes} showsVerticalScrollIndicator={false}>
+          {place.lore?.map((text) => (
+            <Text key={text} style={styles.lore}>
+              {text}
+            </Text>
+          ))}
           {place.heroes.map((id) => (
             <HeroCard key={id} hero={id} onPress={() => begin(id)} />
           ))}
@@ -248,6 +253,7 @@ const styles = StyleSheet.create({
   backText: { fontFamily: AppFonts.bodyMedium, fontSize: 14, color: '#f4e6c4', letterSpacing: 0.3 },
 
   heroes: { gap: 12, paddingBottom: 40, width: '100%', maxWidth: 560, alignSelf: 'center' },
+  lore: { fontFamily: AppFonts.body, fontSize: 17, lineHeight: 25, color: t.text },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
