@@ -8,7 +8,6 @@
  * light overlays, not from tilting the phone.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -25,6 +24,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Painting, Summon } from '@/components/painting';
+import { Painted } from '@/data/paintings';
 import { useBackGuard } from '@/hooks/use-back-guard';
 import { AppFonts } from '@/theme/fonts';
 import { Vignette } from '@/components/vignette';
@@ -62,7 +63,7 @@ export function SceneView({
   children,
 }: {
   region: RegionKey;
-  image?: number;
+  image?: Painted;
   /** Stand-in art shown until `image` lands. Defaults to a Bag End style block-out. */
   placeholder?: ReactNode;
   hotspots: Hotspot[];
@@ -133,11 +134,12 @@ export function SceneView({
   return (
     <View style={styles.root}>
       <StatusBar style="light" animated />
+      {image ? <Summon of={image} /> : null}
 
       <View style={styles.stage}>
         <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
           {image ? (
-            <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" />
+            <Painting of={image} fit="cover" />
           ) : (
             placeholder ?? <PlaceholderArt region={region} />
           )}

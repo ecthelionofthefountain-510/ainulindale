@@ -2,16 +2,18 @@
  * Root HTML document for the web build (Expo Router static rendering). Beyond the
  * default reset, it wires the PWA bits — web-app manifest, theme colour and a
  * service worker — so Android Chrome offers a real "Install app" (standalone
- * WebAPK), not just a browser shortcut. Paths are RELATIVE so they resolve under
- * the GitHub Pages sub-path (/ainulindale/) without hard-coding it.
+ * WebAPK), not just a browser shortcut. Paths start from the site's base (GitHub
+ * Pages serves it under /ainulindale/), so they hold on every page, however deep.
  */
 import { ScrollViewStyleReset } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';
 
+const BASE = process.env.EXPO_BASE_URL ?? '';
+
 const registerSW = `
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('${BASE}/sw.js').catch(function () {});
   });
 }
 `;
@@ -32,8 +34,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Arda" />
-        <link rel="manifest" href="manifest.json" />
-        <link rel="apple-touch-icon" href="icon-192.png" />
+        <link rel="manifest" href={`${BASE}/manifest.json`} />
+        <link rel="apple-touch-icon" href={`${BASE}/icon-192.png`} />
 
         <ScrollViewStyleReset />
         <script dangerouslySetInnerHTML={{ __html: registerSW }} />

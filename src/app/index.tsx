@@ -6,7 +6,6 @@
  * map image, so they stay on their places however much of it a screen can show.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -23,13 +22,14 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { MapMarker } from '@/components/map-marker';
+import { fetchArt, Painting, Summon } from '@/components/painting';
+import { windowArt } from '@/components/window-view';
+import { PAINTINGS } from '@/data/paintings';
 import { TOTAL_WORKS } from '@/data/works';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
 import { Vignette } from '@/components/vignette';
 import { getRegion, RegionKey } from '@/theme/regions';
-
-const MIDDLE_EARTH = require('../../assets/middle-earth.webp');
 
 interface MarkerDef {
   region: RegionKey;
@@ -54,6 +54,9 @@ function chartRect(width: number, height: number) {
   const h = w / CHART_RATIO;
   return { left: (width - w) / 2, top: (height - h) / 2, width: w, height: h };
 }
+
+/** While you look at the map, so that every place is there when you travel to it. */
+const fetchPlaces = () => fetchArt([...Object.values(PAINTINGS).map((p) => p.image), ...windowArt(new Date())]);
 
 export default function MapScreen() {
   const router = useRouter();
@@ -108,11 +111,12 @@ export default function MapScreen() {
       style={[styles.root, wide && styles.rootWide]}
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       <StatusBar style="dark" animated />
+      <Summon of={PAINTINGS.middleEarth} />
 
       <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
         {width > 0 ? (
           <View style={[styles.chart, chart]}>
-            <Image source={MIDDLE_EARTH} style={StyleSheet.absoluteFill} contentFit="fill" />
+            <Painting of={PAINTINGS.middleEarth} fit="fill" onReady={fetchPlaces} />
             {MARKERS.map((m) => (
               <MapMarker
                 key={m.region}

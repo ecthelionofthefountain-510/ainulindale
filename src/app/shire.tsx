@@ -17,6 +17,7 @@ import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view'
 import { WindowBreeze } from '@/components/scene/window-breeze';
 import { WindowPanel } from '@/components/window-panel';
 import { BAG_END_RATIO, WindowView } from '@/components/window-view';
+import { PAINTINGS } from '@/data/paintings';
 import { shireDate } from '@/data/shire-calendar';
 import { lightAt } from '@/data/sky';
 import { WORKS } from '@/data/works';
@@ -25,7 +26,6 @@ import { useNow } from '@/hooks/use-now';
 import { useJournal } from '@/state/journal';
 import { dayOf } from '@/state/reading-days';
 
-const BAG_END = require('../../assets/scenes/bag-end.webp');
 /** What to say when the page has come back from a rewrite of the Red Book. */
 const WORD = 'arda.word';
 
@@ -78,7 +78,7 @@ export default function ShireScene() {
   return (
     <SceneView
       region="shire"
-      image={BAG_END}
+      image={PAINTINGS.shire}
       title="Bag End"
       subtitle="the Shire"
       hotspots={hotspots}

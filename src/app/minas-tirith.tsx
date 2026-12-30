@@ -18,9 +18,8 @@ import { Embers } from '@/components/embers';
 import { HearthGlow } from '@/components/scene/hearth-glow';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 import { WhiteTreePanel } from '@/components/white-tree-panel';
+import { PAINTINGS } from '@/data/paintings';
 import { useReadingDays } from '@/state/reading-days';
-
-const MINAS_TIRITH = require('../../assets/scenes/minas-tirith.webp');
 
 export default function MinasTirithScene() {
   const [panelOpen, setPanelOpen] = useState(false);
@@ -39,7 +38,7 @@ export default function MinasTirithScene() {
   return (
     <SceneView
       region="minas-tirith"
-      image={MINAS_TIRITH}
+      image={PAINTINGS.minasTirith}
       title="Minas Tirith"
       subtitle="the deeds you are remembered by"
       hotspots={hotspots}

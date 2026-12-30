@@ -13,22 +13,23 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapMarker } from '@/components/map-marker';
+import { fetchArt, Painting, Summon } from '@/components/painting';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
-import { PORTRAITS } from '@/data/tale-art';
+import { PAINTINGS } from '@/data/paintings';
+import { PORTRAITS, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { whenHistorySettles } from '@/hooks/use-back-guard';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
-const CHART = require('../../assets/beleriand.webp');
 const t = getRegion('beleriand');
 const SHEET = regionSheetStyle(t, '#1a120d');
 
 export default function FirstAgeScreen() {
   const router = useRouter();
-  const { finished } = useTales();
+  const { finished, progressOf } = useTales();
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   // `place` outlives `open` so the sheet keeps its words while it falls away.
   const [place, setPlace] = useState<BeleriandPlace>(PLACES[0]);
@@ -71,6 +72,7 @@ export default function FirstAgeScreen() {
       style={styles.root}
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       <StatusBar style="dark" animated />
+      <Summon of={PAINTINGS.beleriand} />
 
       {box ? (
         <ScrollView
@@ -90,7 +92,7 @@ export default function FirstAgeScreen() {
           }}
           onContentSizeChange={() => lookTo(exact.current, false)}>
           <View style={{ width: chartWidth, height: box.height, overflow: 'hidden' }}>
-            <Image source={CHART} style={StyleSheet.absoluteFill} contentFit="fill" />
+            <Painting of={PAINTINGS.beleriand} fit="fill" />
             <LinearGradient
               colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
               locations={[0, 0.6, 1]}
@@ -106,6 +108,8 @@ export default function FirstAgeScreen() {
               nameAbove={p.nameAbove}
                 onEnter={() => {
                   setPlace(p);
+                  // The picture each of these tales would open on.
+                  fetchArt(p.heroes.map((id) => TALE_ART[TALES[id].chapters[progressOf(id).trail.at(-1) ?? 0].art]));
                   setOpen(true);
                 }}
               />

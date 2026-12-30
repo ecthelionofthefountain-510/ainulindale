@@ -18,8 +18,7 @@ import { LineagePanel } from '@/components/lineage-panel';
 import { LorePanel } from '@/components/lore-panel';
 import { HearthGlow } from '@/components/scene/hearth-glow';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
-
-const RIVENDELL = require('../../assets/scenes/rivendell.webp');
+import { PAINTINGS } from '@/data/paintings';
 
 export default function RivendellScene() {
   const [panelOpen, setPanelOpen] = useState(false);
@@ -37,7 +36,7 @@ export default function RivendellScene() {
   return (
     <SceneView
       region="rivendell"
-      image={RIVENDELL}
+      image={PAINTINGS.rivendell}
       title="Rivendell"
       subtitle="the Last Homely House"
       hotspots={hotspots}

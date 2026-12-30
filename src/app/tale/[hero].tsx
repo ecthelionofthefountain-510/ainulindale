@@ -8,11 +8,12 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DuelView } from '@/components/duel-view';
+import { fetchArt } from '@/components/painting';
 import { ArtKey, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, isHeroId, Next, TALES } from '@/data/tales';
 import { useBackGuard } from '@/hooks/use-back-guard';
@@ -46,6 +47,16 @@ function TaleReader({ hero }: { hero: HeroId }) {
   const { trail } = progressOf(hero);
   const at = trail[trail.length - 1];
   const chapter = tale.chapters[at];
+
+  // While you read, bring the pictures the next step could lead to.
+  useEffect(() => {
+    const arts = chapter.choices.flatMap(({ next }): ArtKey[] => {
+      if (typeof next === 'number') return [tale.chapters[next].art];
+      if (next === 'battle') return tale.battle ? [tale.battle.player, tale.battle.foe] : [];
+      return [tale.endings[next.slice('end:'.length)].art];
+    });
+    fetchArt(arts.map((a) => TALE_ART[a]));
+  }, [tale, chapter]);
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/first-age'));
 
@@ -143,7 +154,7 @@ function Page({
       <StatusBar style="light" animated />
       <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
         <View style={[styles.picture, { height: height * 0.46 }]}>
-          <Image source={TALE_ART[art]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" transition={300} />
+          <Image source={TALE_ART[art]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" loading="eager" transition={300} />
           <LinearGradient
             colors={['rgba(18,13,10,0.55)', 'rgba(18,13,10,0)', 'rgba(18,13,10,0)', t.sky[0]]}
             locations={[0, 0.25, 0.62, 1]}

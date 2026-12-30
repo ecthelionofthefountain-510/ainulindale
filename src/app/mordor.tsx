@@ -19,11 +19,10 @@ import { TorchPanel } from '@/components/torch-panel';
 import { TowerEye } from '@/components/tower-eye';
 import { TowerPanel } from '@/components/tower-panel';
 import { TrialPanel } from '@/components/trial-panel';
+import { PAINTINGS } from '@/data/paintings';
 import { CLIMB_FLOORS } from '@/data/trials';
 import { whenHistorySettles } from '@/hooks/use-back-guard';
 import { useTrials } from '@/state/trials';
-
-const MORDOR = require('../../assets/scenes/mordor.webp');
 
 export default function MordorScene() {
   const [panelOpen, setPanelOpen] = useState(false);
@@ -56,7 +55,7 @@ export default function MordorScene() {
   return (
     <SceneView
       region="mordor"
-      image={MORDOR}
+      image={PAINTINGS.mordor}
       title="Mordor"
       subtitle="prove your lore in the fire"
       hotspots={hotspots}

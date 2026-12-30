@@ -48,11 +48,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else (hashed JS/CSS, images, fonts): cache-first with a background
-  // refresh, so the app loads fast and stays fresh.
+  // Everything else (hashed JS/CSS, images, fonts): cache-first. What has a hash in its
+  // name never changes, so it is not asked for again; the rest is refreshed behind
+  // the scenes.
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req);
+      if (cached && /[.-][0-9a-f]{32}\.\w+$/.test(url.pathname)) return cached;
       const network = fetch(req)
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());

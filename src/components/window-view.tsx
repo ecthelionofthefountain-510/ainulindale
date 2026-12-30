@@ -25,17 +25,23 @@ const on = (x: number, y: number, w: number, h: number) =>
     height: `${(h / ROOM.h) * 100}%`,
   }) as const;
 
+/** The pictures the window needs at this hour. */
+export function windowArt(now: Date): number[] {
+  const light = lightAt(now);
+  return light === 'night' ? [NIGHT, MOON] : light === 'dusk' ? [DUSK] : [];
+}
+
 export function WindowView({ now }: { now: Date | null }) {
   const light = now ? lightAt(now) : 'day';
   if (!now || light === 'day') return null;
   const { phase } = moonAt(now);
   return (
     <>
-      <Image source={light === 'night' ? NIGHT : DUSK} style={on(420, 310, 348, 380)} contentFit="fill" transition={600} />
+      <Image source={light === 'night' ? NIGHT : DUSK} style={on(420, 310, 348, 380)} contentFit="fill" loading="eager" transition={250} />
       {/* In the left pane: a tall screen cuts off the right one. */}
       {light === 'night' && phase > 0 ? (
         <View style={[on(536, 370, 56, 56), styles.moon]}>
-          <Image source={MOON} style={[styles.phases, { left: `${-phase * 100}%` }]} contentFit="fill" />
+          <Image source={MOON} style={[styles.phases, { left: `${-phase * 100}%` }]} contentFit="fill" loading="eager" />
         </View>
       ) : null}
     </>

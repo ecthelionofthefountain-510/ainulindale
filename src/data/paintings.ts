@@ -1,0 +1,36 @@
+/**
+ * The big paintings, each with a sketch of itself: 48 pixels wide, blurred, and
+ * small enough to travel inside the page, so there is something to see before the
+ * painting has arrived. Make a new sketch when a painting changes.
+ */
+export const PAINTINGS = {
+  middleEarth: {
+    image: require('../../assets/middle-earth.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRqIBAABXRUJQVlA4IJYBAACQDACdASowAF8APs1SoE2npKMiOrzIAPAZiUAZCoAxzdKBKRv2LqlDG64o5vlj28T335KPQJiM1Ch/nAnTBLct4gd10aav/qYfPN7I+pOwa5cq4IxTKn/fP8YqpU9K3LNIR8RLfJQdTtu8Fe6uAP7txaK9Y0LrQTfXqb8NFfVcAxGwMSJ5aOpT5SRtatvTuAGICo88VKGYym6M7+ai9T5HSn04BUDJYiCsiarba3ABiibU4iT/W4vx0P4zFYwZJ27f63hqaL3K5lk/RxUTR3xBNEWeR0lN6oU0WrwWx+pm0nPubQTaQ3zp5R8sD/ZM5tXi8qzUc4iDFO1eDzq4ca3Ik1JXHOzhWJLfjjIAmNe1Ad1A252vZjW2Gfw1Ujx/N08NVStZMMhPwXGadspcXIClwO9/0dMVbWjsiV9w++sJkTujWBDEnGJArO5bYzh1W20s71ky1gs1/PMyT7TjnlFrjv5/yBJ5iDj3lXga/LsTBEupHoZt3ClenBKuIVDI+5y5aqchqicYDTgJ5IHFUWvsojg+YAAA',
+  },
+  beleriand: {
+    image: require('../../assets/beleriand.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAACwCwCdASowADwAPuVgq02pJaQiMBVdUSAciWIAtvwO0FCUQn6dV4pmMYVU1tiCFK8qmbnypG0yb8q6eO5HiDwtl6ACHwxhoeNn6wpfX0QqqVOSzHR02LEyci7iqutUq6Jt64QsgAAA/si6x1bmhqXkG1Dzr68NG8Md/dLEDVKvMrfR64p4ODvQ+y5sYgxVf1F1Nd/hWQSIJOOQzZ0kh2gBUfJ+2DiCiFWyw7M8LO4/IqrJoXTvnXOJsNgVc5Cav6iLmZpbO5HfHlpb/1zNnaBgI21OUFlIDfRDWoxkPygyNWrGM/c14/iJ7GTTTcE6Lw5qKtjSQMeWDYIYjINuvZHBukly86C3kXWNLTjT7t6THFbcO7gTyWaw5/9R/uu18vBclp7PnM+mhYTIkMPhZgFYKiT4AA==',
+  },
+  shire: {
+    image: require('../../assets/scenes/bag-end.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAADwDwCdASowAFYAPtFcok2oJaMiNxieYQAaCWMAw2gmwoq42GfVJfM52e8M+Qvi/Tf3kfg8R0eVM8MrdHOe8i6tHzVou3MmSwHxcUwE+q0xhlP61CD6+vhMK4DHwrz+C232eUuAWwwveNMMI5+onHp2nt6VAx3q+BtZrUiVFngSG/SpH75eBa7sAP7P9X0iFlAZn/yqXXrZsPvdJdmVLXB5IkoRZzpVVV+GXqAuoZIe70phwk99wdnTo9SOEPNMGFUmiHtb0gt+EbdP2hX/o1tqcq8mbn+Yc9pmHYeSQfzbGDPXEBw88WbUOh9lS3xMe/qIfa98vHo3iyVnG4UtkgVzMOOMtQscM9yMTXnVCtUSKpaz1sOH4fPULGYwzGLWsclNFAI44HjbBusJlKA/9u966XHeh1YSro9kb3uAlJTYDyOhofguDZB96IwMCDGSV8xL7E7nnUTazdAaC8pK3YQAYqGdLAxv2wHV3m6hGveGuXAkirqtdgjzAPoplNMnpd5j3kv8EKo7r4g2pe6RI+mdCSIMuY92neeA022IIDbMH4KFnQ/f0scE2E76X5h3iP9+IfMAAAA=',
+  },
+  rivendell: {
+    image: require('../../assets/scenes/rivendell.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRsABAABXRUJQVlA4ILQBAADwDQCdASowAFYAPu1urlEppqQipzQMkTAdiWMAx6AFhg9gBWKW20Gs+XshpvoyajKdm5r9yvk0S3iG5camiJyvfxicvsVlS342iiVZrgQhMcyU2FT0tQ70oGpV7zJ1nUICfY548TZfA/nJ0oZ3r5ZQFsVF7wHGngAA/vXGRXvyM5t68VQswoMiWijoBcIE10/6aslKpB1EXujpTiSQamSB5VWSaJGyduDeTzlBNAnyw2mkwacSZvZFuNqBdxzyVFVk5yya/8GEVzATX3+LoJv1V4ZGlE6k/3gDJ+DqwauF+A1UDoKKOgq7GzubA5EN9prInf4i2hvyvKealekViKZFupIk/gdk1eLXL/ZzIoFKq3+PEwysA+scEjttGUfROqAPBoANlu9wARrp+GbRytYf4j11Zsr0Vmpq5pfXaKcZqef82ht3AdqcQljxvlRFyfpQr1DF1u5fyz/Llm5oVMaO8oiPbh5g/GeGsoWgy5TPF1Dh/8NLTVJnLkwFhzuBpjZkKi22P4Icqoaez1HrgskKUinoOnec2xutkHj7sLRIRfrHpMmH4fHUVQCamFQavAeoRFgA',
+  },
+  mordor: {
+    image: require('../../assets/scenes/mordor.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAQCQCdASowAFYAPu1srVAppiQtqrgKqbAdiWMAzJRDNFfX9qrxdWTZipXqWIgP5Lr13TWczZek7nj28NaTeFVbpyJMMvdFc1nSFxjleFYtGgAA/vRlg+M3j5HcGdGcuCVvgoaPuBhZ/NvlT92S5n0QOUkeekn+sVVA31D6+Cg0lxYU76uCU4Ltd4mYNw2BAExH047DWgqXybhWQ3Wv061tgSvsw3fCTvF9Rc14CF00JP0fyMoqSWGInrTD5rbxYUF4LRev8t+LPb3vZf/jFWc8bBFzFNutWRbIak3W5uMKZQf9dVTZq94qm5HVU3bTVFOMYoAA',
+  },
+  minasTirith: {
+    image: require('../../assets/scenes/minas-tirith.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAAAwDwCdASowAFYAPu1mqE4ppaOiLjQNmTAdiUAXQQyRFo+87MSAfjqhcrvKiJphtaxnoXO+q0bYMpQmvjiPn0JIv84wVA1V2b5IQerdWNVNiIXM+ZNHM/KbWXNCCcxvEN4q7cnAAld+iwtmwY5L4v1e2ObUN2AY3lwlI1HtRQ+uFgGAAP7uj3/AUexac75HQhda/64vtclQnjcUNvbH5nPqcuBSaCTL7FV453QOSxlaY4up2sLJcy/TMVQsxzrdKzf5CqxB80JmiObFZHBBtzhy88p6vt+PNlRbwJdRGAJ4zcKOjWH+iA7opWT8AqubeMjXF6QQBniIFYtv3cwVOOPK+ZBZCpD8moQnX5LUmZ7Cgu8aE/54/hOo3hlIk0+DUcjeuOmkxNoKcKXoaSlS5yaEOgEcBdKR3j39egyn8545NwdbddYHvRqVJ3bY8B+f5R5WukDpNVcvqn+Ef7mk/HWFaNFovxlChtv03FM/P2DE+RgBlpux3HdgbrLySwczW0l7zdhRrN1G0wLdC6ykrl2At5Sb5PVw42TAAAAA',
+  },
+} satisfies Record<string, Painted>;
+
+export interface Painted {
+  image: number;
+  sketch: string;
+}
