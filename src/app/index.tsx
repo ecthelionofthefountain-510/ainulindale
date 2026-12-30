@@ -10,7 +10,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, {
@@ -19,10 +19,10 @@ import Animated, {
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
-  withRepeat,
   withTiming,
 } from 'react-native-reanimated';
 
+import { MapMarker } from '@/components/map-marker';
 import { TOTAL_WORKS } from '@/data/works';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
@@ -98,7 +98,14 @@ export default function MapScreen() {
       <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
         <Image source={MIDDLE_EARTH} style={StyleSheet.absoluteFill} contentFit="cover" />
         {MARKERS.map((m) => (
-          <MapMarker key={m.region} def={m} onEnter={() => enterPlace(m)} />
+          <MapMarker
+            key={m.region}
+            name={getRegion(m.region).name}
+            glow={getRegion(m.region).glow}
+            x={m.x}
+            y={m.y}
+            onEnter={() => enterPlace(m)}
+          />
         ))}
       </Animated.View>
 
@@ -124,72 +131,19 @@ export default function MapScreen() {
         </View>
       </SafeAreaView>
 
+      <SafeAreaView edges={['bottom']} pointerEvents="box-none" style={styles.footer}>
+        <Pressable
+          onPress={() => router.navigate('/first-age')}
+          style={styles.elderDays}
+          accessibilityRole="button"
+          accessibilityLabel="Go back to the First Age">
+          <MaterialCommunityIcons name="star-four-points" size={14} color="#ffe2a0" />
+          <Text style={styles.elderDaysText}>Back to the First Age</Text>
+        </Pressable>
+      </SafeAreaView>
+
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.diveFlash, flashStyle]} />
     </View>
-  );
-}
-
-/** A place is marked only by a soft breathing glow and a slow ring pulsing out —
- *  a quiet "you can go here" that stays out of the map's way. Press a glow and the
- *  place's name fades in above it; a quick tap still flies you in, but linger
- *  (a held press) and you only peek the name without travelling. */
-function MapMarker({ def, onEnter }: { def: MarkerDef; onEnter: () => void }) {
-  const t = getRegion(def.region);
-  const pulse = useSharedValue(0);
-  const breathe = useSharedValue(0);
-  const reveal = useSharedValue(0);
-  // A long press means "I'm just reading the name" — don't travel on release.
-  const held = useRef(false);
-
-  useEffect(() => {
-    pulse.value = withRepeat(withTiming(1, { duration: 3000, easing: Easing.out(Easing.quad) }), -1, false);
-    breathe.value = withRepeat(withTiming(1, { duration: 1900, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [pulse, breathe]);
-
-  const ring = useAnimatedStyle(() => ({
-    opacity: interpolate(pulse.value, [0, 1], [0.4, 0]),
-    transform: [{ scale: interpolate(pulse.value, [0, 1], [0.5, 2.6]) }],
-  }));
-  const core = useAnimatedStyle(() => ({
-    opacity: interpolate(breathe.value, [0, 1], [0.4, 0.8]),
-    transform: [{ scale: interpolate(breathe.value, [0, 1], [0.85, 1.12]) }],
-  }));
-  const label = useAnimatedStyle(() => ({
-    opacity: reveal.value,
-    transform: [
-      { translateY: interpolate(reveal.value, [0, 1], [7, 0]) },
-      { scale: interpolate(reveal.value, [0, 1], [0.9, 1]) },
-    ],
-  }));
-
-  return (
-    <Pressable
-      onPressIn={() => {
-        held.current = false;
-        reveal.value = withTiming(1, { duration: 220, easing: Easing.out(Easing.cubic) });
-      }}
-      onLongPress={() => {
-        held.current = true;
-      }}
-      delayLongPress={300}
-      onPress={() => {
-        if (!held.current) onEnter();
-      }}
-      onPressOut={() => {
-        reveal.value = withTiming(0, { duration: 200, easing: Easing.in(Easing.quad) });
-      }}
-      hitSlop={20}
-      style={[styles.marker, { left: `${def.x * 100}%`, top: `${def.y * 100}%` }]}
-      accessibilityRole="button"
-      accessibilityLabel={t.name}>
-      <Animated.View style={styles.markerLabelWrap}>
-        <Animated.View style={[styles.markerLabel, { borderColor: t.glow, shadowColor: t.glow }, label]}>
-          <Text style={styles.markerLabelText}>{t.name}</Text>
-        </Animated.View>
-      </Animated.View>
-      <Animated.View style={[styles.markerRing, { borderColor: t.glow }, ring]} />
-      <Animated.View style={[styles.markerCore, { backgroundColor: t.glow, shadowColor: t.glow }, core]} />
-    </Pressable>
   );
 }
 
@@ -221,43 +175,17 @@ const styles = StyleSheet.create({
   },
   sealText: { fontFamily: AppFonts.bodyMedium, fontSize: 13, color: '#5a3320', letterSpacing: 0.3 },
 
-  marker: {
-    position: 'absolute',
-    width: 40,
-    height: 40,
-    marginLeft: -20,
-    marginTop: -20,
+  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: 44 },
+  elderDays: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-  },
-  markerLabelWrap: {
-    position: 'absolute',
-    bottom: 27,
-    left: -100,
-    right: -100,
-    alignItems: 'center',
-    pointerEvents: 'none',
-  },
-  markerLabel: {
-    paddingHorizontal: 13,
-    paddingVertical: 5,
-    borderRadius: 14,
-    backgroundColor: 'rgba(247,240,222,0.94)',
+    gap: 8,
+    paddingHorizontal: 18,
+    paddingVertical: 11,
+    borderRadius: 24,
+    backgroundColor: 'rgba(46,28,15,0.9)',
     borderWidth: StyleSheet.hairlineWidth,
-    shadowOpacity: 0.45,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 5,
+    borderColor: '#e6c27a',
   },
-  markerLabelText: { fontFamily: AppFonts.display, fontSize: 17, color: '#3f2d18', letterSpacing: 0.4 },
-  markerRing: { position: 'absolute', width: 24, height: 24, borderRadius: 12, borderWidth: 2 },
-  markerCore: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    shadowOpacity: 0.95,
-    shadowRadius: 7,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 6,
-  },
+  elderDaysText: { fontFamily: AppFonts.displayMedium, fontSize: 18, color: '#f4e6c4', letterSpacing: 0.3 },
 });

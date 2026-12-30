@@ -16,6 +16,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ReadingProvider } from '@/state/reading';
+import { TalesProvider } from '@/state/tales';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -39,14 +40,16 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <ReadingProvider>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: '#0a0e24' },
-              animation: 'fade',
-              animationDuration: 260,
-            }}
-          />
+          <TalesProvider>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: '#0a0e24' },
+                animation: 'fade',
+                animationDuration: 260,
+              }}
+            />
+          </TalesProvider>
         </ReadingProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

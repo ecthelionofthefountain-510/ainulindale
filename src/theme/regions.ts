@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -106,6 +106,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#e8cf82',
     accentSoft: '#cdd6ec',
     glow: '#f0dd9a',
+  },
+  beleriand: {
+    key: 'beleriand',
+    name: 'Beleriand',
+    tagline: 'Tales of the First Age',
+    mode: 'dark',
+    // The Elder Days by firelight: charred wood, old parchment, Silmaril gold.
+    sky: ['#120d0a', '#1d1510', '#33241a'],
+    surface: '#241a13',
+    surfaceAlt: '#33261b',
+    border: '#5a4430',
+    text: '#f1e6cf',
+    textMuted: '#b09a7c',
+    accent: '#e6c27a',
+    accentSoft: '#f0dcae',
+    glow: '#ffdf9a',
   },
 };
 

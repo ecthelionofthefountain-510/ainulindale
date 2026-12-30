@@ -1,6 +1,6 @@
 /**
  * Deeds of Renown — Minas Tirith's achievements, revealed when you enter the
- * halls of the kings. Each deed is earned as your reading grows. Slides up like
+ * halls of the kings. Deeds are earned by reading, and in the tales of the First Age. Slides up like
  * the other regions' sheets so Gondor belongs to the same app.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -8,31 +8,50 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { TOTAL_WORKS } from '@/data/works';
+import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { useReading } from '@/state/reading';
+import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
 const t = getRegion('minas-tirith');
 const SHEET = regionSheetStyle(t, '#141c30');
 
+interface Deeds {
+  readCount: number;
+  finished: HeroId[];
+  won: HeroId[];
+}
+
 interface Achievement {
   icon: keyof typeof MaterialCommunityIcons.glyphMap;
   title: string;
   detail: string;
-  unlocked: (readCount: number) => boolean;
+  unlocked: (deeds: Deeds) => boolean;
 }
 
+const BATTLES = HERO_IDS.filter((id) => TALES[id].battle);
+const includesAll = (have: HeroId[], need: HeroId[]) => need.every((id) => have.includes(id));
+
 const ACHIEVEMENTS: Achievement[] = [
-  { icon: 'ring', title: 'There and Back Again', detail: 'Read your first work', unlocked: (n) => n >= 1 },
-  { icon: 'bookshelf', title: 'A Well-Stocked Hobbit-hole', detail: 'Read five works', unlocked: (n) => n >= 5 },
-  { icon: 'tree', title: 'The White Tree Blooms', detail: 'Read half the legendarium', unlocked: (n) => n >= Math.ceil(TOTAL_WORKS / 2) },
-  { icon: 'crown', title: 'Master of the Lore', detail: 'Read every work', unlocked: (n) => n >= TOTAL_WORKS },
+  { icon: 'ring', title: 'There and Back Again', detail: 'Read your first work', unlocked: ({ readCount }) => readCount >= 1 },
+  { icon: 'bookshelf', title: 'A Well-Stocked Hobbit-hole', detail: 'Read five works', unlocked: ({ readCount }) => readCount >= 5 },
+  { icon: 'tree', title: 'The White Tree Blooms', detail: 'Read half the legendarium', unlocked: ({ readCount }) => readCount >= Math.ceil(TOTAL_WORKS / 2) },
+  { icon: 'crown', title: 'Master of the Lore', detail: 'Read every work', unlocked: ({ readCount }) => readCount >= TOTAL_WORKS },
+  { icon: 'star-four-points', title: 'Into the Elder Days', detail: 'Finish a tale of the First Age', unlocked: ({ finished }) => finished.length >= 1 },
+  { icon: 'sword-cross', title: 'Day Shall Come Again', detail: 'Win a battle of the First Age', unlocked: ({ won }) => won.length >= 1 },
+  { icon: 'fire', title: 'The Doom of the Noldor', detail: 'Finish the tales of Fëanor and Fingolfin', unlocked: ({ finished }) => includesAll(finished, ['feanor', 'fingolfin']) },
+  { icon: 'flower', title: 'The Great Tales', detail: 'Finish Beren, Lúthien, Túrin and Tuor', unlocked: ({ finished }) => includesAll(finished, ['beren', 'luthien', 'turin', 'tuor']) },
+  { icon: 'shield-star', title: 'Unconquered', detail: `Win all ${BATTLES.length} battles`, unlocked: ({ won }) => includesAll(won, BATTLES) },
+  { icon: 'book-open-page-variant', title: 'Keeper of the Elder Days', detail: `Finish all ${HERO_IDS.length} tales`, unlocked: ({ finished }) => includesAll(finished, HERO_IDS) },
 ];
 
 export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { readCount } = useReading();
+  const { finished, won } = useTales();
+  const deeds: Deeds = { readCount, finished, won };
 
-  const earned = ACHIEVEMENTS.filter((a) => a.unlocked(readCount)).length;
+  const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 
   return (
     <Sheet
@@ -51,7 +70,7 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
       }>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {ACHIEVEMENTS.map((a) => {
-          const done = a.unlocked(readCount);
+          const done = a.unlocked(deeds);
           return (
             <View key={a.title} style={[styles.card, done && { borderColor: t.accent }]}>
               <View style={[styles.iconWrap, { backgroundColor: done ? `${t.accent}22` : t.surfaceAlt }]}>
