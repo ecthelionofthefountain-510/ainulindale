@@ -3,7 +3,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
+  SharedValue,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withRepeat,
   withTiming,
@@ -11,8 +13,8 @@ import Animated, {
 
 import { AppFonts } from '@/theme/fonts';
 
-/** A place on a map: a soft breathing glow, a slow ring pulsing out, and its name
- *  on a scrap of parchment beneath. */
+/** A place on a map: slow rings pulsing out around it, leaving the painting itself
+ *  clear, and its name on a scrap of parchment beneath. */
 export function MapMarker({
   name,
   glow,
@@ -31,21 +33,10 @@ export function MapMarker({
   onEnter: () => void;
 }) {
   const pulse = useSharedValue(0);
-  const breathe = useSharedValue(0);
 
   useEffect(() => {
-    pulse.value = withRepeat(withTiming(1, { duration: 3000, easing: Easing.out(Easing.quad) }), -1, false);
-    breathe.value = withRepeat(withTiming(1, { duration: 1900, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [pulse, breathe]);
-
-  const ring = useAnimatedStyle(() => ({
-    opacity: interpolate(pulse.value, [0, 1], [0.75, 0]),
-    transform: [{ scale: interpolate(pulse.value, [0, 1], [0.5, 2.6]) }],
-  }));
-  const core = useAnimatedStyle(() => ({
-    opacity: interpolate(breathe.value, [0, 1], [0.85, 1]),
-    transform: [{ scale: interpolate(breathe.value, [0, 1], [0.85, 1.12]) }],
-  }));
+    pulse.value = withRepeat(withTiming(1, { duration: 4200, easing: Easing.linear }), -1, false);
+  }, [pulse]);
 
   return (
     <Pressable
@@ -54,13 +45,26 @@ export function MapMarker({
       style={[styles.marker, { left: `${x * 100}%`, top: `${y * 100}%` }]}
       accessibilityRole="button"
       accessibilityLabel={name}>
+      <Ring pulse={pulse} glow={glow} delay={0} />
+      <Ring pulse={pulse} glow={glow} delay={0.5} />
       <View style={[styles.label, nameAbove ? styles.labelAbove : styles.labelBelow]}>
         <Text style={styles.labelText}>{name}</Text>
       </View>
-      <Animated.View style={[styles.markerRing, { borderColor: glow }, ring]} />
-      <Animated.View style={[styles.markerCore, { backgroundColor: glow, boxShadow: `0 0 9px 3px ${glow}` }, core]} />
     </Pressable>
   );
+}
+
+/** One of two rings, half a beat apart, so that there is always one to be seen. */
+function Ring({ pulse, glow, delay }: { pulse: SharedValue<number>; glow: string; delay: number }) {
+  const still = useReducedMotion();
+  const style = useAnimatedStyle(() => {
+    const at = still ? 0.35 + delay / 2 : (pulse.value + delay) % 1;
+    return {
+      opacity: interpolate(at, [0, 0.2, 0.55, 1], [0, 1, 0.8, 0]),
+      transform: [{ scale: interpolate(at, [0, 1], [0.35, 1]) }],
+    };
+  });
+  return <Animated.View style={[styles.ring, { borderColor: glow }, style]} />;
 }
 
 const styles = StyleSheet.create({
@@ -85,13 +89,14 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: 'rgba(226,200,156,0.78)',
   },
-  markerRing: { position: 'absolute', width: 24, height: 24, borderRadius: 12, borderWidth: 2 },
-  markerCore: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
-    // A dark rim, or the paler glows are lost on the parchment.
-    borderWidth: 2,
-    borderColor: '#2a180b',
+  ring: {
+    position: 'absolute',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 3,
+    pointerEvents: 'none',
+    // Dark edges, or the paler glows are lost on the parchment.
+    boxShadow: '0 0 0 1px rgba(42,24,11,0.65), inset 0 0 0 1px rgba(42,24,11,0.65)',
   },
 });
