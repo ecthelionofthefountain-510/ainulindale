@@ -57,6 +57,7 @@ export function SceneView({
   title,
   subtitle,
   overlays,
+  onImage,
   zoomed = false,
   children,
 }: {
@@ -68,6 +69,8 @@ export function SceneView({
   title: string;
   subtitle?: string;
   overlays?: ReactNode;
+  /** Something painted onto the image itself: gets a box of the image's shape, and moves with it. */
+  onImage?: { ratio: number; children: ReactNode };
   /** When a panel is open, push the world in a little — "closing in" on the object. */
   zoomed?: boolean;
   children?: ReactNode;
@@ -138,6 +141,11 @@ export function SceneView({
           ) : (
             placeholder ?? <PlaceholderArt region={region} />
           )}
+          {onImage ? (
+            <View style={styles.onImage}>
+              <View style={{ height: '100%', aspectRatio: onImage.ratio }}>{onImage.children}</View>
+            </View>
+          ) : null}
           {hotspots.map((h) => (
             <HotspotButton key={h.id} spec={h} accent={t.glow} quiet={zoomed} />
           ))}
@@ -264,6 +272,9 @@ const styles = StyleSheet.create({
   // The scenes are painted for a phone. On anything wider the stage keeps that
   // shape, so the objects and their hotspots stay together.
   stage: { height: '100%', aspectRatio: 0.5, maxWidth: '100%', alignSelf: 'center', overflow: 'hidden' },
+  // The stage is always narrower than the image, so `cover` fits its height and
+  // trims the sides evenly, as centring does here.
+  onImage: { ...StyleSheet.absoluteFill, alignItems: 'center', pointerEvents: 'none' },
   chrome: { ...StyleSheet.absoluteFill },
   caption: { position: 'absolute', top: '50%', marginTop: 12, width: 176, alignItems: 'center' },
   // A soft pool of shadow, so the words hold on bright stone and window light.

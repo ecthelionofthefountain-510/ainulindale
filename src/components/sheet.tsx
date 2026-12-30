@@ -53,6 +53,8 @@ export function Sheet({
   children?: ReactNode;
 }) {
   const { height } = useWindowDimensions();
+  // For the gesture's sums only. The pages are pre-rendered without a window, and
+  // a height written from this would stay 0 when a scene is opened by its own link.
   const panelH = height * heightRatio;
   const travel = panelH + 80;
 
@@ -104,7 +106,7 @@ export function Sheet({
   return (
     <View style={[StyleSheet.absoluteFill, { pointerEvents: open ? 'auto' : 'none' }]}>
       <AnimatedPressable style={[styles.backdrop, backdropStyle]} onPress={onClose} accessibilityLabel={closeLabel} />
-      <Animated.View style={[styles.sheet, style, { height: panelH }, sheetStyle]}>
+      <Animated.View style={[styles.sheet, style, { height: `${heightRatio * 100}%` }, sheetStyle]}>
         <GestureDetector gesture={pan}>
           <View>{header}</View>
         </GestureDetector>

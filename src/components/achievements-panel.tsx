@@ -8,8 +8,10 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { TOTAL_WORKS } from '@/data/works';
+import { FULL_BLOOM } from '@/data/white-tree';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { useReading } from '@/state/reading';
+import { useReadingDays } from '@/state/reading-days';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
@@ -19,6 +21,8 @@ const SHEET = regionSheetStyle(t, '#141c30');
 
 interface Deeds {
   readCount: number;
+  /** Longest run of reading days. */
+  longest: number;
   finished: HeroId[];
   won: HeroId[];
 }
@@ -36,8 +40,10 @@ const includesAll = (have: HeroId[], need: HeroId[]) => need.every((id) => have.
 const ACHIEVEMENTS: Achievement[] = [
   { icon: 'ring', title: 'There and Back Again', detail: 'Read your first work', unlocked: ({ readCount }) => readCount >= 1 },
   { icon: 'bookshelf', title: 'A Well-Stocked Hobbit-hole', detail: 'Read five works', unlocked: ({ readCount }) => readCount >= 5 },
-  { icon: 'tree', title: 'The White Tree Blooms', detail: 'Read half the legendarium', unlocked: ({ readCount }) => readCount >= Math.ceil(TOTAL_WORKS / 2) },
+  { icon: 'book-multiple', title: 'Halfway Through the Ages', detail: 'Read half the legendarium', unlocked: ({ readCount }) => readCount >= Math.ceil(TOTAL_WORKS / 2) },
   { icon: 'crown', title: 'Master of the Lore', detail: 'Read every work', unlocked: ({ readCount }) => readCount >= TOTAL_WORKS },
+  { icon: 'sprout', title: 'The Sapling on Mindolluin', detail: 'Read seven days in a row', unlocked: ({ longest }) => longest >= 7 },
+  { icon: 'tree', title: 'The White Tree Blooms', detail: `Read ${FULL_BLOOM} days in a row`, unlocked: ({ longest }) => longest >= FULL_BLOOM },
   { icon: 'star-four-points', title: 'Into the Elder Days', detail: 'Finish a tale of the First Age', unlocked: ({ finished }) => finished.length >= 1 },
   { icon: 'sword-cross', title: 'Day Shall Come Again', detail: 'Win a battle of the First Age', unlocked: ({ won }) => won.length >= 1 },
   { icon: 'fire', title: 'The Doom of the Noldor', detail: 'Finish the tales of Fëanor and Fingolfin', unlocked: ({ finished }) => includesAll(finished, ['feanor', 'fingolfin']) },
@@ -48,8 +54,9 @@ const ACHIEVEMENTS: Achievement[] = [
 
 export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { readCount } = useReading();
+  const { longest } = useReadingDays();
   const { finished, won } = useTales();
-  const deeds: Deeds = { readCount, finished, won };
+  const deeds: Deeds = { readCount, longest, finished, won };
 
   const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 
@@ -88,7 +95,7 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
             </View>
           );
         })}
-        <Text style={styles.footnote}>More honours are graven here as the app grows — stats, streaks and titles.</Text>
+        <Text style={styles.footnote}>More honours are graven here as the app grows.</Text>
       </ScrollView>
     </Sheet>
   );
