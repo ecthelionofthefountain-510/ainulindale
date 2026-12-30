@@ -7,11 +7,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
-const STORAGE_KEY = 'arda.days.v1';
+export const DAYS_KEY = 'arda.days.v1';
 
 const two = (n: number) => String(n).padStart(2, '0');
 /** The local calendar day, as "2026-12-30". */
 export const dayOf = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+
+/** Keeps only real calendar days, each once, in order. */
+export function soundDays(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && shiftDay(d, 0) === d))].sort();
+}
 
 /** The calendar day `offset` days from `key`; safe across clock changes. */
 export function shiftDay(key: string, offset: number): string {
@@ -59,10 +65,9 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        const saved: unknown = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(saved)) {
-          const sound = saved.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
+        const raw = await AsyncStorage.getItem(DAYS_KEY);
+        if (raw) {
+          const sound = soundDays(JSON.parse(raw));
           setDays((prev) => new Set([...sound, ...prev]));
         }
       } catch {
@@ -74,7 +79,7 @@ export function ReadingDaysProvider({ children }: { children: React.ReactNode })
   }, []);
 
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify([...days].sort())).catch(() => {});
+    if (ready) AsyncStorage.setItem(DAYS_KEY, JSON.stringify([...days].sort())).catch(() => {});
   }, [days, ready]);
 
   // The app may lie open past midnight, or be picked up again the next morning.

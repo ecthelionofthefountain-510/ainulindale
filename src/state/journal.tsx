@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { WORKS } from '@/data/works';
 
-const STORAGE_KEY = 'arda.journal.v1';
+export const JOURNAL_KEY = 'arda.journal.v1';
 const MOST_PAGES = 9999;
 
 export interface Bookmark {
@@ -46,7 +46,7 @@ const JournalContext = createContext<JournalState | null>(null);
 const whole = (n: unknown, most = MOST_PAGES): number =>
   typeof n === 'number' && Number.isFinite(n) ? Math.max(0, Math.min(most, Math.floor(n))) : 0;
 
-function sanitise(raw: unknown): Journal {
+export function soundJournal(raw: unknown): Journal {
   if (typeof raw !== 'object' || raw === null) return EMPTY;
   const saved = raw as Partial<Record<keyof Journal, unknown>>;
   const marks = (typeof saved.bookmarks === 'object' && saved.bookmarks !== null ? saved.bookmarks : {}) as Record<
@@ -71,8 +71,8 @@ export function JournalProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) setJournal(sanitise(JSON.parse(raw)));
+        const raw = await AsyncStorage.getItem(JOURNAL_KEY);
+        if (raw) setJournal(soundJournal(JSON.parse(raw)));
       } catch {
         // First run or unreadable store: start fresh.
       } finally {
@@ -82,7 +82,7 @@ export function JournalProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(journal)).catch(() => {});
+    if (ready) AsyncStorage.setItem(JOURNAL_KEY, JSON.stringify(journal)).catch(() => {});
   }, [journal, ready]);
 
   const begin = useCallback((id: string) => {

@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 
-const STORAGE_KEY = 'arda.tales.v1';
+export const TALES_KEY = 'arda.tales.v1';
 
 export interface TaleProgress {
   trail: number[];
@@ -38,7 +38,7 @@ interface TalesState {
 const TalesContext = createContext<TalesState | null>(null);
 
 /** Keeps only what still fits the tales as they are now written. */
-function sanitise(raw: unknown): Progress {
+export function soundTales(raw: unknown): Progress {
   const out: Progress = {};
   if (typeof raw !== 'object' || raw === null) return out;
   for (const hero of HERO_IDS) {
@@ -59,8 +59,8 @@ export function TalesProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) setProgress(sanitise(JSON.parse(raw)));
+        const raw = await AsyncStorage.getItem(TALES_KEY);
+        if (raw) setProgress(soundTales(JSON.parse(raw)));
       } catch {
         // First run or unreadable store: start fresh.
       } finally {
@@ -70,7 +70,7 @@ export function TalesProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(progress)).catch(() => {});
+    if (ready) AsyncStorage.setItem(TALES_KEY, JSON.stringify(progress)).catch(() => {});
   }, [progress, ready]);
 
   const change = useCallback((hero: HeroId, edit: (p: TaleProgress) => TaleProgress) => {

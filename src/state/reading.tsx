@@ -6,7 +6,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'arda.reading.v1';
+import { WORKS } from '@/data/works';
+
+export const READING_KEY = 'arda.reading.v1';
+
+/** Keeps only works on the shelf. */
+export function soundReading(raw: unknown): string[] {
+  return Array.isArray(raw) ? WORKS.filter((w) => raw.includes(w.id)).map((w) => w.id) : [];
+}
 
 interface ReadingState {
   ready: boolean;
@@ -26,8 +33,8 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) setReadIds(new Set(JSON.parse(raw) as string[]));
+        const raw = await AsyncStorage.getItem(READING_KEY);
+        if (raw) setReadIds(new Set(soundReading(JSON.parse(raw))));
       } catch {
         // First run or unreadable store — start empty.
       } finally {
@@ -37,7 +44,7 @@ export function ReadingProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persist = useCallback((next: Set<string>) => {
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify([...next])).catch(() => {});
+    AsyncStorage.setItem(READING_KEY, JSON.stringify([...next])).catch(() => {});
   }, []);
 
   const toggle = useCallback(

@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { CLIMB_FLOORS, ROUND_LENGTH, TIERS } from '@/data/trials';
 
-const STORAGE_KEY = 'arda.trials.v1';
+export const TRIALS_KEY = 'arda.trials.v1';
 
 /** True answers in a row for the torch to burn at its highest. */
 export const FULL_FIRE = 20;
@@ -37,7 +37,7 @@ const TrialsContext = createContext<TrialsState | null>(null);
 const count = (n: unknown): number => (typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : 0);
 
 /** Keeps only what is sound, and fits the tiers as they now are. */
-function sanitise(raw: unknown): TrialsRecord {
+export function soundTrials(raw: unknown): TrialsRecord {
   if (typeof raw !== 'object' || raw === null) return FRESH;
   const saved = raw as Partial<Record<keyof TrialsRecord, unknown>>;
   const rounds = (typeof saved.best === 'object' && saved.best !== null ? saved.best : {}) as Record<string, unknown>;
@@ -57,8 +57,8 @@ export function TrialsProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) setRecord(sanitise(JSON.parse(raw)));
+        const raw = await AsyncStorage.getItem(TRIALS_KEY);
+        if (raw) setRecord(soundTrials(JSON.parse(raw)));
       } catch {
         // First run or unreadable store: start fresh.
       } finally {
@@ -68,7 +68,7 @@ export function TrialsProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(record)).catch(() => {});
+    if (ready) AsyncStorage.setItem(TRIALS_KEY, JSON.stringify(record)).catch(() => {});
   }, [record, ready]);
 
   const recordAnswer = useCallback((right: boolean) => {
