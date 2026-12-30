@@ -1,14 +1,14 @@
 /**
  * Beleriand — the chart of the First Age, and the way into its tales. A place on
- * the map opens a sheet with the heroes whose tales begin there. On a phone the
- * chart fills the screen; on anything wide it is shown whole.
+ * the map opens a sheet with the heroes whose tales begin there. The chart fills
+ * the height of the screen; on a phone it is wider than that and is dragged along.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -26,22 +26,6 @@ const CHART = require('../../assets/beleriand.webp');
 const t = getRegion('beleriand');
 const SHEET = regionSheetStyle(t, '#1a120d');
 
-/**
- * Where the chart lands in a box: filling a tall one, whole within a wide one. On
- * the tallest phones it is squeezed a little, so less is lost at the sides.
- */
-function chartRect(width: number, height: number) {
-  const fill = width / height < 0.7;
-  const byWidth = width / CHART_RATIO >= height;
-  const w = byWidth === fill ? width : height * CHART_RATIO;
-  const h = w / CHART_RATIO;
-  if (fill && w > width) {
-    const squeezed = Math.max(width, w * 0.88);
-    return { left: (width - squeezed) / 2, top: 0, width: squeezed, height: h };
-  }
-  return { left: (width - w) / 2, top: (height - h) / 2, width: w, height: h };
-}
-
 export default function FirstAgeScreen() {
   const router = useRouter();
   const { finished } = useTales();
@@ -49,6 +33,22 @@ export default function FirstAgeScreen() {
   // `place` outlives `open` so the sheet keeps its words while it falls away.
   const [place, setPlace] = useState<BeleriandPlace>(PLACES[0]);
   const [open, setOpen] = useState(false);
+
+  const chart = useRef<ScrollView>(null);
+  const chartWidth = box ? box.height * CHART_RATIO : 0;
+  const viewWidth = box ? Math.min(box.width, chartWidth) : 0;
+  const reach = Math.max(0, chartWidth - viewWidth);
+  // How far along the chart we are; it opens in the middle, with more to either side.
+  const [along, setAlong] = useState(0.5);
+  // The same, exactly: to look at the same place again after a tale or a resize.
+  const exact = useRef(0.5);
+
+  const lookTo = (part: number, animated: boolean) => chart.current?.scrollTo({ x: reach * part, animated });
+
+  // Also when only the screen's width has changed, which the chart itself can't tell.
+  useEffect(() => {
+    if (reach > 0) chart.current?.scrollTo({ x: reach * exact.current, animated: false });
+  }, [reach]);
 
   // The tale to open once the sheet has closed.
   const [chosen, setChosen] = useState<HeroId | null>(null);
@@ -73,33 +73,53 @@ export default function FirstAgeScreen() {
       <StatusBar style="dark" animated />
 
       {box ? (
-        <View style={[styles.chart, chartRect(box.width, box.height)]}>
-          <Image source={CHART} style={StyleSheet.absoluteFill} contentFit="fill" />
-          <LinearGradient
-            colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
-            locations={[0, 0.6, 1]}
-            style={styles.headerScrim}
-          />
-          {PLACES.map((p) => (
-            <View key={p.id} style={[styles.label, { left: `${p.x * 100}%`, top: `${p.y * 100}%` }]}>
-              <Text style={styles.labelText}>{p.name}</Text>
-            </View>
-          ))}
-          {PLACES.map((p) => (
-            <MapMarker
-              key={p.id}
-              name={p.name}
-              glow={p.glow}
-              x={p.x}
-              y={p.y}
-              onEnter={() => {
-                setPlace(p);
-                setOpen(true);
-              }}
+        <ScrollView
+          ref={chart}
+          horizontal
+          style={[styles.chart, { width: viewWidth }]}
+          bounces={false}
+          overScrollMode="never"
+          showsHorizontalScrollIndicator={false}
+          scrollEventThrottle={64}
+          onScroll={(e) => {
+            const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+            // Mid-resize the browser nudges the chart by itself; that isn't a look around.
+            if (reach === 0 || Math.abs(contentSize.width - layoutMeasurement.width - reach) > 2) return;
+            exact.current = contentOffset.x / reach;
+            setAlong(Math.round(exact.current * 20) / 20);
+          }}
+          onContentSizeChange={() => lookTo(exact.current, false)}>
+          <View style={{ width: chartWidth, height: box.height, overflow: 'hidden' }}>
+            <Image source={CHART} style={StyleSheet.absoluteFill} contentFit="fill" />
+            <LinearGradient
+              colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
+              locations={[0, 0.6, 1]}
+              style={styles.headerScrim}
             />
-          ))}
-        </View>
+            {PLACES.map((p) => (
+              <View key={p.id} style={[styles.label, p.nameAbove && styles.labelAbove, { left: `${p.x * 100}%`, top: `${p.y * 100}%` }]}>
+                <Text style={styles.labelText}>{p.name}</Text>
+              </View>
+            ))}
+            {PLACES.map((p) => (
+              <MapMarker
+                key={p.id}
+                name={p.name}
+                glow={p.glow}
+                x={p.x}
+                y={p.y}
+                onEnter={() => {
+                  setPlace(p);
+                  setOpen(true);
+                }}
+              />
+            ))}
+          </View>
+        </ScrollView>
       ) : null}
+
+      {reach > 0 && along > 0.05 ? <Edge side="left" onPress={() => lookTo(Math.max(0, along - 0.5), true)} /> : null}
+      {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookTo(Math.min(1, along + 0.5), true)} /> : null}
 
       <SafeAreaView edges={['top']} style={styles.header}>
         <Text style={styles.title}>Beleriand</Text>
@@ -136,6 +156,20 @@ export default function FirstAgeScreen() {
   );
 }
 
+/** A quiet arrow where the chart goes on beyond the screen. */
+function Edge({ side, onPress }: { side: 'left' | 'right'; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={10}
+      style={[styles.edge, side === 'left' ? { left: 6 } : { right: 6 }]}
+      accessibilityRole="button"
+      accessibilityLabel={side === 'left' ? 'Look west' : 'Look east'}>
+      <MaterialCommunityIcons name={side === 'left' ? 'chevron-left' : 'chevron-right'} size={22} color="#f4e6c4" />
+    </Pressable>
+  );
+}
+
 function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
   const { progressOf } = useTales();
   const { trail, finished, won } = progressOf(hero);
@@ -162,9 +196,20 @@ function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#2a1c12', overflow: 'hidden' },
-  chart: { position: 'absolute' },
+  chart: { position: 'absolute', top: 0, bottom: 0, alignSelf: 'center' },
+  edge: {
+    position: 'absolute',
+    bottom: 32,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(46,28,15,0.72)',
+  },
   // Centred just beneath the drawing it names; the marker above takes the touch.
   label: { position: 'absolute', width: 120, marginLeft: -60, marginTop: 17, alignItems: 'center', pointerEvents: 'none' },
+  labelAbove: { marginTop: -36 },
   labelText: {
     fontFamily: AppFonts.displayMedium,
     fontSize: 15,
