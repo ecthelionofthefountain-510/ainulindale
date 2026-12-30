@@ -27,6 +27,7 @@ import Animated, {
 
 import { useBackGuard } from '@/hooks/use-back-guard';
 import { AppFonts } from '@/theme/fonts';
+import { Vignette } from '@/components/vignette';
 import { getRegion, RegionKey } from '@/theme/regions';
 
 /** How much the world image is zoomed, leaving bleed room at the edges for real art. */
@@ -138,7 +139,7 @@ export function SceneView({
 
       {overlays}
 
-      <View pointerEvents="none" style={styles.vignette} />
+      <Vignette rgb="0,0,0" strength={0.34} />
 
       <SafeAreaView style={styles.chrome} edges={['top']} pointerEvents="box-none">
         <Animated.View style={[styles.topRow, chromeStyle]} pointerEvents="box-none">
@@ -239,12 +240,6 @@ function PlaceholderArt({ region }: { region: RegionKey }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0b0705', overflow: 'hidden' },
-  vignette: {
-    ...StyleSheet.absoluteFill,
-    borderWidth: 44,
-    borderColor: 'rgba(0,0,0,0.3)',
-    borderRadius: 40,
-  },
   chrome: { ...StyleSheet.absoluteFill },
   topRow: {
     flexDirection: 'row',

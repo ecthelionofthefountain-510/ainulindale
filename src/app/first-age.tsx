@@ -8,7 +8,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
 import { PORTRAITS } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
+import { whenHistorySettles } from '@/hooks/use-back-guard';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
@@ -25,12 +26,19 @@ const CHART = require('../../assets/beleriand.webp');
 const t = getRegion('beleriand');
 const SHEET = regionSheetStyle(t, '#1a120d');
 
-/** Where the chart lands in a box: filling a tall one, whole within a wide one. */
+/**
+ * Where the chart lands in a box: filling a tall one, whole within a wide one. On
+ * the tallest phones it is squeezed a little, so less is lost at the sides.
+ */
 function chartRect(width: number, height: number) {
   const fill = width / height < 0.7;
   const byWidth = width / CHART_RATIO >= height;
   const w = byWidth === fill ? width : height * CHART_RATIO;
   const h = w / CHART_RATIO;
+  if (fill && w > width) {
+    const squeezed = Math.max(width, w * 0.88);
+    return { left: (width - squeezed) / 2, top: 0, width: squeezed, height: h };
+  }
   return { left: (width - w) / 2, top: (height - h) / 2, width: w, height: h };
 }
 
@@ -42,10 +50,21 @@ export default function FirstAgeScreen() {
   const [place, setPlace] = useState<BeleriandPlace>(PLACES[0]);
   const [open, setOpen] = useState(false);
 
+  // The tale to open once the sheet has closed.
+  const [chosen, setChosen] = useState<HeroId | null>(null);
+
   const begin = (hero: HeroId) => {
     setOpen(false);
-    router.navigate({ pathname: '/tale/[hero]', params: { hero } });
+    setChosen(hero);
   };
+
+  useEffect(() => {
+    if (open || !chosen) return;
+    whenHistorySettles(() => {
+      setChosen(null);
+      router.navigate({ pathname: '/tale/[hero]', params: { hero: chosen } });
+    });
+  }, [open, chosen, router]);
 
   return (
     <View
@@ -56,6 +75,16 @@ export default function FirstAgeScreen() {
       {box ? (
         <View style={[styles.chart, chartRect(box.width, box.height)]}>
           <Image source={CHART} style={StyleSheet.absoluteFill} contentFit="fill" />
+          <LinearGradient
+            colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
+            locations={[0, 0.6, 1]}
+            style={styles.headerScrim}
+          />
+          {PLACES.map((p) => (
+            <View key={p.id} style={[styles.label, { left: `${p.x * 100}%`, top: `${p.y * 100}%` }]}>
+              <Text style={styles.labelText}>{p.name}</Text>
+            </View>
+          ))}
           {PLACES.map((p) => (
             <MapMarker
               key={p.id}
@@ -72,11 +101,6 @@ export default function FirstAgeScreen() {
         </View>
       ) : null}
 
-      <LinearGradient
-        colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
-        locations={[0, 0.6, 1]}
-        style={styles.headerScrim}
-      />
       <SafeAreaView edges={['top']} style={styles.header}>
         <Text style={styles.title}>Beleriand</Text>
         <Text style={styles.subtitle}>
@@ -139,6 +163,17 @@ function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#2a1c12', overflow: 'hidden' },
   chart: { position: 'absolute' },
+  // Centred just beneath the drawing it names; the marker above takes the touch.
+  label: { position: 'absolute', width: 120, marginLeft: -60, marginTop: 17, alignItems: 'center', pointerEvents: 'none' },
+  labelText: {
+    fontFamily: AppFonts.displayMedium,
+    fontSize: 15,
+    lineHeight: 17,
+    color: '#2a180b',
+    paddingHorizontal: 6,
+    borderRadius: 8,
+    backgroundColor: 'rgba(226,200,156,0.78)',
+  },
 
   headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 118, pointerEvents: 'none' },
   header: { alignItems: 'center', paddingTop: 10, pointerEvents: 'none' },

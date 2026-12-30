@@ -21,12 +21,19 @@ interface Guard {
 const stack: Guard[] = [];
 /** Pops we trigger ourselves (to drop a guard's entry) and must hide from the router. */
 let ownPops = 0;
+/** Waiting for those pops to land. */
+let settled: (() => void)[] = [];
 let listening = false;
 
 function onPopState(e: PopStateEvent) {
   if (ownPops > 0) {
     ownPops--;
     e.stopImmediatePropagation();
+    if (ownPops === 0) {
+      const waiting = settled;
+      settled = [];
+      waiting.forEach((run) => run());
+    }
     return;
   }
   const top = stack.pop();
@@ -34,6 +41,16 @@ function onPopState(e: PopStateEvent) {
   e.stopImmediatePropagation();
   top.consumed = true;
   top.onBack();
+}
+
+/**
+ * Run something once the history is still. Closing a guarded sheet takes a history
+ * entry back a moment later; navigating before that has landed would have the new
+ * page taken back instead. Call it from an effect, after the sheet has closed.
+ */
+export function whenHistorySettles(run: () => void) {
+  if (ownPops === 0) run();
+  else settled.push(run);
 }
 
 export function useBackGuard(active: boolean, onBack: () => void) {

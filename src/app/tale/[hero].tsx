@@ -143,7 +143,7 @@ function Page({
       <StatusBar style="light" animated />
       <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
         <View style={[styles.picture, { height: height * 0.46 }]}>
-          <Image source={TALE_ART[art]} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
+          <Image source={TALE_ART[art]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" transition={300} />
           <LinearGradient
             colors={['rgba(18,13,10,0.55)', 'rgba(18,13,10,0)', 'rgba(18,13,10,0)', t.sky[0]]}
             locations={[0, 0.25, 0.62, 1]}

@@ -26,6 +26,7 @@ import { MapMarker } from '@/components/map-marker';
 import { TOTAL_WORKS } from '@/data/works';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
+import { Vignette } from '@/components/vignette';
 import { getRegion, RegionKey } from '@/theme/regions';
 
 const MIDDLE_EARTH = require('../../assets/middle-earth.webp');
@@ -109,7 +110,7 @@ export default function MapScreen() {
         ))}
       </Animated.View>
 
-      <View pointerEvents="none" style={styles.burntEdge} />
+      <Vignette rgb="58,38,20" strength={0.4} />
 
       <LinearGradient
         colors={['rgba(244,235,212,0.92)', 'rgba(244,235,212,0.5)', 'rgba(244,235,212,0)']}
@@ -149,12 +150,6 @@ export default function MapScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#c9aa7c', overflow: 'hidden' },
-  burntEdge: {
-    ...StyleSheet.absoluteFill,
-    borderWidth: 26,
-    borderColor: 'rgba(58,38,20,0.34)',
-    borderRadius: 30,
-  },
   headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: '24%' },
   diveFlash: { backgroundColor: '#0a0e24' },
 
