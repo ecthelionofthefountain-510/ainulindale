@@ -240,12 +240,12 @@ function PlaceholderArt({ region }: { region: RegionKey }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0b0705', overflow: 'hidden' },
   vignette: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     borderWidth: 44,
     borderColor: 'rgba(0,0,0,0.3)',
     borderRadius: 40,
   },
-  chrome: { ...StyleSheet.absoluteFillObject },
+  chrome: { ...StyleSheet.absoluteFill },
   topRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   mapText: { fontFamily: AppFonts.bodyMedium, fontSize: 12, color: '#e9dcbc', letterSpacing: 0.3 },
 
   hotspot: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderRadius: 16 },
-  hotspotFill: { ...StyleSheet.absoluteFillObject, borderRadius: 16, borderWidth: 1.5 },
+  hotspotFill: { ...StyleSheet.absoluteFill, borderRadius: 16, borderWidth: 1.5 },
   hotspotCenter: { alignItems: 'center', justifyContent: 'center' },
   hotspotRing: { position: 'absolute', width: 22, height: 22, borderRadius: 11, borderWidth: 1.5 },
   hotspotDot: { width: 7, height: 7, borderRadius: 4, opacity: 0.85 },

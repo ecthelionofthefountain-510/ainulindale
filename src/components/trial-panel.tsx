@@ -1,15 +1,15 @@
 /**
- * The Trial — Mordor's quiz, revealed when you pass the great gate. One question
- * at a time; the fire marks the true answer. Slides up like the Shire's Bookshelf
+ * The Trial — Mordor's quiz, revealed when you pass the great gate. Choose how
+ * deep to go, then one question at a time; the fire marks the true answer. Slides up like the Shire's Bookshelf
  * and Rivendell's Compendium, so every region shares one shape. Real state: score
  * and progress, with a judgement at the end.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
-import { dealTrials, TRIALS } from '@/data/trials';
+import { dealTrials, ROUND_LENGTH, TIERS, Trial, TrialTier } from '@/data/trials';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
@@ -30,15 +30,18 @@ function judgement(score: number, total: number): string {
 }
 
 export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
-  // A fresh deal each time: questions and their answers in a new order.
-  const [deck, setDeck] = useState(dealTrials);
+  // No tier chosen yet = the descent (the list of tiers) is showing.
+  const [tier, setTier] = useState<TrialTier | null>(null);
+  const [deck, setDeck] = useState<Trial[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const restart = () => {
-    setDeck(dealTrials());
+  // A fresh deal each time: questions and their answers in a new order.
+  const begin = (chosen: TrialTier) => {
+    setTier(chosen);
+    setDeck(dealTrials(chosen));
     setIndex(0);
     setSelected(null);
     setScore(0);
@@ -46,12 +49,12 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
   };
 
   useEffect(() => {
-    if (open) restart();
+    if (open) setTier(null);
   }, [open]);
 
   const trial = deck[index];
   const answered = selected !== null;
-  const isLast = index === TRIALS.length - 1;
+  const isLast = index === deck.length - 1;
 
   const choose = (i: number) => {
     if (answered) return;
@@ -79,26 +82,56 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
         <SheetHeader
           theme={t}
           title="The Trial"
-          tagline={<>{done ? 'Judged' : `Question ${index + 1} of ${TRIALS.length}`} · {score} kept</>}
+          tagline={
+            tier ? (
+              <>
+                {tier.name} · {done ? 'Judged' : `Question ${index + 1} of ${deck.length}`} · {score} kept
+              </>
+            ) : (
+              'Choose how deep you dare to go'
+            )
+          }
           onClose={onClose}
           accent={t.accentSoft}
           spacing={18}
         />
       }>
-      {done ? (
+      {!tier ? (
+        <ScrollView contentContainerStyle={styles.tiers} showsVerticalScrollIndicator={false}>
+          {TIERS.map((it) => (
+            <Pressable
+              key={it.id}
+              onPress={() => begin(it)}
+              style={styles.tier}
+              accessibilityRole="button"
+              accessibilityLabel={`${it.name}, ${it.level}`}>
+              <View style={styles.tierText}>
+                <Text style={styles.tierName}>{it.name}</Text>
+                <Text style={styles.tierLevel}>
+                  {it.level} · {Math.min(it.trials.length, ROUND_LENGTH)} questions
+                </Text>
+              </View>
+              <MaterialCommunityIcons name="chevron-right" size={22} color={t.accentSoft} />
+            </Pressable>
+          ))}
+        </ScrollView>
+      ) : done ? (
         <View style={styles.result}>
           <MaterialCommunityIcons name="fire" size={40} color={t.accent} />
           <Text style={styles.resultScore}>
-            {score} / {TRIALS.length}
+            {score} / {deck.length}
           </Text>
-          <Text style={styles.resultText}>{judgement(score, TRIALS.length)}</Text>
-          <Pressable onPress={restart} style={styles.primaryBtn} accessibilityRole="button">
+          <Text style={styles.resultText}>{judgement(score, deck.length)}</Text>
+          <Pressable onPress={() => begin(tier)} style={styles.primaryBtn} accessibilityRole="button">
             <MaterialCommunityIcons name="restart" size={18} color="#f2ddd4" />
             <Text style={styles.primaryText}>Face it again</Text>
           </Pressable>
+          <Pressable onPress={() => setTier(null)} style={styles.secondaryBtn} accessibilityRole="button">
+            <Text style={styles.secondaryText}>Choose another depth</Text>
+          </Pressable>
         </View>
       ) : (
-        <View style={styles.body}>
+        <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
           <Text style={styles.question}>{trial.question}</Text>
           <View style={styles.options}>
             {trial.options.map((opt, i) => {
@@ -143,15 +176,30 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
               <MaterialCommunityIcons name="arrow-right" size={18} color="#f2ddd4" />
             </Pressable>
           ) : null}
-        </View>
+        </ScrollView>
       )}
     </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
+  tiers: { gap: 10, paddingBottom: 40 },
+  tier: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    backgroundColor: t.surfaceAlt,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: t.border,
+  },
+  tierText: { flex: 1 },
+  tierName: { fontFamily: AppFonts.displayMedium, fontSize: 21, color: t.text },
+  tierLevel: { fontFamily: AppFonts.body, fontSize: 14, color: t.accentSoft },
 
-  body: { flex: 1 },
+  body: { paddingBottom: 40 },
   question: { fontFamily: AppFonts.displayMedium, fontSize: 24, color: t.text, lineHeight: 30, marginBottom: 18 },
   options: { gap: 10 },
   option: {
@@ -176,6 +224,8 @@ const styles = StyleSheet.create({
     backgroundColor: t.accent,
   },
   primaryText: { fontFamily: AppFonts.bodyMedium, fontSize: 16, color: '#f2ddd4' },
+  secondaryBtn: { paddingVertical: 10, paddingHorizontal: 16 },
+  secondaryText: { fontFamily: AppFonts.bodyMedium, fontSize: 15, color: t.accentSoft },
 
   result: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingBottom: 40 },
   resultScore: { fontFamily: AppFonts.display, fontSize: 52, color: t.accentSoft },

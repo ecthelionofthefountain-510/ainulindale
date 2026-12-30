@@ -17,7 +17,7 @@ import { HearthGlow } from '@/components/scene/hearth-glow';
 import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 
-const MINAS_TIRITH = require('../../assets/scenes/minas-tirith.jpg');
+const MINAS_TIRITH = require('../../assets/scenes/minas-tirith.webp');
 
 export default function MinasTirithScene() {
   const [panelOpen, setPanelOpen] = useState(false);

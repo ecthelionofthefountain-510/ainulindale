@@ -165,7 +165,7 @@ export function regionSheetStyle(theme: RegionTheme, backgroundColor: string): V
 }
 
 const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 
   // Taller hit area on top so the grip is easy to catch.

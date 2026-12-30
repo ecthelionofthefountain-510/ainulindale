@@ -19,7 +19,7 @@ import { LorePanel } from '@/components/lore-panel';
 import { HearthGlow } from '@/components/scene/hearth-glow';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 
-const RIVENDELL = require('../../assets/scenes/rivendell.jpg');
+const RIVENDELL = require('../../assets/scenes/rivendell.webp');
 
 export default function RivendellScene() {
   const [panelOpen, setPanelOpen] = useState(false);

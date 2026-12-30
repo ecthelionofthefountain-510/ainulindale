@@ -13,7 +13,7 @@ import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 import { WindowBreeze } from '@/components/scene/window-breeze';
 
-const BAG_END = require('../../assets/scenes/bag-end.jpg');
+const BAG_END = require('../../assets/scenes/bag-end.webp');
 
 export default function ShireScene() {
   const [panelOpen, setPanelOpen] = useState(false);

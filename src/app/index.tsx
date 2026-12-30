@@ -28,7 +28,7 @@ import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion, RegionKey } from '@/theme/regions';
 
-const MIDDLE_EARTH = require('../../assets/middle-earth.jpg');
+const MIDDLE_EARTH = require('../../assets/middle-earth.webp');
 
 interface MarkerDef {
   region: RegionKey;
@@ -196,7 +196,7 @@ function MapMarker({ def, onEnter }: { def: MarkerDef; onEnter: () => void }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#c9aa7c', overflow: 'hidden' },
   burntEdge: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     borderWidth: 26,
     borderColor: 'rgba(58,38,20,0.34)',
     borderRadius: 30,

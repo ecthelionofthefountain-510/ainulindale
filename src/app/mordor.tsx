@@ -1,8 +1,8 @@
 /**
  * Mordor — a descent into the dark. You stand deep in a stone fortress: torches
  * gutter on the walls, a forge-glow seeps up from below, and a great iron gate
- * bars the way down. Pass the gate to face the Trial; the brazier and the far
- * tower are "soon", so the room reads like the Shire's and Rivendell's.
+ * bars the way down. The gate and the far tower both open the Trial, with
+ * its deepening tiers; the brazier is "soon".
  *
  * Placeholder art — swap MordorArt for the real image and keep the hotspots.
  */
@@ -16,7 +16,7 @@ import { SceneToast, Toast } from '@/components/scene/scene-toast';
 import { Hotspot, SceneOverlay, SceneView } from '@/components/scene/scene-view';
 import { TrialPanel } from '@/components/trial-panel';
 
-const MORDOR = require('../../assets/scenes/mordor.jpg');
+const MORDOR = require('../../assets/scenes/mordor.webp');
 
 export default function MordorScene() {
   const [panelOpen, setPanelOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function MordorScene() {
   const hotspots: Hotspot[] = [
     { id: 'gate', x: 0.26, y: 0.5, w: 0.48, h: 0.36, label: 'The iron gate', onPress: () => setPanelOpen(true) },
     { id: 'brazier', x: 0.02, y: 0.36, w: 0.24, h: 0.2, label: 'The torch', onPress: () => say('The brazier · your streak of trials, soon') },
-    { id: 'tower', x: 0.54, y: 0.07, w: 0.36, h: 0.36, label: 'The dark tower', onPress: () => say('The tower · deeper, darker tiers, soon') },
+    { id: 'tower', x: 0.54, y: 0.07, w: 0.36, h: 0.36, label: 'The dark tower', onPress: () => setPanelOpen(true) },
   ];
 
   return (
