@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand' | 'numenor';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -122,6 +122,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#e6c27a',
     accentSoft: '#f0dcae',
     glow: '#ffdf9a',
+  },
+  numenor: {
+    key: 'numenor',
+    name: 'Númenor',
+    tagline: 'The Land of Gift',
+    mode: 'dark',
+    // Deep water and the gold of a proud island.
+    sky: ['#07141d', '#0d2230', '#163647'],
+    surface: '#122b3a',
+    surfaceAlt: '#1a3a4c',
+    border: '#335a6d',
+    text: '#eef0e2',
+    textMuted: '#9dbac4',
+    accent: '#e9c877',
+    accentSoft: '#bfe0e4',
+    glow: '#ffe08a',
   },
 };
 

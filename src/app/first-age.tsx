@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
@@ -105,7 +106,7 @@ export default function FirstAgeScreen() {
                 glow={p.glow}
                 x={p.x}
                 y={p.y}
-              nameAbove={p.nameAbove}
+                nameAbove={p.nameAbove}
                 onEnter={() => {
                   setPlace(p);
                   // The picture each of these tales would open on.
@@ -129,14 +130,7 @@ export default function FirstAgeScreen() {
       </SafeAreaView>
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
-        <Pressable
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-          style={styles.back}
-          accessibilityRole="button"
-          accessibilityLabel="Return to the Third Age">
-          <MaterialCommunityIcons name="map-outline" size={15} color="#f4e6c4" />
-          <Text style={styles.backText}>Return to the Third Age</Text>
-        </Pressable>
+        <AgesBar now="first" />
       </SafeAreaView>
 
       <Sheet
@@ -204,7 +198,7 @@ const styles = StyleSheet.create({
   chart: { position: 'absolute', top: 0, bottom: 0, alignSelf: 'center' },
   edge: {
     position: 'absolute',
-    bottom: 32,
+    bottom: 92,
     width: 38,
     height: 38,
     borderRadius: 19,
@@ -226,18 +220,6 @@ const styles = StyleSheet.create({
     paddingBottom: 26,
     pointerEvents: 'box-none',
   },
-  back: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 22,
-    backgroundColor: 'rgba(46,28,15,0.9)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(230,194,122,0.6)',
-  },
-  backText: { fontFamily: AppFonts.bodyMedium, fontSize: 14, color: '#f4e6c4', letterSpacing: 0.3 },
 
   heroes: { gap: 12, paddingBottom: 40, width: '100%', maxWidth: 560, alignSelf: 'center' },
   lore: { fontFamily: AppFonts.body, fontSize: 17, lineHeight: 25, color: t.text },

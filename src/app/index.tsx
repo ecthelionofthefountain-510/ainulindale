@@ -21,6 +21,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
 import { windowArt } from '@/components/window-view';
@@ -155,14 +156,7 @@ export default function MapScreen() {
       </SafeAreaView>
 
       <SafeAreaView edges={['bottom']} pointerEvents="box-none" style={styles.footer}>
-        <Pressable
-          onPress={() => router.navigate('/first-age')}
-          style={styles.elderDays}
-          accessibilityRole="button"
-          accessibilityLabel="Go back to the First Age">
-          <MaterialCommunityIcons name="star-four-points" size={14} color="#ffe2a0" />
-          <Text style={styles.elderDaysText}>Back to the First Age</Text>
-        </Pressable>
+        <AgesBar now="third" />
       </SafeAreaView>
 
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.diveFlash, flashStyle]} />
@@ -196,16 +190,4 @@ const styles = StyleSheet.create({
   sealText: { fontFamily: AppFonts.bodyMedium, fontSize: 13, color: '#5a3320', letterSpacing: 0.3 },
 
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: 44 },
-  elderDays: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 18,
-    paddingVertical: 11,
-    borderRadius: 24,
-    backgroundColor: 'rgba(46,28,15,0.9)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#e6c27a',
-  },
-  elderDaysText: { fontFamily: AppFonts.displayMedium, fontSize: 18, color: '#f4e6c4', letterSpacing: 0.3 },
 });

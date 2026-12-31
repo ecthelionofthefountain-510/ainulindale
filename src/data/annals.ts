@@ -167,7 +167,7 @@ export const ANNALS: AnnalEra[] = [
       {
         year: 'S.A. 3319',
         title: 'The Downfall of Númenor',
-        body: 'Beguiled by Sauron, the Númenóreans assail Valinor. The world is made round, the isle drowned; Elendil’s ships escape west.',
+        body: 'Beguiled by Sauron, the Númenóreans assail Valinor. The world is made round, the isle drowned; Elendil’s ships escape east to Middle-earth.',
       },
       {
         year: 'S.A. 3441',
