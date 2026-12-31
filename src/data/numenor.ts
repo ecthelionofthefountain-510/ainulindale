@@ -3,69 +3,62 @@
  * places on the isle; coords are fractions of assets/numenor/isle.webp.
  */
 
+import type { MapPlace, Moment } from '@/data/timed-map';
+
 /** Width / height of the chart. */
 export const ISLE_RATIO = 1122 / 1402;
 
-export interface Moment {
-  year: number;
-  title: string;
-  /** Three or four lines on a phone; the panel does not grow. */
-  text: string;
-  /** How dark it has grown, 0..1. */
-  shadow: number;
-}
-
-export const MOMENTS: Moment[] = [
+export const MOMENTS: (Moment & { /** How dark it has grown, 0..1. */ shadow: number })[] = [
   {
-    year: 32,
+    when: 'S.A. 32',
     title: 'The Land of Gift',
     text: 'The Valar raised an island for the Men who had stood against Morgoth. Elros, brother of Elrond, is its first king.',
     shadow: 0,
   },
   {
-    year: 600,
+    when: 'S.A. 600',
     title: 'Sails in the east',
     text: 'The first ships of Númenor reach the shores of Middle-earth. They come as friends, and as teachers.',
     shadow: 0,
   },
   {
-    year: 1800,
+    when: 'S.A. 1800',
     title: 'Lords of the coasts',
     text: 'They who came with gifts now come for tribute. They have all that Men can have, and have begun to envy the Elves their endless life.',
     shadow: 0.12,
   },
   {
-    year: 2251,
+    when: 'S.A. 2251',
     title: 'A people divided',
     text: 'Tar-Atanamir spoke openly against the ban on sailing west, and clung to life until his wits left him. Only the Faithful still welcome the Elves.',
     shadow: 0.24,
   },
   {
-    year: 2899,
+    when: 'S.A. 2899',
     title: 'Lord of the West',
     text: 'Ar-Adûnakhôr takes the sceptre and a title that belongs to Manwë alone. In his days the Elven-tongues are forbidden.',
     shadow: 0.36,
   },
   {
-    year: 3175,
+    when: 'S.A. 3175',
     title: 'A last light',
     text: 'Tar-Palantir repents and tends the White Tree again. But few follow him, and no answer comes out of the West.',
     shadow: 0.2,
   },
   {
-    year: 3262,
+    when: 'S.A. 3262',
     title: 'The prisoner',
     text: 'Ar-Pharazôn brings Sauron home in chains, as a trophy. Before three years have passed, the captive is the king’s closest counsellor.',
     shadow: 0.46,
   },
   {
-    year: 3310,
+    when: 'S.A. 3310',
     title: 'The Great Armament',
     text: 'Afraid of death, the king builds a fleet to take immortality by force. Clouds shaped like eagles come out of the west, with lightning under their wings.',
     shadow: 0.62,
   },
   {
-    year: 3319,
+    when: 'S.A. 3319',
     title: 'The Downfall',
     text: 'The king set foot on the shore of Aman, and the world was changed. The sea took Númenor. Nine ships of the Faithful were blown east, to Middle-earth.',
     shadow: 0.3,
@@ -77,20 +70,7 @@ export const DOWNFALL = MOMENTS.length - 1;
 /** From here Sauron's temple burns in Armenelos. */
 export const TEMPLE = 7;
 
-export interface IslePlace {
-  id: string;
-  name: string;
-  tagline: string;
-  x: number;
-  y: number;
-  glow: string;
-  nameAbove?: boolean;
-  lore: string[];
-  /** What the place has come to, from a certain moment on; the latest one counts. */
-  later: { from: number; text: string }[];
-}
-
-export const ISLE_PLACES: IslePlace[] = [
+export const ISLE_PLACES: MapPlace[] = [
   {
     id: 'sorontil',
     name: 'Sorontil',
@@ -226,7 +206,7 @@ export const ISLE_PLACES: IslePlace[] = [
 ];
 
 /** The only place left, when all is over. */
-export const SUMMIT: IslePlace = {
+export const SUMMIT: MapPlace = {
   id: 'summit',
   name: 'The lost summit',
   tagline: 'where the Pillar of Heaven stood',

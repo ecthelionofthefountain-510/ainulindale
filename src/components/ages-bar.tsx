@@ -15,7 +15,8 @@ const AGES: { age: Age; name: string; land: string; route: Href }[] = [
   { age: 'third', name: 'Third Age', land: 'Middle-earth', route: '/' },
 ];
 
-export function AgesBar({ now }: { now: Age }) {
+/** `land` is where you are, when that isn't the Age's usual map. */
+export function AgesBar({ now, land: elsewhere }: { now: Age; land?: string }) {
   const router = useRouter();
   const travel = (age: Age, route: Href) => {
     if (age === 'third') router.dismissTo(route);
@@ -25,8 +26,9 @@ export function AgesBar({ now }: { now: Age }) {
 
   return (
     <View style={styles.bar}>
-      {AGES.map(({ age, name, land, route }) => {
+      {AGES.map(({ age, name, land: usual, route }) => {
         const here = age === now;
+        const land = (here && elsewhere) || usual;
         return (
           <Pressable
             key={age}

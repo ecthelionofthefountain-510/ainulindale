@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand' | 'numenor';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand' | 'numenor' | 'aman';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -138,6 +138,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#e9c877',
     accentSoft: '#bfe0e4',
     glow: '#ffe08a',
+  },
+  aman: {
+    key: 'aman',
+    name: 'Aman',
+    tagline: 'The Blessed Realm',
+    mode: 'dark',
+    // The hour when the lights of the Two Trees mingle: silver, gold, and deep dusk.
+    sky: ['#0f1030', '#1c1d48', '#2f2c5c'],
+    surface: '#22234c',
+    surfaceAlt: '#2d2e60',
+    border: '#4d4c86',
+    text: '#f3efe2',
+    textMuted: '#b3b2d4',
+    accent: '#f2d27e',
+    accentSoft: '#dbe4f5',
+    glow: '#f2d27e',
   },
 };
 

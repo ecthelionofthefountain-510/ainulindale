@@ -9,6 +9,7 @@ export function YearSlider({
   count,
   at,
   color,
+  ground,
   first,
   last,
   valueText,
@@ -17,6 +18,8 @@ export function YearSlider({
   count: number;
   at: number;
   color: string;
+  /** What the line lies on. */
+  ground: string;
   first: string;
   last: string;
   valueText: string;
@@ -62,8 +65,8 @@ export function YearSlider({
               key={i}
               style={[
                 styles.stop,
-                { left: PAD + ((width - PAD * 2) * i) / (count - 1), backgroundColor: i <= at ? color : '#3f5c69' },
-                i === at && [styles.knob, { borderColor: color }],
+                { left: PAD + ((width - PAD * 2) * i) / (count - 1), backgroundColor: i <= at ? color : 'rgba(170,190,205,0.4)' },
+                i === at && [styles.knob, { borderColor: color, backgroundColor: ground }],
               ]}
             />
           ))}
@@ -102,7 +105,7 @@ const styles = StyleSheet.create({
   line: { flex: 1, height: 44, justifyContent: 'center' },
   rail: { position: 'absolute', left: PAD, right: PAD, top: 21, height: 2, opacity: 0.35, pointerEvents: 'none' },
   stop: { position: 'absolute', top: 18, width: 8, height: 8, marginLeft: -4, borderRadius: 4, pointerEvents: 'none' },
-  knob: { top: 11, width: 22, height: 22, marginLeft: -11, borderRadius: 11, borderWidth: 3, backgroundColor: '#0d2230' },
+  knob: { top: 11, width: 22, height: 22, marginLeft: -11, borderRadius: 11, borderWidth: 3 },
   ends: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 46, marginTop: -8 },
   end: { fontFamily: AppFonts.bodyItalic, fontSize: 13, opacity: 0.75 },
 });

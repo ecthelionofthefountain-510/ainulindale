@@ -12,6 +12,10 @@ export const PAINTINGS = {
     image: require('../../assets/beleriand.webp') as number,
     sketch: 'data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAACwCwCdASowADwAPuVgq02pJaQiMBVdUSAciWIAtvwO0FCUQn6dV4pmMYVU1tiCFK8qmbnypG0yb8q6eO5HiDwtl6ACHwxhoeNn6wpfX0QqqVOSzHR02LEyci7iqutUq6Jt64QsgAAA/si6x1bmhqXkG1Dzr68NG8Md/dLEDVKvMrfR64p4ODvQ+y5sYgxVf1F1Nd/hWQSIJOOQzZ0kh2gBUfJ+2DiCiFWyw7M8LO4/IqrJoXTvnXOJsNgVc5Cav6iLmZpbO5HfHlpb/1zNnaBgI21OUFlIDfRDWoxkPygyNWrGM/c14/iJ7GTTTcE6Lw5qKtjSQMeWDYIYjINuvZHBukly86C3kXWNLTjT7t6THFbcO7gTyWaw5/9R/uu18vBclp7PnM+mhYTIkMPhZgFYKiT4AA==',
   },
+  aman: {
+    image: require('../../assets/aman/aman.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAACQCwCdASowAEAAPwVorlArpaSitVgMAXAgiWwAgjtMceNaUEslsaPyU9LHJMdxrRRmQ7TbF5JDFXy4J9/GQYeFCBBlRGu8XErUDAKuu/TJqloT7Ms+3HaPnDUmit+q7Kd4CA9sAAD+1xD+BOsIQljLUMJ0zZMwcg9//8X+8xubk8P1oQFI4E/q9Q81ErmKOCaP9u/VAeEZm5m+0heB8HEFRB60e8o3gEANBnKtTkteTOGsfd3EOXy5/NhYA4M5S4Mtmyqc+uttVFsQgYRdYL37hBoZRMb/P0fxvQGEh29eIaSTBYRox67Z/Y/gHafr4VxaPRNIjjZE5Nqw0poSHFMIJO5rYyJ3hIKbmRGWepHGO9wY3hgOp5XICBMht3FIKA02Usc5uWtXI7pi6/UAI/XMpPprCqesBjjkGwe8m0Nwy/1gcu6CbHgSiTCGUuu3sq8VYzJCYe46UELWmqO6knljve7q8MUTxnRnpmAFl4rfYL/dhIu4DAAA',
+  },
   numenor: {
     image: require('../../assets/numenor/isle.webp') as number,
     sketch: 'data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAADQCwCdASowADwAPxF6sVMsJ6QirVZqSYAiCWwAnTmN1R5aDt31/3JoYdyo7YMYr7Ru/rJtpWktfheenVaNrv+JyJo9KUpQ0/bY2LLvIRNvr3FKmla09V/UOVK9V/jXJLfGoTj+tl50AP7XB7Cp+uZOyGbcQsI5yNp6uHDOP2txv7t05JlKguKWgRTilp8QtMEuy4sc5io5C7niRDFZ314rltoDoJU1JvMstltSwndtrn4x2JeUu1UzrAkITuSHLEX6AcJaG8AZl6h0Ec52KbPuJQmXmaBxm6rRK1Mi81+tndjwIRAT8Pddw81GQZgYhRKGVHJuHnL78x2i5BFUK1ru5UY49DUFP0EdSW7qSPEzovlIY3JxlrEFGvFDUMrh7iNk/GDmRL6KQzdYvBNFwr8RMWjt9kwuyc1x18Q3RdJPCoApS7FIQm3ftukoCSde3QoRq6O+pTsRiZRyQ9bdJY78Di+MpXjzI3xa/UTJpM9JgBOrQPqFjcd3cFnGm9P+6bkJG23o9SBB1BXaSlcXjWfg5lkJM6Ky6Y14aagA',

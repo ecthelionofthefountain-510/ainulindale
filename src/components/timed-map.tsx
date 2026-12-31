@@ -1,0 +1,233 @@
+/**
+ * A map with a line of years beneath it. Draw the line along and the map changes;
+ * the places tell what they have come to at the moment you are looking at. What
+ * is to be seen on the chart itself, each map draws in its `scene`.
+ */
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AgesBar, type Age } from '@/components/ages-bar';
+import { MapMarker } from '@/components/map-marker';
+import { Painting, Summon } from '@/components/painting';
+import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { YearSlider } from '@/components/year-slider';
+import type { Painted } from '@/data/paintings';
+import type { MapPlace, Moment } from '@/data/timed-map';
+import { AppFonts } from '@/theme/fonts';
+import type { RegionTheme } from '@/theme/regions';
+
+/** How far the panel may cover the empty parchment at the foot of the chart. */
+const OVERLAP = 44;
+
+export function TimedMap({
+  theme: t,
+  ground,
+  painting,
+  ratio,
+  start,
+  title,
+  subtitle,
+  moments,
+  at,
+  onChange,
+  ends,
+  places,
+  age,
+  land,
+  scene,
+  aside,
+  onReady,
+}: {
+  theme: RegionTheme;
+  /** The panel's and the sheet's colour. */
+  ground: string;
+  painting: Painted;
+  /** Width / height of the painting. */
+  ratio: number;
+  /** Where a narrow screen starts looking, 0 (west) to 1 (east). */
+  start: number;
+  title: string;
+  subtitle: string;
+  moments: Moment[];
+  at: number;
+  onChange: (at: number) => void;
+  /** What stands under the two ends of the line. */
+  ends: [string, string];
+  /** The places there are at this moment. */
+  places: MapPlace[];
+  age: Age;
+  /** The name of this map in the bar of Ages, when it isn't the Age's usual one. */
+  land?: string;
+  scene: (width: number, height: number) => ReactNode;
+  /** Something to press at the chart's lower right. */
+  aside?: ReactNode;
+  onReady?: () => void;
+}) {
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+  const [panel, setPanel] = useState(0);
+  // `place` outlives `open` so the sheet keeps its words while it falls away.
+  const [place, setPlace] = useState<MapPlace>(places[0]);
+  const [open, setOpen] = useState(false);
+  const moment = moments[at];
+
+  const chart = useRef<ScrollView>(null);
+  const height = box && panel ? Math.max(260, box.height - panel + OVERLAP) : 0;
+  const width = height * ratio;
+  const viewWidth = box ? Math.min(box.width, width) : 0;
+  const reach = Math.max(0, width - viewWidth);
+  useEffect(() => {
+    if (reach > 0) chart.current?.scrollTo({ x: reach * start, animated: false });
+  }, [reach, start]);
+
+  const now = place.later.filter((l) => l.from <= at).at(-1);
+
+  return (
+    <View
+      style={[styles.root, { backgroundColor: ground }]}
+      onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
+      <StatusBar style="dark" animated />
+      <Summon of={painting} />
+
+      {height > 0 ? (
+        <ScrollView
+          ref={chart}
+          horizontal
+          style={[styles.chart, { width: viewWidth, height }]}
+          bounces={false}
+          overScrollMode="never"
+          showsHorizontalScrollIndicator={false}
+          onContentSizeChange={() => chart.current?.scrollTo({ x: reach * start, animated: false })}>
+          <View style={{ width, height, overflow: 'hidden' }}>
+            <Painting of={painting} fit="fill" onReady={onReady} />
+            {scene(width, height)}
+            <LinearGradient
+              colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
+              locations={[0, 0.6, 1]}
+              style={styles.headerScrim}
+            />
+            {places.map((p) => (
+              <MapMarker
+                key={p.id}
+                name={p.name}
+                glow={p.glow}
+                x={p.x}
+                y={p.y}
+                nameAbove={p.nameAbove}
+                onEnter={() => {
+                  setPlace(p);
+                  setOpen(true);
+                }}
+              />
+            ))}
+          </View>
+        </ScrollView>
+      ) : null}
+
+      <SafeAreaView edges={['top']} style={styles.header}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
+      </SafeAreaView>
+
+      {aside && panel ? <View style={[styles.aside, { bottom: panel + 12 }]}>{aside}</View> : null}
+
+      <View style={[styles.panel, { backgroundColor: ground }]} onLayout={(e) => setPanel(e.nativeEvent.layout.height)}>
+        <SafeAreaView edges={['bottom']} style={styles.panelInner}>
+          <View style={styles.words} accessibilityLiveRegion="polite">
+            <View style={styles.headline}>
+              <Text style={[styles.moment, { color: t.text }]}>{moment.title}</Text>
+              <Text style={[styles.when, { color: t.accent }]}>{moment.when}</Text>
+            </View>
+            <Text style={styles.text}>{moment.text}</Text>
+          </View>
+          <YearSlider
+            count={moments.length}
+            at={at}
+            color={t.accent}
+            ground={ground}
+            first={ends[0]}
+            last={ends[1]}
+            valueText={`${moment.when}, ${moment.title}`}
+            onChange={onChange}
+          />
+          <View style={styles.ages}>
+            <AgesBar now={age} land={land} />
+          </View>
+        </SafeAreaView>
+      </View>
+
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        closeLabel="Back to the map"
+        heightRatio={place.art ? 0.76 : 0.6}
+        style={regionSheetStyle(t, ground)}
+        header={<SheetHeader theme={t} title={place.name} tagline={place.tagline} onClose={() => setOpen(false)} spacing={12} />}>
+        <ScrollView key={place.id} contentContainerStyle={styles.lore} showsVerticalScrollIndicator={false}>
+          {place.art ? (
+            <Image source={place.art} style={[styles.art, { borderColor: t.border }]} contentFit="cover" transition={250} />
+          ) : null}
+          {place.lore.map((text) => (
+            <Text key={text} style={[styles.loreText, { color: t.text }]}>
+              {text}
+            </Text>
+          ))}
+          {now ? (
+            <View style={[styles.now, { backgroundColor: t.surface, borderColor: t.border }]}>
+              <Text style={[styles.nowWhen, { color: t.accent }]}>
+                {moment.title} · {moment.when}
+              </Text>
+              <Text style={[styles.loreText, { color: t.text }]}>{now.text}</Text>
+            </View>
+          ) : null}
+        </ScrollView>
+      </Sheet>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, overflow: 'hidden' },
+  chart: { position: 'absolute', top: 0, alignSelf: 'center' },
+  headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 118, pointerEvents: 'none' },
+  header: { alignItems: 'center', paddingTop: 10, pointerEvents: 'none' },
+  title: { fontFamily: AppFonts.displayItalic, fontSize: 34, color: '#3a2413', letterSpacing: 0.5 },
+  subtitle: { fontFamily: AppFonts.bodyItalic, fontSize: 15, color: '#5e452a' },
+  aside: {
+    position: 'absolute',
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+    alignItems: 'flex-end',
+    paddingRight: 12,
+    pointerEvents: 'box-none',
+  },
+
+  panel: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderTopWidth: 1,
+    borderTopColor: '#8a6d35',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+  },
+  panelInner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 14 },
+  // One height for all the moments, or the chart would jump with every step.
+  words: { height: 122 },
+  headline: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 2 },
+  moment: { fontFamily: AppFonts.display, fontSize: 24, lineHeight: 28 },
+  when: { fontFamily: AppFonts.displayMedium, fontSize: 18 },
+  text: { fontFamily: AppFonts.body, fontSize: 16, lineHeight: 22, color: '#d9dfdc' },
+  ages: { alignItems: 'center', paddingTop: 12, paddingBottom: 16 },
+
+  lore: { gap: 14, paddingBottom: 40, width: '100%', maxWidth: 560, alignSelf: 'center' },
+  art: { width: '100%', aspectRatio: 1.75, borderRadius: 14, borderWidth: 1 },
+  loreText: { fontFamily: AppFonts.body, fontSize: 17, lineHeight: 25 },
+  now: { gap: 4, padding: 14, borderRadius: 14, borderWidth: 1 },
+  nowWhen: { fontFamily: AppFonts.displayMedium, fontSize: 18 },
+});

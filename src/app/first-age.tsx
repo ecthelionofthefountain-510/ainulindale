@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
+import { SailButton } from '@/components/sail-button';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
@@ -130,6 +131,7 @@ export default function FirstAgeScreen() {
       </SafeAreaView>
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
+        <SailButton to="Aman" way="west" onPress={() => router.replace('/aman')} />
         <AgesBar now="first" />
       </SafeAreaView>
 
@@ -217,6 +219,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     alignItems: 'center',
+    gap: 10,
     paddingBottom: 26,
     pointerEvents: 'box-none',
   },
