@@ -242,8 +242,8 @@ export default function WorldScreen() {
             onPress={() => router.navigate('/middle-earth')}
             style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
             accessibilityRole="button">
-            <MaterialCommunityIcons name="magnify-plus-outline" size={17} color="#f0dcae" />
-            <Text style={styles.closerText}>Middle-earth up close</Text>
+            <MaterialCommunityIcons name="ring" size={17} color="#f0dcae" />
+            <Text style={styles.closerText}>The Quest of the Ring</Text>
           </Pressable>
         ) : null}
         <AgesBar now={age} />
