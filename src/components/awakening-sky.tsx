@@ -27,8 +27,8 @@ const ISLE = require('../../assets/awakening/isle.webp') as number;
 export const AWAKENING_ART = [PIT, ISLE];
 
 /** Where things are in the painting, in its pixels. */
-const PIT_AT = { x: 837, y: 66, w: 344, h: 202 };
-const PIT_HEART = { x: 1005, y: 185 };
+const PIT_AT = { x: 581, y: 89, w: 290, h: 174 };
+const PIT_HEART = { x: 725, y: 190 };
 const ISLE_AT = { x: 110, y: 545, w: 92, h: 81 };
 
 /** A road over the map: the turns in it, in the painting's pixels. */
@@ -44,10 +44,10 @@ const roadOf = (turns: [number, number][]): Road => {
 };
 /** From Cuiviénen round the north of Helcar, over the river and both ranges, to the sea. */
 const MARCH_ROAD = roadOf([
-  [1482, 462], [1478, 370], [1410, 270], [1260, 250], [1130, 290], [1020, 410], [935, 470], [840, 475], [730, 470], [630, 500], [520, 545], [390, 570], [272, 588],
+  [1446, 412], [1428, 340], [1350, 285], [1215, 272], [1095, 300], [1010, 400], [935, 470], [840, 475], [730, 470], [630, 500], [520, 545], [390, 570], [272, 588],
 ]);
-const RIVER_ROAD = roadOf([[935, 470], [935, 600], [965, 720], [940, 830], [968, 930]]);
-const MEN_ROAD = roadOf([[1530, 860], [1380, 780], [1180, 790], [950, 790], [780, 780], [690, 740], [600, 700], [505, 665]]);
+const RIVER_ROAD = roadOf([[935, 470], [935, 600], [955, 700], [945, 780], [962, 850]]);
+const MEN_ROAD = roadOf([[1560, 752], [1400, 690], [1200, 680], [1060, 730], [940, 735], [800, 735], [690, 730], [600, 700], [505, 665]]);
 
 /** How far along its road each host has come, moment by moment. */
 const AHEAD = [0, 0, 0, 0, 0.4, 0.57, 1, 1, 1, 1];
@@ -55,7 +55,7 @@ const BEHIND = [0, 0, 0, 0, 0.24, 0.46, 0.95, 0.95, 0.95, 0.95];
 const WANDERERS = Array.from({ length: 9 }, (_, i) => i);
 
 const FATHERS = [
-  [850, 250], [585, 420], [612, 640], [1555, 190], [1590, 320], [1570, 450], [1565, 560],
+  [850, 250], [585, 420], [612, 640], [1370, 125], [1470, 185], [1535, 300], [1550, 410],
 ];
 const STARS = Array.from({ length: 64 }, (_, i) => ({ x: (i * 0.6180339) % 1, y: 0.03 + 0.94 * ((i * 0.7548776) % 1), size: 2 + ((i * 7) % 4) * 0.5, from: (i * 0.37) % 1 }));
 
@@ -115,8 +115,8 @@ export function AwakeningSky({ at, width, height }: { at: number; width: number;
   const riderStyle = useAnimatedStyle(() => ({
     opacity: interpolate(rider.value, [0, 0.1, 1], [0, 1, 1]),
     transform: [
-      { translateX: interpolate(rider.value, [0, 0.55, 1], [960, 1290, 1440]) * scale },
-      { translateY: interpolate(rider.value, [0, 0.55, 1], [590, 610, 530]) * scale },
+      { translateX: interpolate(rider.value, [0, 0.55, 1], [960, 1230, 1405]) * scale },
+      { translateY: interpolate(rider.value, [0, 0.55, 1], [660, 670, 480]) * scale },
     ],
   }));
   const dawnStyle = useAnimatedStyle(() => ({ opacity: sun.value, transform: [{ translateX: (sun.value - 1) * width }] }));

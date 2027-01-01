@@ -2,7 +2,8 @@
  * The waking of the peoples: the Dwarves that Aulë made in secret, the Elves by
  * Cuiviénen and their long road west, and Men at the first sunrise. While the Trees
  * shone in Aman, all this lay in starlight. Coords are fractions of
- * assets/awakening/east.webp; the lie of the far east is a guess, as it must be.
+ * assets/awakening/east.webp; the far east lies as it is often
+ * drawn from Tolkien's own sketches, with Hildórien between the mountains and the sea.
  * Dates are from the Annals, in Years of the Trees, each nearly ten of the Sun's.
  */
 import { TALE_ART } from '@/data/tale-art';
@@ -52,14 +53,14 @@ export const AWAKENINGS: (Moment & { shadow: number; look: number })[] = [
     title: 'War for the Elves’ sake',
     text: 'The Valar march on Utumno. The siege is long, and the north is broken and changed by it. Tulkas throws Melkor down, and he is led away in chains.',
     shadow: 0.52,
-    look: 0.64,
+    look: 0.46,
   },
   {
     when: 'Y.T. 1105',
     title: 'The Great March',
     text: 'The Valar call the Elves to Aman. Ingwë, Finwë and Elwë lead three hosts west, round the north of the Sea of Helcar. Others will not leave the stars, and stay.',
     shadow: 0.5,
-    look: 0.76,
+    look: 0.73,
   },
   {
     when: 'Y.T. 1115',
@@ -144,7 +145,7 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'orocarni',
     name: 'Orocarni',
     tagline: 'the Red Mountains',
-    ...at(1572, 290),
+    ...at(1520, 300),
     glow: '#ff8a5a',
     until: DWARVES,
     lore: [
@@ -157,7 +158,7 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'helcar',
     name: 'The Sea of Helcar',
     tagline: 'where a Lamp once fell',
-    ...at(1235, 425),
+    ...at(1205, 455),
     glow: '#9fd0f0',
     until: RIDER,
     lore: [
@@ -170,7 +171,7 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'utumno',
     name: 'Utumno',
     tagline: 'the pit of Melkor',
-    ...at(1003, 205),
+    ...at(725, 200),
     glow: '#ff6a3a',
     until: SIEGE,
     lore: [
@@ -188,7 +189,7 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'cuivienen',
     name: 'Cuiviénen',
     tagline: 'the Water of Awakening',
-    ...at(1478, 455),
+    ...at(1440, 405),
     glow: '#e4eeff',
     since: ELVES,
     until: RIVER,
@@ -211,7 +212,7 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'anduin',
     name: 'Anduin',
     tagline: 'the Great River',
-    ...at(945, 560),
+    ...at(942, 580),
     glow: '#9fd8d0',
     since: RIVER,
     until: RIVER,
@@ -257,11 +258,11 @@ export const EAST_PLACES: (MapPlace & { /** The last moment it is there. */ unti
     id: 'hildorien',
     name: 'Hildórien',
     tagline: 'the land of the Followers',
-    ...at(1530, 850),
+    ...at(1560, 745),
     glow: '#ffd88a',
     since: MEN,
     lore: [
-      'The Elves call Men the Hildor, those who come after, and so this land got its name. It lies in the far east, but no one knows just where.',
+      'The Elves call Men the Hildor, those who come after, and so this land got its name. It lies in the far east, by the shore of the East Sea.',
       'Men grow old and die, and where they go even the Valar do not know. That is the gift of Ilúvatar to them, though Melkor has taught them to fear it.',
     ],
     later: [
