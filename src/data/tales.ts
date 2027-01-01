@@ -28,6 +28,8 @@ export interface Battle {
   might: [number, number];
   /** The hero's two great moves: the quicker, then the stronger. */
   specials: [string, string];
+  /** What the enemy is seen to do before a blow, a crushing blow, and when it is open; plain words if left out. */
+  tells?: { strike: string; heavy: string; open: string };
   /** Chapters that follow. */
   win: number;
   lose: number;
@@ -401,6 +403,20 @@ export const TALES: Record<HeroId, Tale> = {
     id: 'turin',
     name: 'Túrin',
     epithet: 'Master of Doom, by doom mastered',
+    battle: {
+      enemy: 'Glaurung',
+      player: 'Turin-Turambar',
+      foe: 'Glaurung2',
+      might: [16, 22],
+      specials: ['The Black Sword', 'Gurthang’s Thirst'],
+      tells: {
+        strike: 'Glaurung lifts a claw',
+        heavy: 'Glaurung draws breath for his fire',
+        open: 'Glaurung’s soft belly is bare',
+      },
+      win: 31,
+      lose: 32,
+    },
     chapters: [
       // 0
       {
@@ -663,16 +679,16 @@ export const TALES: Record<HeroId, Tale> = {
       {
         place: 'Cabed-en-Aras',
         art: 'Glaurung',
-        text: 'At the deep ravine of Cabed-en-Aras, where the Teiglin river rushes, you put your plan into action. As Glaurung tries to cross the gorge, his soft underbelly is exposed. You drive Gurthang deep into his heart.',
+        text: 'You climb down into the ravine of Cabed-en-Aras in the dark, where the Teiglin roars between its walls. Two men came with you. One lost heart, and a stone has struck down the other. Now the stars go out above you, and there is a stench of burning. Glaurung has come to the edge.',
         choices: [
-          { text: 'Inspect the dragon', next: 29 },
+          { text: 'Draw Gurthang and fight the dragon', next: 'battle' },
         ],
       },
       // 29
       {
         place: 'The Dying Dragon',
         art: 'Glaurung',
-        text: 'As Glaurung dies, he opens his eyes one last time and lifts the enchantment over you. In that moment, as Níniel comes looking for you, the dragon delivers one final cruel truth—Níniel is your sister. When she understands, she throws herself into the raging river.',
+        text: 'You pull Gurthang free, and the dragon’s black blood burns your hand. Glaurung opens his eyes one last time, and under that gaze you fall as if dead. So Níniel finds you. With his last breath the dragon tells her that you are her brother, and as he dies his spell leaves her and she remembers it all. She throws herself into the raging river.',
         choices: [
           { text: 'Return to the House of Haldad', next: 30 },
         ],
@@ -684,6 +700,24 @@ export const TALES: Record<HeroId, Tale> = {
         text: 'You will not believe it, until Mablung of Doriath comes and in his grief confirms it all: that Niënor was lost in the wild, and who she was. Then you know how Morgoth’s curse has followed you under every name you took. You go back alone to Cabed-en-Aras, with only the black sword Gurthang for company.',
         choices: [
           { text: 'End your tragic tale', next: 'end:main' },
+        ],
+      },
+      // 31
+      {
+        place: 'Under the Dragon',
+        art: 'Glaurung',
+        text: 'Glaurung has had enough of you. He flings his great bulk across the ravine to be rid of the Black Sword and come at Brethil beyond. For a moment all of him hangs above you. You climb, and drive Gurthang up into his belly to the hilt. His scream is heard in every house in the forest.',
+        choices: [
+          { text: 'Climb up and take back your sword', next: 29 },
+        ],
+      },
+      // 32
+      {
+        place: 'Under the Dragon',
+        art: 'Glaurung',
+        text: 'His fire throws you down among the stones of the Teiglin, and he takes you for dead. He does not look again. He begins to drag himself across the ravine towards Brethil, and his soft belly passes right above you. You have strength left for one thrust. You give it all to Gurthang, and the dragon screams.',
+        choices: [
+          { text: 'Climb up and take back your sword', next: 29 },
         ],
       },
     ],

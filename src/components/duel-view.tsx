@@ -68,7 +68,7 @@ export function DuelView({
                 <View style={styles.intentRow}>
                   <MaterialCommunityIcons name={intent.icon} size={20} color={intent.color} />
                   <Text style={[styles.intent, { color: intent.color }]}>
-                    The enemy {intent.text}
+                    {battle.tells?.[duel.intent] ?? `The enemy ${intent.text}`}
                   </Text>
                 </View>
                 <Text style={styles.hint}>{intent.hint}</Text>
