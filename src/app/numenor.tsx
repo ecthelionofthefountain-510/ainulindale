@@ -3,15 +3,18 @@
  * grows over the isle, until the wave comes.
  */
 import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { Downfall, DOWNFALL_ART, NineShips } from '@/components/downfall';
+import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { TimedMap } from '@/components/timed-map';
 import { DOWNFALL, ISLE_PLACES, ISLE_RATIO, MOMENTS, SUMMIT, TEMPLE } from '@/data/numenor';
 import { PAINTINGS } from '@/data/paintings';
+import { REALMS } from '@/data/rings';
 import { getRegion } from '@/theme/regions';
 
 const GLOW = require('../../assets/glow.png') as number;
@@ -19,6 +22,7 @@ const GLOW = require('../../assets/glow.png') as number;
 const BURNING = ISLE_PLACES.map((p) => (p.id === 'armenelos' ? { ...p, glow: '#ff5a2a' } : p));
 
 export default function NumenorScreen() {
+  const router = useRouter();
   const [at, setAt] = useState(0);
   /** The wave has passed and there is only sea. */
   const [gone, setGone] = useState(false);
@@ -66,6 +70,8 @@ export default function NumenorScreen() {
       ends={['the gift', 'the wave']}
       places={fallen ? (gone ? [SUMMIT] : []) : at >= TEMPLE ? BURNING : ISLE_PLACES}
       age="second"
+      // Where the nine ships came ashore.
+      aside={gone ? <NextButton to="Middle-earth" onPress={() => router.replace(`/rings?at=${REALMS}`)} /> : null}
       onReady={() => fetchArt(DOWNFALL_ART)}
       scene={(width, height) => (
         <>

@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur' | 'awakening';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur' | 'awakening' | 'rings';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -202,6 +202,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#cfe0ff',
     accentSoft: '#f2dca0',
     glow: '#dfeaff',
+  },
+  rings: {
+    key: 'rings',
+    name: 'The Rings of Power',
+    tagline: 'Middle-earth in the Second Age',
+    mode: 'dark',
+    // A smithy at night: dark bronze, and the gold that lies cooling in it.
+    sky: ['#120c0a', '#21150f', '#3a2417'],
+    surface: '#2e1f17',
+    surfaceAlt: '#3e2b20',
+    border: '#6e5036',
+    text: '#f5ead8',
+    textMuted: '#c0a488',
+    accent: '#f0c060',
+    accentSoft: '#f0dcae',
+    glow: '#ffcf70',
   },
   ainur: {
     key: 'ainur',

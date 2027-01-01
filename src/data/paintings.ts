@@ -56,6 +56,10 @@ export const PAINTINGS = {
     image: require('../../assets/awakening/east.webp') as number,
     sketch: 'data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAADwCACdASowAB4APu1mqU6ppaOiMBqoATAdiWYAsR9y6TTRIo0c6Eg1pjiGw4lRa/lsiZSSniZnVbzrV+8frG7vKzba8tt2vUk/Ry67QNx5AAD84qzcNZlsDe/rplKA2E7vRURk/wnBuYoxH8kWXzMu8eq0auwr/q4CcbWlKxiqT9FiYQjGd4qCiGSXk+f+RWpi+E1Bc69M/ez/xG/93Az63JqmVYuuVRYjvsUH16xaSweU8eKHRQb0/fRMdNnTIJ32PQ/NpGBH8WLmPpqilVgMGfhqCsHr3wogM4BjLMLy2AEkv42jSwfYR+hKRoVQoplBhJvRBrKy08mJ7pFBVfnSLcnMNynUj5sOmbszkll2NE9ioiNAKj4T4Dnjg9Tvo1eNPIBTKcIsJWmPyaS/Tvoh96zVhkCOpqNG5nD1PNg0jvyBi6HLoAyfAeG2+ISq9EgvmUFrghAExpN1mFo9RaP5NMuNUCzrvId6f49Jcy6fWhtlztevlD3mKeh12SM8gv9FORibh4bG38nv6+lvMWI1vikVGeC9uYIJLbbYXtJ6vpeVevb60OW68e/AAA==',
   },
+  rings: {
+    image: require('../../assets/rings/middle-earth.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRqYBAABXRUJQVlA4IJoBAACwCQCdASowAB4APs1Un02npSKiOrzIAPAZiWoAnTL0jO20RpsDWadT7Z5a+lfaOHAmNLefosHV+G16yXVzPYuukkeLIdsyX/SLAGxzJhaQyNATtruAAAD84qkp6dgVfCNBHlRvaR+2L6+WwGufMQl8TYJSezvj2GCUYSXLqLpWHyWWm+rAtO8gBIessAlw9guBSFvm86RKv6r4i3HmiwM9kOVsuAlrWGnkduIczTs0m1lQMeuADamD6bFDZ4n1XH+DJsq5KCvaAMPA492rO1UHEUUrYDSplQEyvZWldXTjAgqJamt96HbgI03Qa6ALUTZI3GffWZeDSndODlv1+4jHHQ8l2bugr1chQIFnPRKf7RDQyUqYwQURgz3NCrIwdkzc5AOZK0QMRSZDBMWkOonZC5rIIEReVw82hcBsjQqjTCSqzMtrHzyVhhSKy/qNEHYBVYUQnVSZOGIOHojsU+QbuXC8VBhz8kgq0ccpYzCVV0kVjW8p/NvP0zd2neBbG1KvTEDwyINpJQI1RKzoC0KiPbP5QZPWd2gAAA==',
+  },
 } satisfies Record<string, Painted>;
 
 export interface Painted {

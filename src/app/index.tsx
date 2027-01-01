@@ -239,13 +239,13 @@ export default function WorldScreen() {
       {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookAt((offset.current + viewWidth * 1.3) / width, true)} /> : null}
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
-        {age === 'third' ? (
+        {age !== 'first' ? (
           <Pressable
-            onPress={() => router.navigate('/middle-earth')}
+            onPress={() => router.navigate(age === 'third' ? '/middle-earth' : '/rings')}
             style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
             accessibilityRole="button">
             <MaterialCommunityIcons name="ring" size={17} color="#f0dcae" />
-            <Text style={styles.closerText}>The Quest of the Ring</Text>
+            <Text style={styles.closerText}>{age === 'third' ? 'The Quest of the Ring' : 'The Rings of Power'}</Text>
           </Pressable>
         ) : null}
         <AgesBar now={age} />

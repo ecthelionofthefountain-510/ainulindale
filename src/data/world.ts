@@ -31,6 +31,7 @@ export const WORLD_PLACES: Record<Age, WorldPlace[]> = {
   second: [
     { id: 'aman', name: 'Aman', route: '/aman', x: 0.192, y: 0.47, glow: '#fff0b8' },
     { id: 'numenor', name: 'Númenor', route: '/numenor', x: 0.348, y: 0.605, glow: '#ffe08a' },
+    { id: 'rings', name: 'Middle-earth', route: '/rings', x: 0.77, y: 0.5, glow: '#ffcf70' },
   ],
   third: [
     { id: 'aman', name: 'Aman', route: '/straight-road', x: 0.192, y: 0.47, glow: '#fff0b8', from: 'havens' },
