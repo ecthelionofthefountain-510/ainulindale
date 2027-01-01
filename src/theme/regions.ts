@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -170,6 +170,38 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#f2d27e',
     accentSoft: '#dbe4f5',
     glow: '#f2d27e',
+  },
+  lamps: {
+    key: 'lamps',
+    name: 'The Years of the Lamps',
+    tagline: 'The Spring of Arda',
+    mode: 'dark',
+    // Young leaves under two lights, one silver-blue and one golden.
+    sky: ['#0b1a14', '#12291f', '#1f4030'],
+    surface: '#17332a',
+    surfaceAlt: '#204438',
+    border: '#3f6b57',
+    text: '#f0f2e2',
+    textMuted: '#a5c2ae',
+    accent: '#f0d27a',
+    accentSoft: '#c8e6f4',
+    glow: '#ffe08a',
+  },
+  ainur: {
+    key: 'ainur',
+    name: 'The Ainur',
+    tagline: 'The Holy Ones',
+    mode: 'dark',
+    // The dark before there was light, and voices in it.
+    sky: ['#04050f', '#090d24', '#131a3e'],
+    surface: '#141a3a',
+    surfaceAlt: '#1e2650',
+    border: '#3a4680',
+    text: '#eef0fa',
+    textMuted: '#a6b0d6',
+    accent: '#f2dc9c',
+    accentSoft: '#c3d5fb',
+    glow: '#f6e6b4',
   },
 };
 

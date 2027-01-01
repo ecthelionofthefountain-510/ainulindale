@@ -39,11 +39,12 @@ export function takeRoad(taken: boolean) {
   road = taken;
 }
 
-/** For a land's own screen: being here, you are in its Age, or in another that also has it. */
-export function useVisitedAge(here: Age, also?: Age) {
+/** For a land's own screen: being here, you are in its Age, or in another that also has it.
+ *  What lies before the Ages leaves the world as it was. */
+export function useVisitedAge(here?: Age, also?: Age) {
   useFocusEffect(
     useCallback(() => {
-      if (age !== also) setAge(here);
+      if (here && age !== also) setAge(here);
     }, [here, also]),
   );
 }

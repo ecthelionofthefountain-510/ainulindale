@@ -61,8 +61,8 @@ export function TimedMap({
   ends: [string, string];
   /** The places there are at this moment. */
   places: MapPlace[];
-  /** Where you come out in the world when you leave. */
-  age: Age;
+  /** Where you come out in the world when you leave; without it, where you came from. */
+  age?: Age;
   /** Another Age whose world has this land too; come from there, you go back there. */
   alsoIn?: Age;
   scene: (width: number, height: number) => ReactNode;

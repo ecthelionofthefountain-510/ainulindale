@@ -48,6 +48,10 @@ export const PAINTINGS = {
     image: require('../../assets/moria/hall.webp') as number,
     sketch: 'data:image/webp;base64,UklGRs4BAABXRUJQVlA4IMIBAAAwDQCdASowAFYAPsFUnUunpSKhs5uckPAYCWcAz5invfOf8OCdDlo5xHT5b17Q84DpL5HwRtjMUlysSJazKfr6tA/oHYgiXwAqxleOd29nyOQSE7m/QjupEGPKafRartMrZSJ6UDydE68OZXSnAKcgM/AA/vNTLw0VcEI/lR7OV5j+MIkC0RM+TNm4h0/XmGtifBzKWSJa2PXaZsx47FFjxErhc1Ngzk75Zxsl+0mhBgVMigFenAjO1E6mfdiAy9ZYFUvJZtRWlKFYL/6P8I8WTieY5Zw0DpTTm77fZA85fw4iLg737uoXKAbxn/qv3EINwOgqJgAUEcwLyEKvMIojchNbIoHLWFordkBy+e5e1LhNhBGdDvq+rwuhdf25YuVXWoopoFKQUvgIToEEIZYl7vi8MFq2hS6Xb9wXS6ciVQsm3e06rO1sBiftYi9a08gvE9u+B95pCIDqZ/vzSSFFi9CM3T2/aOnbsmtgRAwXzN8eMeRz5cAOomUremVeI2BgX96vD779RRZfGVjGs+mG8xd5RPGFrDQ3geBuP/mABS2D8X0IUwYcr8OxQLUgKHT8a7+kf4W3Mx/tM6c2SILdIAA=',
   },
+  lamps: {
+    image: require('../../assets/lamps/raw.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAADQDACdASowAEAAPu1oqk8ppiOiKrgM+TAdiWoAqScmA3EyMxv26wnrgVR2ZJEM1ZqPiKMz3aeugoeSlAh015RS+fas3TCa4iQSNRf41CpHNQXbL5zEhvoMdwkTHvlOnJpBeBG2NWMnyjfD6JKFckAA/siunL0kTvO2OdxomYc+9Its4ad03KbHLnbdZdx+jtvvQlt1kE5dNLwQQPEE0Hr7zz4KCJ3t7CrCbG6Auz0164yItH/6cdrkX1wlPiJv0sBVRSrwBtaSspdf2vjZhMS8vQkcyxi3sYWDWW3GMVMlMJhqvdEdB8ffmR6zD1T1zNY/lTbJJzTI/341ki3T6I4iaVcSjyxUXJ9Op1pQDq4Ve8QWAdHoto2SRmJD1l3j9wAChYP6SpIiAv0yuaKGs2cb/dBrCySMLXJYH+4JPWIMHtPReKJFzoKYIi5Y/fILGCxjIx9iJpvdZ+nYtYjPgF7uQiP/9iUMeQ4VfSbwOeURWXeKh3+Xlh23vOp6Z1XWuxFlqFcm69VEFWGEeREQdxOgcqOPj5rfM3cA4AAA',
+  },
 } satisfies Record<string, Painted>;
 
 export interface Painted {
