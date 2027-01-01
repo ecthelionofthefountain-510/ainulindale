@@ -1,5 +1,5 @@
 /**
- * Tales of the First Age: twelve heroes of the Elder Days, each a branching tale
+ * Tales of the First Age: thirteen heroes of the Elder Days, each a branching tale
  * of short chapters. A choice leads to another chapter (its index), to the tale's
  * battle, or to one of its endings ("end:<id>"). A battle has a chapter for
  * victory and one for defeat, so how you fight changes what you read.
@@ -9,7 +9,7 @@
  */
 import type { ArtKey } from '@/data/tale-art';
 
-export type HeroId = 'feanor' | 'fingolfin' | 'hurin' | 'turin' | 'beren' | 'luthien' | 'thingol' | 'melian' | 'tuor' | 'ecthelion' | 'azaghal' | 'eonwe';
+export type HeroId = 'feanor' | 'fingolfin' | 'hurin' | 'turin' | 'beren' | 'luthien' | 'thingol' | 'melian' | 'tuor' | 'ecthelion' | 'azaghal' | 'cirdan' | 'eonwe';
 
 export type Next = number | 'battle' | `end:${string}`;
 
@@ -1917,6 +1917,266 @@ export const TALES: Record<HeroId, Tale> = {
         paragraphs: [
           'The doors of Belegost are shut, and no dragon comes to them that year. Under the mountain the hammers go on.',
           'But far away on Anfauglith there is no one with a mask of iron to stand before Glaurung, and the sons of Fëanor do not come home.',
+        ],
+      },
+    },
+  },
+  cirdan: {
+    id: 'cirdan',
+    name: 'Círdan',
+    epithet: 'The Shipwright, Lord of the Falas',
+    chapters: [
+      // 0
+      {
+        place: 'The Shores of Belegaer',
+        art: 'falas-shore',
+        text: 'You are Círdan, of the people of Elwë. When your lord was lost in the woods of Nan Elmoth you searched for him long after others had given up. Now you have come at last to the Sea with the few who stayed beside you, and you are too late. Far out on the water the island that carried your kin to the West is sinking under the edge of the sky.',
+        choices: [
+          { text: 'Build a ship and follow them, alone if you must', next: 1 },
+          { text: 'Stand on the shore and listen', next: 2 },
+        ],
+      },
+      // 1
+      {
+        place: 'The First Ship',
+        art: 'Araman',
+        text: 'You have never built a ship before. You build one now, in grief, with your own hands, and push it out into the grey water. Then a voice comes over the waves, or from inside your own heart. It warns you that this small craft cannot bear you over that Sea, and that no ship of yours will be strong enough for many long years.',
+        choices: [
+          { text: 'Sail on, whatever the voice may say', next: 'end:alone' },
+          { text: 'Turn back to the shore', next: 2 },
+        ],
+      },
+      // 2
+      {
+        place: 'The Promise',
+        art: 'falas-shore',
+        text: 'You stand in the foam until the light in the West is gone. And it seems to you that you are answered. Wait for your time, you are told, for then your work will be of the greatest worth, and it will be remembered in song for many ages. You do not understand it. But you bow your head, and you stay.',
+        choices: [
+          { text: 'Build a haven beside the Sea', next: 3 },
+        ],
+      },
+      // 3
+      {
+        place: 'Brithombar',
+        art: 'Alqualonde',
+        text: 'Ossë, who rules the waves of this coast, sits on a rock near the land and teaches your people all that he knows of the Sea. Two havens grow, Brithombar and Eglarest, with white quays and lamps in the water. You are called the Falathrim now, the people of the foaming shore, and the ships you build are the first in Middle-earth.',
+        choices: [
+          { text: 'Go inland, for they say that Elwë has been found', next: 4 },
+          { text: 'Stay, and raise a wall about the havens', next: 5 },
+        ],
+      },
+      // 4
+      {
+        place: 'Menegroth',
+        art: 'Menegroth',
+        text: 'It is true. Elwë lives, and is called Thingol, and the light of a Maia shines beside him. You bring him pearls from the shallows of Balar, and he gives the greatest of them to the Dwarves who carve his halls. He does not ask why you never sailed. But he holds your hand a long time, and he names you lord of all the coast.',
+        choices: [
+          { text: 'Return to the havens', next: 5 },
+        ],
+      },
+      // 5
+      {
+        place: 'The First Siege',
+        art: 'Orcs',
+        text: 'Then Morgoth comes back to the North, and his Orcs pour down both sides of Doriath. You cannot reach Thingol, and he cannot reach you. They drive you to the very edge of the Sea and shut you in behind your walls. And one night, without a sound, they are gone. They have all marched north, and there is a red light in the sky over Losgar.',
+        choices: [
+          { text: 'Find out who has come', next: 6 },
+        ],
+      },
+      // 6
+      {
+        place: 'The Burning Ships',
+        art: 'burning-ships-losghar',
+        text: 'The Noldor have returned over the Sea. They are mighty, and the Orcs who besieged you lie dead before them. But from the coast comes a darker tale. The ships they burned at Losgar were white, and shaped like swans. They were the ships of Olwë your kinsman, and his people did not give them up willingly.',
+        choices: [
+          { text: 'Send the rumour to Thingol', next: 7 },
+          { text: 'Keep silent, for the Orcs are the nearer enemy', next: 8 },
+        ],
+      },
+      // 7
+      {
+        place: 'The Anger of Thingol',
+        art: 'thingol-throne',
+        text: 'Your messengers reach Menegroth, and Thingol asks Finrod and his brothers whether it is so. When he has heard it all, he forbids the tongue of the Noldor in all his realm. You take no joy in it. The dead of Alqualondë are your kin as well, but you have seen what waits in the North, and you will not turn away any help against it.',
+        choices: [
+          { text: 'Open the havens to Finrod', next: 8 },
+        ],
+      },
+      // 8
+      {
+        place: 'New Walls',
+        art: 'Alqualonde',
+        text: 'Finrod of Nargothrond comes to you himself. He asks for nothing, and his masons stay for years. The walls of Brithombar and Eglarest rise higher than before, and on the cape to the west stands a white tower, to keep a watch on the Sea. From the Sea, as it turns out, no enemy ever comes.',
+        choices: [
+          { text: 'Keep the long watch', next: 9 },
+        ],
+      },
+      // 9
+      {
+        place: 'The Firth of Drengist',
+        art: 'noldor-mithrim',
+        text: 'The long peace is broken with fire. Fingolfin is dead, and his son Fingon stands in the plain of Hithlum against an army that is too great for him. A rider reaches you with his horse half dead. The wind is from the south. If you sail tonight, you could be in the Firth of Drengist before the end.',
+        choices: [
+          { text: 'Sail to the aid of Fingon', next: 10 },
+          { text: 'Keep your ships at home, to guard your own', next: 11 },
+        ],
+      },
+      // 10
+      {
+        place: 'Sails in the North',
+        art: 'Ered-Wethrin',
+        text: 'You come up the long firth in the grey of the morning with every ship you have. The Elves of the Falas leap ashore in the hour of need and fall on the enemy from the west, and the Orcs break. Fingon’s riders hunt them as far as the Iron Mountains. Fingon finds you afterwards on the beach, seeing to a cracked mast.',
+        choices: [
+          { text: 'Sail home as his friend', next: 12 },
+        ],
+      },
+      // 11
+      {
+        place: 'The Smoke in the North',
+        art: 'Ered-Wethrin',
+        text: 'You keep your ships in harbour and watch the smoke. Fingon holds in the end, without you, and many die who might have lived. He sends no word of reproach. The next time he calls, you have made up your mind before his messenger has finished speaking.',
+        choices: [
+          { text: 'Send him your people', next: 12 },
+        ],
+      },
+      // 12
+      {
+        place: 'Unnumbered Tears',
+        art: 'Nirnaeth-Arnoediad',
+        text: 'You send a great company to the last battle, under the banner of Fingon. Few of them come home. Fingon is dead, and Hithlum is lost. But before the end he had sent his young son to you, to be safe beside the Sea. The boy is called Ereinion. He stands on the quay and asks you when his father is coming.',
+        choices: [
+          { text: 'Take him into your house', next: 13 },
+        ],
+      },
+      // 13
+      {
+        place: 'The Fall of the Havens',
+        art: 'Orcs2',
+        text: 'They come the year after, down through Nevrast and along the rivers. This time they have smiths with them, and makers of fire, and engines that throw stones as large as boats. Your walls were the best that Finrod could build. You stand on them and count the days, and there are not many.',
+        choices: [
+          { text: 'Bring the people down to the ships', next: 14 },
+          { text: 'Hold the walls to the last', next: 15 },
+        ],
+      },
+      // 14
+      {
+        place: 'Out of the Fire',
+        art: 'burning-ships-losghar',
+        text: 'There is not room for all. You know that before the first ship is full. You take children first, and then those who can handle a rope, and Ereinion with his father’s eyes. Behind you the towers come down into the harbour. You stand at the helm and do not look ahead until there is nothing left to see behind.',
+        choices: [
+          { text: 'Steer for the Isle of Balar', next: 16 },
+        ],
+      },
+      // 15
+      {
+        place: 'The Breach',
+        art: 'kinslaying',
+        text: 'The gate of Brithombar breaks at sunset. You fight in the streets, from one house to the next, with the harbour burning at your back. The last ships are holding for you. Around you are the wounded, and the old, and many others who will never reach the quay.',
+        choices: [
+          { text: 'Cut your way through to the ships', next: 14 },
+          { text: 'Stay with those who cannot leave', next: 'end:walls' },
+        ],
+      },
+      // 16
+      {
+        place: 'The Isle of Balar',
+        art: 'Araman',
+        text: 'Balar is sand and wind and the crying of gulls. You build huts first, and then boats. Others find their way to you, by night, in ones and twos. And then there come messengers from Turgon the Hidden King. He asks the Shipwright for ships, to sail into the West and beg the Valar for their pardon and their help.',
+        choices: [
+          { text: 'Build him seven ships', next: 17 },
+        ],
+      },
+      // 17
+      {
+        place: 'Seven Ships',
+        art: 'Alqualonde',
+        text: 'They are swift and white, and the best you have made, and you know they are not good enough. You send them out one after another. None of them comes back. Then Ulmo himself speaks to you out of the deep water. The evil of the North has fouled the springs of Sirion, he says. Let Nargothrond shut its doors, and throw down its bridge.',
+        choices: [
+          { text: 'Send the warning to Nargothrond', next: 18 },
+        ],
+      },
+      // 18
+      {
+        place: 'The Warning',
+        art: 'Nargothrond',
+        text: 'Gelmir and Arminas go north from you with the words of Ulmo. They come home ashamed. The King had listened, they say, but at his side there was a tall Man with a black sword, and he would not hear of hiding. The bridge still stands. Before the year is out, a dragon has walked across it.',
+        choices: [
+          { text: 'Make ready for those who will flee', next: 19 },
+        ],
+      },
+      // 19
+      {
+        place: 'The Mouths of Sirion',
+        art: 'Tuor',
+        text: 'Years later a small, ragged people comes down the river to the Sea. They are all that is left of Gondolin. Tuor leads them, whom Ulmo sent, and Idril the King’s daughter. Their son is seven years old. He lets go of his mother’s hand, and walks past you without a word, straight down to the boats.',
+        choices: [
+          { text: 'Show him how a keel is laid', next: 20 },
+        ],
+      },
+      // 20
+      {
+        place: 'Vingilot',
+        art: 'Alqualonde',
+        text: 'His name is Eärendil, and he learns as if he were remembering. When he is grown, you build a ship together, with timber from the birchwoods of Nimbrethil. Her oars are golden and her sails are like the moon. You run your hand along her side, and then you know. This is the one. This is what you were told to wait for.',
+        choices: [
+          { text: 'Ask if you may sail with him', next: 21 },
+          { text: 'Cast off the rope, and stay on the quay', next: 22 },
+        ],
+      },
+      // 21
+      {
+        place: 'The Old Longing',
+        art: 'falas-shore',
+        text: 'You have your foot on the plank. All your life you have built ships for others, and the light in the West has never left you. Eärendil would take you gladly. But there are children asleep in the huts behind you, and a young king who still asks for your counsel. You step back on to the stones, and untie the rope yourself.',
+        choices: [
+          { text: 'Watch her go', next: 22 },
+        ],
+      },
+      // 22
+      {
+        place: 'Too Late',
+        art: 'kinslaying',
+        text: 'While Eärendil is at sea, the sons of Fëanor come to the Mouths of Sirion for the Silmaril that Elwing wears. You and Gil-galad sail from Balar with every ship. You see the smoke from far out, and you row until your hands bleed. When you land, it is over. Elves have killed Elves again, and Elwing has thrown herself into the Sea.',
+        choices: [
+          { text: 'Gather those who still live', next: 23 },
+        ],
+      },
+      // 23
+      {
+        place: 'The New Star',
+        art: 'Taniquetil',
+        text: 'Then one evening a light rises in the West, where no star has been before. Everyone on Balar comes out to look. They ask each other what it is. But you know the line of that hull, for you drew it in the sand for a boy of seven. She came through. And now she is sailing over the rim of the world with the Silmaril on her prow.',
+        choices: [
+          { text: 'Stay, and see what comes', next: 'end:main' },
+        ],
+      },
+    ],
+    endings: {
+      main: {
+        title: 'The Last Ship',
+        art: 'Alqualonde',
+        paragraphs: [
+          'The host of the West comes, and Morgoth is thrown down, and Beleriand goes under the waves with both your havens in it. You build a third one, far to the east, where the new coast is. They call it the Grey Havens.',
+          'One by one the others sail. You build their ships, and stand on the quay, and go back to your work. Kings come to you for counsel, and once an old man in a grey cloak, to whom you give a ring.',
+          'You were the first of the Elves of Middle-earth to build a ship. They say that you will be aboard the last.',
+        ],
+      },
+      alone: {
+        title: 'The Grey Water',
+        art: 'Araman',
+        paragraphs: [
+          'For three days the wind is kind. On the fourth the Sea rises. You built with love, but you did not yet know how, and the planks open one after another.',
+          'No one sees where you go down. On the coast of Beleriand, the few who followed you wait until the winter, and then they go back into the woods.',
+          'No havens are raised there. And when a boy comes down to the shore one day, long after, with a longing for the West, there is no one to teach him how to build.',
+        ],
+      },
+      walls: {
+        title: 'The Lord of Brithombar',
+        art: 'ruins-menegroth',
+        paragraphs: [
+          'You send the last ships away with a wave of your hand. Then you go back up the street, to where the others are, and you sit down among them and talk about the Sea until the doors give way.',
+          'It is a good death, and it is sung of on Balar. But there is a young king there now with no one to guide him, and the shipyards are quiet.',
+          'Far out in the West, the Valar are waiting for a ship. It is a long time before they give up looking for it.',
         ],
       },
     },

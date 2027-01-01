@@ -11,8 +11,8 @@ export interface BeleriandPlace {
   x: number;
   y: number;
   glow: string;
-  /** May be empty: some places only have something to tell. */
   heroes: HeroId[];
+  /** A word about the place itself, above the heroes. */
   lore?: string[];
   /** Where the name goes; beneath the marker unless a neighbour is in the way. */
   nameAbove?: boolean;
@@ -34,11 +34,9 @@ export const PLACES: BeleriandPlace[] = [
     x: 0.129,
     y: 0.585,
     glow: '#a8dcd8',
-    heroes: [],
+    heroes: ['cirdan'],
     lore: [
-      'Where the river Brithon meets the Sea stands one of the two great havens of the Falas. Its people are the Falathrim, the first shipbuilders of Middle-earth, and their lord is Círdan the Shipwright.',
-      'When the Noldor came, Finrod of Nargothrond helped to raise its walls anew. They held until the year after the Battle of Unnumbered Tears, when the armies of Morgoth came down to the coast and laid the havens waste.',
-      'Círdan escaped by sea with those he could save, and found refuge on the Isle of Balar.',
+      'Where the river Brithon meets the Sea stands one of the two great havens of the Falas. Its people are the Falathrim, the first shipbuilders of Middle-earth.',
     ],
   },
   { id: 'gondolin', name: 'Gondolin', tagline: 'the Hidden City', x: 0.533, y: 0.432, glow: '#f4f0d8', heroes: ['ecthelion'] },

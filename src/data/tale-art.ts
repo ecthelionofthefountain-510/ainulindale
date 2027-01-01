@@ -55,6 +55,7 @@ export const TALE_ART = {
   'darkening-of-valinor': require('../../assets/first-age/story-scenes/darkening-of-valinor.webp') as number,
   'death-feanor': require('../../assets/first-age/story-scenes/death-feanor.webp') as number,
   'eonwe': require('../../assets/first-age/story-scenes/eonwe.webp') as number,
+  'falas-shore': require('../../assets/first-age/story-scenes/falas-shore.webp') as number,
   'fingolfin-defeat': require('../../assets/first-age/story-scenes/fingolfin-defeat.webp') as number,
   'fingolfin-vs-morgoth': require('../../assets/first-age/story-scenes/fingolfin-vs-morgoth.webp') as number,
   'fingolfin-vs-morgoth2': require('../../assets/first-age/story-scenes/fingolfin-vs-morgoth2.webp') as number,
@@ -107,5 +108,6 @@ export const PORTRAITS = {
   tuor: require('../../assets/first-age/miniatures/tuor-mini.webp') as number,
   ecthelion: require('../../assets/first-age/miniatures/ecthelion-mini.webp') as number,
   azaghal: require('../../assets/first-age/miniatures/azaghal-mini.webp') as number,
+  cirdan: require('../../assets/first-age/miniatures/cirdan-mini.webp') as number,
   eonwe: require('../../assets/first-age/miniatures/eonwe-mini.webp') as number,
 };
