@@ -1,9 +1,9 @@
 /**
  * J.R.R. Tolkien's legendarium and related works, grouped so you can "tick off"
- * what you've read. This is a starting set — easy to extend over time.
+ * what you've read.
  */
 
-export type WorkCategory = 'lifetime' | 'posthumous' | 'home';
+export type WorkCategory = 'lifetime' | 'posthumous' | 'other' | 'home';
 
 export interface Work {
   id: string;
@@ -28,6 +28,11 @@ export const CATEGORIES: CategoryMeta[] = [
     key: 'posthumous',
     label: 'Published posthumously',
     blurb: 'Edited and released after 1973, mostly by Christopher Tolkien.',
+  },
+  {
+    key: 'other',
+    label: 'Other tales and legends',
+    blurb: 'Stories for his children, and the old legends of the North told anew.',
   },
   {
     key: 'home',
@@ -56,7 +61,17 @@ export const WORKS: Work[] = [
   { id: 'children-hurin', title: 'The Children of Húrin', year: 2007, category: 'posthumous' },
   { id: 'beren-luthien', title: 'Beren and Lúthien', year: 2017, category: 'posthumous' },
   { id: 'fall-gondolin', title: 'The Fall of Gondolin', year: 2018, category: 'posthumous' },
+  { id: 'nature-middle-earth', title: 'The Nature of Middle-earth', year: 2021, category: 'posthumous' },
   { id: 'fall-numenor', title: 'The Fall of Númenor', year: 2022, category: 'posthumous' },
+
+  // Other tales and legends
+  { id: 'father-christmas', title: 'Letters from Father Christmas', year: 1976, category: 'other' },
+  { id: 'mr-bliss', title: 'Mr. Bliss', year: 1982, category: 'other' },
+  { id: 'roverandom', title: 'Roverandom', year: 1998, category: 'other' },
+  { id: 'sigurd-gudrun', title: 'The Legend of Sigurd and Gudrún', year: 2009, category: 'other' },
+  { id: 'fall-arthur', title: 'The Fall of Arthur', year: 2013, category: 'other' },
+  { id: 'beowulf', title: 'Beowulf: A Translation and Commentary', year: 2014, category: 'other' },
+  { id: 'kullervo', title: 'The Story of Kullervo', year: 2015, category: 'other' },
 
   // The History of Middle-earth
   { id: 'home-1', title: 'I. The Book of Lost Tales, Part One', year: 1983, category: 'home' },

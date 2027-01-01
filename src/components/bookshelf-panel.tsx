@@ -53,7 +53,7 @@ function WorkRow({ work }: { work: Work }) {
         size={16}
         color={read ? GREEN : '#b9a877'}
       />
-      <Text style={[styles.rowTitle, read && styles.rowTitleRead]} numberOfLines={2}>
+      <Text style={[styles.rowTitle, read && styles.rowTitleRead]} numberOfLines={4}>
         {work.title}
       </Text>
       {work.year ? <Text style={styles.rowYear}>{work.year}</Text> : null}
@@ -106,7 +106,7 @@ function Frontispiece({ pct, onJump }: { pct: number; onJump: (index: number) =>
               accessibilityRole="button"
               accessibilityLabel={`Turn to ${c.label}`}>
               <Text style={styles.contentsNum}>{roman(i + 1)}</Text>
-              <Text style={styles.contentsLabel} numberOfLines={2}>
+              <Text style={styles.contentsLabel} numberOfLines={4}>
                 {c.label}
               </Text>
               <Text style={styles.contentsCount}>
