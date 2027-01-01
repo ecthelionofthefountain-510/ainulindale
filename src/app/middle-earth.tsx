@@ -22,6 +22,7 @@ import { MapMarker } from '@/components/map-marker';
 import { Painting, Summon } from '@/components/painting';
 import { QuestMarks, QuestTrails } from '@/components/quest-trails';
 import { SailButton } from '@/components/sail-button';
+import { SoundCorner } from '@/components/sound-button';
 import { WorldButton } from '@/components/world-button';
 import { YearSlider } from '@/components/year-slider';
 import { PAINTINGS } from '@/data/paintings';
@@ -165,6 +166,7 @@ export default function MiddleEarthScreen() {
           <Text style={styles.title}>Middle-earth</Text>
           <Text style={styles.subtitle}>the Quest of the Ring</Text>
         </SafeAreaView>
+        <SoundCorner />
         {at === HAVENS ? (
           <View style={styles.aside}>
             <SailButton to="the West" way="west" onPress={() => router.navigate('/straight-road')} />

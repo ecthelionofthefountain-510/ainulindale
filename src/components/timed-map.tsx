@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MapMarker } from '@/components/map-marker';
 import { Painting, Summon } from '@/components/painting';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { SoundCorner } from '@/components/sound-button';
 import { WorldButton } from '@/components/world-button';
 import { YearSlider } from '@/components/year-slider';
 import type { Painted } from '@/data/paintings';
@@ -134,6 +135,7 @@ export function TimedMap({
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.subtitle}>{subtitle}</Text>
       </SafeAreaView>
+      <SoundCorner />
 
       {aside && panel ? <View style={[styles.aside, { bottom: panel + 12 }]}>{aside}</View> : null}
 

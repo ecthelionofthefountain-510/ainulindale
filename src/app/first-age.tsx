@@ -16,6 +16,7 @@ import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { SoundCorner } from '@/components/sound-button';
 import { WorldButton } from '@/components/world-button';
 import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
@@ -131,6 +132,7 @@ export default function FirstAgeScreen() {
           Tales of the First Age · {finished.length} of {HERO_IDS.length} told
         </Text>
       </SafeAreaView>
+      <SoundCorner />
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
         <SailButton to="Aman" way="west" onPress={() => {

@@ -26,6 +26,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
+import { SoundCorner } from '@/components/sound-button';
 import { ROAD_ART } from '@/components/straight-road';
 import { windowArt } from '@/components/window-view';
 import { PAINTINGS } from '@/data/paintings';
@@ -232,6 +233,7 @@ export default function WorldScreen() {
           </Text>
         </View>
       </SafeAreaView>
+      <SoundCorner />
 
       {reach > 0 && along > 0.05 ? <Edge side="left" onPress={() => lookAt((offset.current - viewWidth * 0.3) / width, true)} /> : null}
       {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookAt((offset.current + viewWidth * 1.3) / width, true)} /> : null}

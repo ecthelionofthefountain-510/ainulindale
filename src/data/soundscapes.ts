@@ -1,0 +1,281 @@
+/**
+ * What each place sounds like. Nothing is recorded: wind, water and fire are all
+ * noise through filters, and the small sounds on top are struck as they are needed.
+ */
+export type Scape = 'sea' | 'wind' | 'hearth' | 'rivendell' | 'mordor' | 'gondor' | 'aman' | 'elder';
+
+export interface Layer {
+  /** What is let through of the noise. */
+  type: BiquadFilterType;
+  freq: number;
+  q?: number;
+  gain: number;
+  /** How the loudness rises and falls: seconds for one swell, and how much of it (0–1). */
+  swell?: [seconds: number, depth: number];
+  /** How the pitch wanders: seconds, and by how many Hz. */
+  wander?: [seconds: number, hz: number];
+}
+
+export interface Call {
+  /** Seconds between one and the next, at least and at most. */
+  every: [number, number];
+  strike: (ctx: BaseAudioContext, out: AudioNode, at: number) => void;
+}
+
+export interface Soundscape {
+  /** How loud it all is; set so that the places are about as loud as each other on a phone. */
+  level: number;
+  layers: Layer[];
+  calls: Call[];
+}
+
+const between = (a: number, b: number) => a + Math.random() * (b - a);
+const oneOf = <T,>(all: readonly T[]) => all[Math.floor(Math.random() * all.length)];
+
+const noises = new WeakMap<BaseAudioContext, AudioBuffer>();
+
+/** Seven seconds of noise, different in each ear. It has no seam, so it can go round. */
+function noiseOf(ctx: BaseAudioContext): AudioBuffer {
+  const kept = noises.get(ctx);
+  if (kept) return kept;
+  const buffer = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 7), ctx.sampleRate);
+  for (let ear = 0; ear < 2; ear++) {
+    const data = buffer.getChannelData(ear);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  noises.set(ctx, buffer);
+  return buffer;
+}
+
+function placed(ctx: BaseAudioContext, out: AudioNode, spread: number): AudioNode {
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = between(-spread, spread);
+  pan.connect(out);
+  return pan;
+}
+
+/** A short breath of noise: a spark, a drop. */
+function burst(ctx: BaseAudioContext, out: AudioNode, at: number, freq: number, q: number, loud: number, length: number) {
+  const source = ctx.createBufferSource();
+  source.buffer = noiseOf(ctx);
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = freq;
+  filter.Q.value = q;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(loud, at);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  source.connect(filter).connect(gain).connect(placed(ctx, out, 0.5));
+  source.start(at, between(0, 6));
+  source.stop(at + length);
+}
+
+/** A tone that comes and dies away; it may slide to another pitch on the way. */
+function tone(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  at: number,
+  { freq, to = freq, loud, rise, length, type = 'sine' }: { freq: number; to?: number; loud: number; rise: number; length: number; type?: OscillatorType },
+) {
+  const source = ctx.createOscillator();
+  source.type = type;
+  source.frequency.setValueAtTime(freq, at);
+  if (to !== freq) source.frequency.exponentialRampToValueAtTime(to, at + length);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(loud, at + rise);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  source.connect(gain).connect(out);
+  source.start(at);
+  source.stop(at + length);
+}
+
+const sparks = (loud: number): Call => ({
+  every: [0.04, 0.55],
+  strike: (ctx, out, at) => burst(ctx, out, at, between(1400, 5200), 1.2, loud * between(0.15, 1) ** 2, between(0.008, 0.04)),
+});
+
+/** A harp string, far off: the note, and its octave a little quieter. */
+const harp = (notes: readonly number[], every: [number, number], loud: number): Call => ({
+  every,
+  strike: (ctx, out, at) => {
+    const ear = placed(ctx, out, 0.6);
+    const first = Math.floor(Math.random() * notes.length);
+    const count = oneOf([1, 2, 3]);
+    for (let i = 0; i < count; i++) {
+      const freq = notes[(first + i * 2) % notes.length];
+      const when = at + i * 0.42;
+      tone(ctx, ear, when, { freq, loud, rise: 0.02, length: 4.5 });
+      tone(ctx, ear, when, { freq: freq * 2, loud: loud * 0.3, rise: 0.015, length: 2.4 });
+    }
+  },
+});
+
+const birds: Call = {
+  every: [2.5, 9],
+  strike: (ctx, out, at) => {
+    const ear = placed(ctx, out, 0.9);
+    const pitch = between(2600, 3900);
+    const count = oneOf([2, 3, 4, 5]);
+    for (let i = 0; i < count; i++) {
+      tone(ctx, ear, at + i * 0.17, { freq: pitch * between(0.94, 1.06), to: pitch * between(1.1, 1.3), loud: 0.014, rise: 0.02, length: 0.12 });
+    }
+  },
+};
+
+const crickets: Call = {
+  every: [0.7, 1.5],
+  strike: (ctx, out, at) => {
+    const ear = placed(ctx, out, 0.9);
+    const pitch = between(4100, 4500);
+    for (let i = 0; i < 3; i++) tone(ctx, ear, at + i * 0.055, { freq: pitch, loud: 0.007, rise: 0.012, length: 0.045 });
+  },
+};
+
+/** Something heavy, a long way down. */
+const drum: Call = {
+  every: [7, 17],
+  strike: (ctx, out, at) => {
+    tone(ctx, out, at, { freq: 88, to: 42, loud: 0.3, rise: 0.02, length: 1.8 });
+    // A small speaker can't go that deep; this is what it plays of the blow.
+    burst(ctx, out, at, 420, 0.8, 0.3, 0.5);
+    burst(ctx, out, at + 0.62, 380, 0.8, 0.18, 0.45);
+    tone(ctx, out, at + 0.62, { freq: 80, to: 40, loud: 0.18, rise: 0.02, length: 1.6 });
+  },
+};
+
+const drops: Call = {
+  every: [0.08, 0.4],
+  strike: (ctx, out, at) => {
+    const freq = between(900, 2300);
+    tone(ctx, placed(ctx, out, 0.5), at, { freq, to: freq * 1.35, loud: 0.01 * between(0.3, 1), rise: 0.005, length: 0.06 });
+  },
+};
+
+// Waves of two lengths, so that they never fall in step.
+const WAVES: Layer[] = [
+  { type: 'lowpass', freq: 420, gain: 0.16, swell: [9.5, 0.6] },
+  { type: 'bandpass', freq: 1500, q: 0.5, gain: 0.045, swell: [7.1, 0.85], wander: [11, 500] },
+];
+
+export const SOUNDSCAPES: Record<Scape, Soundscape> = {
+  sea: { level: 1.6, layers: WAVES, calls: [] },
+  wind: {
+    level: 2.4,
+    layers: [
+      { type: 'bandpass', freq: 420, q: 1.1, gain: 0.13, swell: [13, 0.6], wander: [17, 170] },
+      { type: 'lowpass', freq: 180, gain: 0.12, swell: [8, 0.3] },
+    ],
+    calls: [],
+  },
+  hearth: {
+    level: 1.7,
+    layers: [
+      { type: 'lowpass', freq: 240, gain: 0.13, swell: [3.7, 0.25] },
+      { type: 'bandpass', freq: 520, q: 0.7, gain: 0.05, swell: [2.9, 0.4], wander: [5.3, 120] },
+    ],
+    calls: [sparks(0.5)],
+  },
+  rivendell: {
+    level: 2,
+    layers: [
+      { type: 'bandpass', freq: 900, q: 0.4, gain: 0.07, swell: [15, 0.2] },
+      { type: 'lowpass', freq: 300, gain: 0.09, swell: [11, 0.2] },
+    ],
+    calls: [harp([293.7, 329.6, 392, 440, 493.9, 587.3], [6, 14], 0.045)],
+  },
+  mordor: {
+    level: 1.5,
+    layers: [
+      { type: 'lowpass', freq: 130, gain: 0.34, swell: [10, 0.4] },
+      { type: 'bandpass', freq: 430, q: 1.6, gain: 0.13, swell: [6.3, 0.6], wander: [14, 130] },
+    ],
+    calls: [sparks(0.32), drum],
+  },
+  gondor: {
+    level: 2.6,
+    layers: [
+      { type: 'bandpass', freq: 620, q: 1.4, gain: 0.1, swell: [11, 0.7], wander: [13, 260] },
+      { type: 'bandpass', freq: 2400, q: 0.5, gain: 0.016, swell: [5, 0.2] },
+    ],
+    calls: [drops],
+  },
+  aman: {
+    level: 1.6,
+    layers: WAVES,
+    calls: [harp([261.6, 329.6, 392, 493.9, 523.3, 659.3], [5, 12], 0.05)],
+  },
+  elder: {
+    level: 2.7,
+    layers: [
+      { type: 'bandpass', freq: 300, q: 1.6, gain: 0.15, swell: [14, 0.6], wander: [19, 120] },
+      { type: 'lowpass', freq: 120, gain: 0.2, swell: [9, 0.4] },
+    ],
+    calls: [harp([220, 246.9, 261.6, 329.6, 349.2], [11, 24], 0.035)],
+  },
+};
+
+/** Which sound belongs to a page. Bag End has birds outside by day and crickets by night. */
+export function scapeAt(path: string): Scape {
+  if (path.startsWith('/shire')) return 'hearth';
+  if (path.startsWith('/rivendell')) return 'rivendell';
+  if (path.startsWith('/mordor')) return 'mordor';
+  if (path.startsWith('/minas-tirith')) return 'gondor';
+  if (path.startsWith('/aman')) return 'aman';
+  if (path.startsWith('/tale')) return 'elder';
+  if (path.startsWith('/first-age') || path.startsWith('/middle-earth')) return 'wind';
+  return 'sea';
+}
+
+/** Starts a place's sound into `into`. Strike its small sounds by calling `until` as time goes on. */
+export function startScape(ctx: BaseAudioContext, into: AudioNode, scape: Scape, outside?: 'day' | 'night') {
+  const { layers, calls, level } = SOUNDSCAPES[scape];
+  const out = ctx.createGain();
+  out.gain.value = level;
+  out.connect(into);
+  const running: AudioScheduledSourceNode[] = [];
+
+  const sway = (seconds: number, depth: number, target: AudioParam) => {
+    const slow = ctx.createOscillator();
+    slow.frequency.value = 1 / seconds;
+    const amount = ctx.createGain();
+    amount.gain.value = depth;
+    slow.connect(amount).connect(target);
+    slow.start();
+    running.push(slow);
+  };
+
+  for (const layer of layers) {
+    const source = ctx.createBufferSource();
+    source.buffer = noiseOf(ctx);
+    source.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = layer.type;
+    filter.frequency.value = layer.freq;
+    filter.Q.value = layer.q ?? 0.7;
+    const gain = ctx.createGain();
+    gain.gain.value = layer.gain;
+    source.connect(filter).connect(gain).connect(out);
+    if (layer.swell) sway(layer.swell[0], layer.gain * layer.swell[1], gain.gain);
+    if (layer.wander) sway(layer.wander[0], layer.wander[1], filter.frequency);
+    // Not all from the same place in the noise, or they would move as one.
+    source.start(0, between(0, 6));
+    running.push(source);
+  }
+
+  const all = scape === 'hearth' && outside ? [...calls, outside === 'day' ? birds : crickets] : calls;
+  const next = all.map((c) => ctx.currentTime + between(0.2, c.every[1]));
+  return {
+    until(time: number) {
+      all.forEach((call, i) => {
+        // After a pause there is nothing to catch up on.
+        if (next[i] < ctx.currentTime) next[i] = ctx.currentTime + 0.05;
+        while (next[i] < time) {
+          call.strike(ctx, out, next[i]);
+          next[i] += between(...call.every);
+        }
+      });
+    },
+    stop: () => running.forEach((s) => s.stop()),
+  };
+}

@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DuelView } from '@/components/duel-view';
 import { fetchArt } from '@/components/painting';
+import { SoundButton } from '@/components/sound-button';
 import { ArtKey, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, isHeroId, Next, TALES } from '@/data/tales';
 import { useBackGuard } from '@/hooks/use-back-guard';
@@ -171,6 +172,7 @@ function Page({
         </View>
       </ScrollView>
       <SafeAreaView edges={['top']} style={styles.chrome}>
+        <SoundButton />
         <Pressable
           onPress={onLeave}
           style={styles.leave}
@@ -241,7 +243,7 @@ const styles = StyleSheet.create({
   tool: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 },
   toolText: { fontFamily: AppFonts.body, fontSize: 15, color: t.textMuted },
 
-  chrome: { position: 'absolute', top: 0, right: 0, padding: 12 },
+  chrome: { position: 'absolute', top: 0, right: 0, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
   leave: {
     flexDirection: 'row',
     alignItems: 'center',

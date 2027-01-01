@@ -18,6 +18,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { JournalProvider } from '@/state/journal';
 import { ReadingProvider } from '@/state/reading';
 import { ReadingDaysProvider } from '@/state/reading-days';
+import { Ambience } from '@/state/sound';
 import { TalesProvider } from '@/state/tales';
 import { TrialsProvider } from '@/state/trials';
 
@@ -41,6 +42,7 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <Ambience />
       <SafeAreaProvider>
         <ReadingProvider>
           <ReadingDaysProvider>

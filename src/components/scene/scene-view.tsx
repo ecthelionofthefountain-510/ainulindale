@@ -24,6 +24,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Painting, Summon } from '@/components/painting';
+import { SoundButton } from '@/components/sound-button';
 import { Painted } from '@/data/paintings';
 import { useBackGuard } from '@/hooks/use-back-guard';
 import { AppFonts } from '@/theme/fonts';
@@ -154,14 +155,17 @@ export function SceneView({
             <Text style={styles.title}>{title}</Text>
             {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
           </View>
-          <Pressable
-            onPress={leave}
-            style={styles.mapBtn}
-            accessibilityRole="button"
-            accessibilityLabel="Back to the map of Arda">
-            <MaterialCommunityIcons name="map-outline" size={15} color="#e9dcbc" />
-            <Text style={styles.mapText}>the map</Text>
-          </Pressable>
+          <View style={styles.tools}>
+            <SoundButton />
+            <Pressable
+              onPress={leave}
+              style={styles.mapBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Back to the map of Arda">
+              <MaterialCommunityIcons name="map-outline" size={15} color="#e9dcbc" />
+              <Text style={styles.mapText}>the map</Text>
+            </Pressable>
+          </View>
         </Animated.View>
       </SafeAreaView>
 
@@ -281,6 +285,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 10,
   },
+  tools: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   titleWrap: { flex: 1 },
   title: {
     fontFamily: AppFonts.displayItalic,
