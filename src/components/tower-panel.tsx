@@ -183,6 +183,7 @@ export function TowerPanel({ open, onClose }: { open: boolean; onClose: () => vo
                 <View style={styles.truth}>
                   <Text style={styles.truthQuestion}>{trial.question}</Text>
                   <Text style={styles.truthAnswer}>{trial.options[trial.answer]}</Text>
+                  <Text style={styles.truthWhy}>{trial.why}</Text>
                 </View>
               </View>
             ) : phase === 'top' ? (
@@ -313,6 +314,7 @@ const styles = StyleSheet.create({
   words: { fontFamily: AppFonts.bodyItalic, fontSize: 16, lineHeight: 22, color: t.text, textAlign: 'center' },
   truth: { marginTop: 6, padding: 14, gap: 4, borderRadius: 12, backgroundColor: t.surfaceAlt },
   truthQuestion: { fontFamily: AppFonts.body, fontSize: 15.5, lineHeight: 20, color: t.text },
+  truthWhy: { fontFamily: AppFonts.bodyItalic, fontSize: 15.5, lineHeight: 21, color: t.text },
   truthAnswer: { fontFamily: AppFonts.displayMedium, fontSize: 20, color: '#a9d08a' },
 
   button: {

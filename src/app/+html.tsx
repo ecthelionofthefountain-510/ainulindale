@@ -35,7 +35,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Arda" />
         <link rel="manifest" href={`${BASE}/manifest.json`} />
-        <link rel="apple-touch-icon" href={`${BASE}/icon-192.png`} />
+        <link rel="apple-touch-icon" href={`${BASE}/arda-apple-180.png`} />
 
         <ScrollViewStyleReset />
         <script dangerouslySetInnerHTML={{ __html: registerSW }} />
