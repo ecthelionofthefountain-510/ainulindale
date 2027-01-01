@@ -1,6 +1,5 @@
 /**
- * A small transient message for a scene — used by the "soon" hotspots so every
- * region shares the same tap-and-hint pattern. Set `toast` to show it; it fades
+ * A small transient message for a scene — a word about something that has just happened. Set `toast` to show it; it fades
  * itself out and calls `onDone`.
  */
 import { useEffect } from 'react';

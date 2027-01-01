@@ -1,14 +1,13 @@
 /**
  * SceneView — the heart of the "living wallpaper" navigation. A region is a
- * place you stand inside: a full-bleed image (or placeholder art) with animated
+ * place you stand inside: a full-bleed painting with animated
  * light layers on top (a breathing hearth, drifting motes) and hotspots over
  * objects that act as the buttons, each with a quiet caption. No tab bar — you came here from
  * the map, and "the map" chip takes you back. The image is held at a slight zoom
- * so real art has bleed at the edges; the "living" feel comes from the ambient
+ * so it has bleed at the edges; the "living" feel comes from the ambient
  * light overlays, not from tilting the phone.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
@@ -31,7 +30,7 @@ import { AppFonts } from '@/theme/fonts';
 import { Vignette } from '@/components/vignette';
 import { getRegion, RegionKey } from '@/theme/regions';
 
-/** How much the world image is zoomed, leaving bleed room at the edges for real art. */
+/** How much the world image is zoomed, leaving bleed room at the edges. */
 const WORLD_SCALE = 1.08;
 
 /** A tappable region over an object in the scene. Coords are fractions of the stage. */
@@ -45,15 +44,12 @@ export interface Hotspot {
   name: string;
   /** What it opens, in a few words. */
   detail?: string;
-  /** Not built yet: the caption is dimmed and says so. */
-  soon?: boolean;
   onPress: () => void;
 }
 
 export function SceneView({
   region,
   image,
-  placeholder,
   hotspots,
   title,
   subtitle,
@@ -63,9 +59,7 @@ export function SceneView({
   children,
 }: {
   region: RegionKey;
-  image?: Painted;
-  /** Stand-in art shown until `image` lands. Defaults to a Bag End style block-out. */
-  placeholder?: ReactNode;
+  image: Painted;
   hotspots: Hotspot[];
   title: string;
   subtitle?: string;
@@ -134,15 +128,11 @@ export function SceneView({
   return (
     <View style={styles.root}>
       <StatusBar style="light" animated />
-      {image ? <Summon of={image} /> : null}
+      <Summon of={image} />
 
       <View style={styles.stage}>
         <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
-          {image ? (
-            <Painting of={image} fit="cover" />
-          ) : (
-            placeholder ?? <PlaceholderArt region={region} />
-          )}
+          <Painting of={image} fit="cover" />
           {onImage ? (
             <View style={styles.onImage}>
               <View style={{ height: '100%', aspectRatio: onImage.ratio }}>{onImage.children}</View>
@@ -206,10 +196,9 @@ function HotspotButton({ spec, accent, quiet }: { spec: Hotspot; accent: string;
   useEffect(() => {
     hush.value = withTiming(quiet ? 1 : 0, { duration: 260 });
   }, [quiet, hush]);
-  const shown = spec.soon ? 0.62 : 1;
-  const caption = useAnimatedStyle(() => ({ opacity: shown * (1 - hush.value) }));
+  const caption = useAnimatedStyle(() => ({ opacity: 1 - hush.value }));
 
-  const detail = spec.soon ? 'Soon' : spec.detail;
+  const { detail } = spec;
   const fill = useAnimatedStyle(() => ({
     backgroundColor: `rgba(255,235,180,${pressed.value * 0.14})`,
     borderColor: `rgba(255,235,180,${pressed.value * 0.6})`,
@@ -241,31 +230,6 @@ function HotspotButton({ spec, accent, quiet }: { spec: Hotspot; accent: string;
         </Animated.View>
       </View>
     </Pressable>
-  );
-}
-
-/**
- * Stand-in art until the photoreal image lands. Blocks out where the room's
- * objects sit so the hotspots line up — swap for an <Image> and delete this.
- */
-function PlaceholderArt({ region }: { region: RegionKey }) {
-  const t = getRegion(region);
-  return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient colors={['#2b1c12', '#1a110a', '#100a05']} style={StyleSheet.absoluteFill} />
-      <View style={styles.phBeam} />
-      <View style={styles.phWindow}>
-        <LinearGradient colors={['#d3e6ef', '#9fc06e', '#4f7a2f']} style={StyleSheet.absoluteFill} />
-        <View style={styles.phMullionV} />
-        <View style={styles.phMullionH} />
-      </View>
-      <View style={styles.phShelf} />
-      <View style={styles.phHearth} />
-      <View style={styles.phChair} />
-      <View style={styles.phLabel} pointerEvents="none">
-        <Text style={[styles.phLabelText, { color: t.glow }]}>Bag End · photoreal art drops in here</Text>
-      </View>
-    </View>
   );
 }
 
@@ -352,54 +316,4 @@ const styles = StyleSheet.create({
   hotspotCenter: { alignItems: 'center', justifyContent: 'center' },
   hotspotRing: { position: 'absolute', width: 22, height: 22, borderRadius: 11, borderWidth: 1.5 },
   hotspotDot: { width: 7, height: 7, borderRadius: 4, opacity: 0.85 },
-
-  phBeam: { position: 'absolute', left: 0, right: 0, top: '6%', height: 16, backgroundColor: '#3a2410' },
-  phWindow: {
-    position: 'absolute',
-    left: '56%',
-    top: '10%',
-    width: '40%',
-    height: '26%',
-    borderRadius: 999,
-    overflow: 'hidden',
-    borderWidth: 6,
-    borderColor: '#4a4038',
-  },
-  phMullionV: { position: 'absolute', left: '50%', top: '8%', bottom: '8%', width: 3, marginLeft: -1.5, backgroundColor: '#4a4038' },
-  phMullionH: { position: 'absolute', top: '50%', left: '8%', right: '8%', height: 3, marginTop: -1.5, backgroundColor: '#4a4038' },
-  phShelf: {
-    position: 'absolute',
-    left: '4%',
-    top: '12%',
-    width: '34%',
-    height: '46%',
-    backgroundColor: '#241610',
-    borderRadius: 4,
-    borderWidth: 3,
-    borderColor: '#3a2410',
-  },
-  phHearth: {
-    position: 'absolute',
-    left: '6%',
-    top: '58%',
-    width: '40%',
-    height: '30%',
-    backgroundColor: '#1a0f08',
-    borderTopLeftRadius: 60,
-    borderTopRightRadius: 60,
-    borderWidth: 3,
-    borderColor: '#3a2c22',
-  },
-  phChair: {
-    position: 'absolute',
-    left: '32%',
-    top: '60%',
-    width: '44%',
-    height: '34%',
-    backgroundColor: '#232b33',
-    borderTopLeftRadius: 80,
-    borderTopRightRadius: 80,
-  },
-  phLabel: { position: 'absolute', left: 0, right: 0, bottom: '4%', alignItems: 'center' },
-  phLabelText: { fontFamily: AppFonts.bodyItalic, fontSize: 12, opacity: 0.7 },
 });

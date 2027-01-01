@@ -3,12 +3,8 @@
  * gutter on the walls, a forge-glow seeps up from below, and a great iron gate
  * bars the way down. The gate opens the Trial, with its deepening tiers; the far
  * tower is a climb against the clock, under the Eye; the wall torch burns higher with true answers in a row.
- *
- * Placeholder art — swap MordorArt for the real image and keep the hotspots.
  */
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Embers } from '@/components/embers';
@@ -59,7 +55,6 @@ export default function MordorScene() {
       title="Mordor"
       subtitle="prove your lore in the fire"
       hotspots={hotspots}
-      placeholder={<MordorArt />}
       zoomed={panelOpen || torchOpen || towerOpen}
       onImage={{
         ratio: MORDOR_RATIO,
@@ -90,119 +85,3 @@ export default function MordorScene() {
     </SceneView>
   );
 }
-
-/** Placeholder fortress: ash walls, a dark tower, a bridge, a forge-lit iron gate. */
-function MordorArt() {
-  return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient colors={['#241310', '#180b08', '#0f0605']} style={StyleSheet.absoluteFill} />
-      <LinearGradient
-        colors={['transparent', 'rgba(120,40,10,0.35)', 'rgba(200,70,15,0.5)']}
-        style={styles.forgeBand}
-      />
-
-      <View style={styles.wallL} />
-      <View style={styles.wallR} />
-
-      <View style={styles.tower}>
-        {[0, 1, 2].map((i) => (
-          <View key={i} style={styles.merlon} />
-        ))}
-      </View>
-
-      <View style={styles.bridge} />
-
-      <View style={styles.gate}>
-        {Array.from({ length: 6 }).map((_, i) => (
-          <View key={i} style={styles.bar} />
-        ))}
-      </View>
-
-      <View style={styles.torchL} />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  forgeBand: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '34%' },
-
-  wallL: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    width: '20%',
-    height: '78%',
-    backgroundColor: '#1a0e0a',
-    borderRightWidth: 2,
-    borderColor: '#3a1c14',
-  },
-  wallR: {
-    position: 'absolute',
-    right: 0,
-    top: 0,
-    width: '16%',
-    height: '64%',
-    backgroundColor: '#160c09',
-    borderLeftWidth: 2,
-    borderColor: '#3a1c14',
-  },
-
-  tower: {
-    position: 'absolute',
-    left: '58%',
-    top: '10%',
-    width: '20%',
-    height: '40%',
-    backgroundColor: '#140a07',
-    borderWidth: 2,
-    borderColor: '#33150e',
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'flex-start',
-    paddingTop: 4,
-  },
-  merlon: { width: '22%', height: 10, backgroundColor: '#33150e', marginTop: -8 },
-
-  bridge: {
-    position: 'absolute',
-    left: '18%',
-    top: '46%',
-    width: '54%',
-    height: 12,
-    backgroundColor: '#2a150e',
-    borderRadius: 2,
-  },
-
-  gate: {
-    position: 'absolute',
-    left: '28%',
-    top: '62%',
-    width: '44%',
-    height: '32%',
-    backgroundColor: '#0c0503',
-    borderTopLeftRadius: 90,
-    borderTopRightRadius: 90,
-    borderWidth: 3,
-    borderColor: '#3a1c12',
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    alignItems: 'flex-end',
-    paddingBottom: 6,
-    overflow: 'hidden',
-  },
-  bar: { width: 4, height: '82%', backgroundColor: '#2c1811', borderRadius: 2 },
-
-  torchL: {
-    position: 'absolute',
-    left: '12%',
-    top: '34%',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#ffb347',
-    shadowColor: '#ff7a1a',
-    shadowOpacity: 0.9,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 0 },
-  },
-});

@@ -114,7 +114,7 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
             </View>
           );
         })}
-        <Text style={styles.footnote}>More honours are graven here as the app grows.</Text>
+        <Text style={styles.footnote}>What is graven in this stone, no age of the world shall wear away.</Text>
       </ScrollView>
     </Sheet>
   );

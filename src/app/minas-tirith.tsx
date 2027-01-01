@@ -4,12 +4,8 @@
  * see your deeds graven in stone, or look up to the Tower of Ecthelion for the
  * Archives — your reading tallied. The White Tree in the fountain flowers with
  * the days you read in a row.
- *
- * Placeholder art — swap MinasTirithArt for the real image and keep the hotspots.
  */
-import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
 import { AchievementsPanel } from '@/components/achievements-panel';
 import { ArchivesPanel } from '@/components/archives-panel';
@@ -42,7 +38,6 @@ export default function MinasTirithScene() {
       title="Minas Tirith"
       subtitle="the deeds you are remembered by"
       hotspots={hotspots}
-      placeholder={<MinasTirithArt />}
       zoomed={panelOpen || archivesOpen || treeOpen}
       onImage={{ ratio: MINAS_TIRITH_RATIO, children: <Blossoms count={streak} /> }}
       overlays={
@@ -57,124 +52,3 @@ export default function MinasTirithScene() {
     </SceneView>
   );
 }
-
-/** Seven tiers of the White City (percent top/width), narrowing upward from the base. */
-const TIERS = [
-  { top: 58, width: 78 },
-  { top: 50, width: 68 },
-  { top: 42, width: 58 },
-  { top: 34, width: 48 },
-  { top: 27, width: 38 },
-  { top: 21, width: 28 },
-  { top: 16, width: 20 },
-];
-
-/** Placeholder Minas Tirith: dawn sky, Mount Mindolluin, the white tiered city, a spire. */
-function MinasTirithArt() {
-  return (
-    <View style={StyleSheet.absoluteFill}>
-      <LinearGradient colors={['#1b2740', '#38456a', '#b9a06a']} style={StyleSheet.absoluteFill} />
-
-      <View style={styles.mountain} />
-      <View style={styles.mountainSnow} />
-
-      {TIERS.map((tier, i) => (
-        <View
-          key={i}
-          style={[
-            styles.tier,
-            { top: `${tier.top}%`, width: `${tier.width}%`, left: `${(100 - tier.width) / 2}%` },
-          ]}
-        />
-      ))}
-
-      <View style={styles.spire}>
-        <View style={styles.spireTip} />
-      </View>
-
-      <View style={styles.tree}>
-        <View style={styles.treeCanopy} />
-        <View style={styles.treeTrunk} />
-      </View>
-
-      <View style={styles.foreground} />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  mountain: {
-    position: 'absolute',
-    left: '-10%',
-    top: '-8%',
-    width: '80%',
-    height: '70%',
-    backgroundColor: '#3a4256',
-    opacity: 0.6,
-    borderBottomRightRadius: 260,
-  },
-  mountainSnow: {
-    position: 'absolute',
-    left: '2%',
-    top: '-2%',
-    width: '46%',
-    height: '30%',
-    backgroundColor: '#c9d0de',
-    opacity: 0.35,
-    borderBottomRightRadius: 160,
-  },
-
-  tier: {
-    position: 'absolute',
-    height: '10%',
-    backgroundColor: '#e9e7dd',
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-    borderWidth: 1,
-    borderColor: '#c2bfae',
-    opacity: 0.96,
-  },
-  spire: {
-    position: 'absolute',
-    left: '48%',
-    top: '8%',
-    width: '4%',
-    height: '12%',
-    backgroundColor: '#f1efe6',
-    alignItems: 'center',
-  },
-  spireTip: {
-    position: 'absolute',
-    top: -12,
-    width: 0,
-    height: 0,
-    borderLeftWidth: 7,
-    borderRightWidth: 7,
-    borderBottomWidth: 15,
-    borderLeftColor: 'transparent',
-    borderRightColor: 'transparent',
-    borderBottomColor: '#e8cf82',
-  },
-
-  tree: { position: 'absolute', left: '33%', top: '66%', width: '10%', alignItems: 'center' },
-  treeCanopy: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: '#dfe6e0',
-    opacity: 0.9,
-  },
-  treeTrunk: { width: 4, height: 16, backgroundColor: '#b9c0bd', marginTop: -2 },
-
-  foreground: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: '22%',
-    backgroundColor: '#20283b',
-    opacity: 0.92,
-    borderTopLeftRadius: 60,
-    borderTopRightRadius: 40,
-  },
-});

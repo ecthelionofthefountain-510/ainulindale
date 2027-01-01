@@ -29,6 +29,9 @@ jobs:
       # GitHub Pages' Jekyll would drop Expo's `_expo/` asset folder; disable it.
       - name: Disable Jekyll
         run: touch dist/.nojekyll
+      # GitHub Pages serves 404.html for an address it does not know.
+      - name: Our own not-found page
+        run: cp dist/+not-found.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
