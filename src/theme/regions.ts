@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur' | 'awakening';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -186,6 +186,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#f0d27a',
     accentSoft: '#c8e6f4',
     glow: '#ffe08a',
+  },
+  awakening: {
+    key: 'awakening',
+    name: 'The Awakening',
+    tagline: 'Under the stars',
+    mode: 'dark',
+    // Starlight on still water, before there was a Sun.
+    sky: ['#070d1c', '#0e1a30', '#1a3048'],
+    surface: '#16263f',
+    surfaceAlt: '#203452',
+    border: '#3d587c',
+    text: '#eef2f4',
+    textMuted: '#9fb5cf',
+    accent: '#cfe0ff',
+    accentSoft: '#f2dca0',
+    glow: '#dfeaff',
   },
   ainur: {
     key: 'ainur',

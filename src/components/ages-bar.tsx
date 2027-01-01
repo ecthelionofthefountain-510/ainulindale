@@ -15,6 +15,7 @@ const BEFORE: { route: Href; name: string; land: string }[] = [
   { route: '/music', name: 'The Music', land: 'Ainulindalë' },
   { route: '/valar', name: 'The Valar', land: 'Valaquenta' },
   { route: '/lamps', name: 'The Lamps', land: 'Spring of Arda' },
+  { route: '/awakening', name: 'Awakening', land: 'Cuiviénen' },
 ];
 const AGES: { age: Age; name: string; land: string }[] = [
   { age: 'first', name: 'First Age', land: 'Beleriand' },
@@ -123,7 +124,8 @@ const styles = StyleSheet.create({
   },
   row: { flexGrow: 0, flexShrink: 1, borderRadius: 24 },
   ages: { flexDirection: 'row' },
-  age: { width: 102, minHeight: 46, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  // Narrow enough for a fourth to show its edge on a phone.
+  age: { width: 96, minHeight: 46, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   here: { backgroundColor: '#e6c27a' },
   name: { fontFamily: AppFonts.displayMedium, fontSize: 17, lineHeight: 20, color: '#f4e6c4' },
   nameBefore: { color: '#dbe4fb' },

@@ -52,6 +52,10 @@ export const PAINTINGS = {
     image: require('../../assets/lamps/raw.webp') as number,
     sketch: 'data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAADQDACdASowAEAAPu1oqk8ppiOiKrgM+TAdiWoAqScmA3EyMxv26wnrgVR2ZJEM1ZqPiKMz3aeugoeSlAh015RS+fas3TCa4iQSNRf41CpHNQXbL5zEhvoMdwkTHvlOnJpBeBG2NWMnyjfD6JKFckAA/siunL0kTvO2OdxomYc+9Its4ad03KbHLnbdZdx+jtvvQlt1kE5dNLwQQPEE0Hr7zz4KCJ3t7CrCbG6Auz0164yItH/6cdrkX1wlPiJv0sBVRSrwBtaSspdf2vjZhMS8vQkcyxi3sYWDWW3GMVMlMJhqvdEdB8ffmR6zD1T1zNY/lTbJJzTI/341ki3T6I4iaVcSjyxUXJ9Op1pQDq4Ve8QWAdHoto2SRmJD1l3j9wAChYP6SpIiAv0yuaKGs2cb/dBrCySMLXJYH+4JPWIMHtPReKJFzoKYIi5Y/fILGCxjIx9iJpvdZ+nYtYjPgF7uQiP/9iUMeQ4VfSbwOeURWXeKh3+Xlh23vOp6Z1XWuxFlqFcm69VEFWGEeREQdxOgcqOPj5rfM3cA4AAA',
   },
+  awakening: {
+    image: require('../../assets/awakening/east.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAADwCACdASowAB4APu1mqU6ppaOiMBqoATAdiWYAsR9y6TTRIo0c6Eg1pjiGw4lRa/lsiZSSniZnVbzrV+8frG7vKzba8tt2vUk/Ry67QNx5AAD84qzcNZlsDe/rplKA2E7vRURk/wnBuYoxH8kWXzMu8eq0auwr/q4CcbWlKxiqT9FiYQjGd4qCiGSXk+f+RWpi+E1Bc69M/ez/xG/93Az63JqmVYuuVRYjvsUH16xaSweU8eKHRQb0/fRMdNnTIJ32PQ/NpGBH8WLmPpqilVgMGfhqCsHr3wogM4BjLMLy2AEkv42jSwfYR+hKRoVQoplBhJvRBrKy08mJ7pFBVfnSLcnMNynUj5sOmbszkll2NE9ioiNAKj4T4Dnjg9Tvo1eNPIBTKcIsJWmPyaS/Tvoh96zVhkCOpqNG5nD1PNg0jvyBi6HLoAyfAeG2+ISq9EgvmUFrghAExpN1mFo9RaP5NMuNUCzrvId6f49Jcy6fWhtlztevlD3mKeh12SM8gv9FORibh4bG38nv6+lvMWI1vikVGeC9uYIJLbbYXtJ6vpeVevb60OW68e/AAA==',
+  },
 } satisfies Record<string, Painted>;
 
 export interface Painted {

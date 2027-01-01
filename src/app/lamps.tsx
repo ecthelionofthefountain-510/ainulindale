@@ -4,8 +4,10 @@
  */
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { LAMPS_ART, LampsSky } from '@/components/lamps-sky';
+import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { TimedMap } from '@/components/timed-map';
@@ -36,15 +38,18 @@ export default function LampsScreen() {
       scene={(width, height) => <LampsSky at={at} width={width} height={height} />}
       aside={
         at === WEST ? (
-          <SailButton
-            to="Aman"
-            way="west"
-            onPress={() => {
-              // Over the seas of old, to the light of the Trees.
-              takeRoad(false);
-              router.replace('/aman');
-            }}
-          />
+          <View style={{ alignItems: 'flex-end', gap: 8 }}>
+            <SailButton
+              to="Aman"
+              way="west"
+              onPress={() => {
+                // Over the seas of old, to the light of the Trees.
+                takeRoad(false);
+                router.replace('/aman');
+              }}
+            />
+            <NextButton to="Awakening" onPress={() => router.replace('/awakening')} />
+          </View>
         ) : null
       }
     />

@@ -326,7 +326,7 @@ export function scapeAt(path: string): Scape {
   if (path.startsWith('/moria')) return 'moria';
   if (path.startsWith('/aman')) return 'aman';
   if (path.startsWith('/music')) return 'void';
-  if (path.startsWith('/tale') || path.startsWith('/valar') || path.startsWith('/lamps')) return 'elder';
+  if (path.startsWith('/tale') || path.startsWith('/valar') || path.startsWith('/lamps') || path.startsWith('/awakening')) return 'elder';
   if (path.startsWith('/first-age') || path.startsWith('/middle-earth')) return 'wind';
   return 'sea';
 }

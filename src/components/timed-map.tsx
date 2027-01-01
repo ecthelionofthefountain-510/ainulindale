@@ -31,6 +31,7 @@ export function TimedMap({
   painting,
   ratio,
   start,
+  look,
   title,
   subtitle,
   moments,
@@ -52,6 +53,9 @@ export function TimedMap({
   ratio: number;
   /** Where a narrow screen starts looking, 0 (west) to 1 (east). */
   start: number;
+  /** What a narrow screen has in its middle at this moment, 0..1 of the chart. The map
+   *  goes there when it changes. */
+  look?: number;
   title: string;
   subtitle: string;
   moments: Moment[];
@@ -83,9 +87,13 @@ export function TimedMap({
   const width = height * ratio;
   const viewWidth = box ? Math.min(box.width, width) : 0;
   const reach = Math.max(0, width - viewWidth);
+  const aim = look === undefined ? reach * start : Math.max(0, Math.min(reach, look * width - viewWidth / 2));
+  const aimed = useRef(look);
   useEffect(() => {
-    if (reach > 0) chart.current?.scrollTo({ x: reach * start, animated: false });
-  }, [reach, start]);
+    if (reach === 0) return;
+    chart.current?.scrollTo({ x: aim, animated: aimed.current !== look });
+    aimed.current = look;
+  }, [reach, aim, look]);
 
   const now = place.later.filter((l) => l.from <= at).at(-1);
 
@@ -104,7 +112,7 @@ export function TimedMap({
           bounces={false}
           overScrollMode="never"
           showsHorizontalScrollIndicator={false}
-          onContentSizeChange={() => chart.current?.scrollTo({ x: reach * start, animated: false })}>
+          onContentSizeChange={() => chart.current?.scrollTo({ x: aim, animated: false })}>
           <View style={{ width, height, overflow: 'hidden' }}>
             <Painting of={painting} fit="fill" onReady={onReady} />
             {scene(width, height)}
