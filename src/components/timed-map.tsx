@@ -18,6 +18,7 @@ import { WorldButton } from '@/components/world-button';
 import { YearSlider } from '@/components/year-slider';
 import type { Painted } from '@/data/paintings';
 import type { MapPlace, Moment } from '@/data/timed-map';
+import { whenHistorySettles } from '@/hooks/use-back-guard';
 import { type Age, useVisitedAge } from '@/state/age';
 import { AppFonts } from '@/theme/fonts';
 import type { RegionTheme } from '@/theme/regions';
@@ -25,7 +26,7 @@ import type { RegionTheme } from '@/theme/regions';
 /** How far the panel may cover the empty parchment at the foot of the chart. */
 const OVERLAP = 44;
 
-export function TimedMap({
+export function TimedMap<P extends MapPlace>({
   theme: t,
   ground,
   painting,
@@ -44,6 +45,8 @@ export function TimedMap({
   scene,
   aside,
   onReady,
+  onPlace,
+  more,
 }: {
   theme: RegionTheme;
   /** The panel's and the sheet's colour. */
@@ -64,7 +67,7 @@ export function TimedMap({
   /** What stands under the two ends of the line. */
   ends: [string, string];
   /** The places there are at this moment. */
-  places: MapPlace[];
+  places: P[];
   /** Where you come out in the world when you leave; without it, where you came from. */
   age?: Age;
   /** Another Age whose world has this land too; come from there, you go back there. */
@@ -73,12 +76,16 @@ export function TimedMap({
   /** Something to press at the chart's lower right. */
   aside?: ReactNode;
   onReady?: () => void;
+  onPlace?: (place: P) => void;
+  /** What else there is to find at a place, under its words. `leave` closes the sheet
+   *  before it goes on to another page. */
+  more?: (place: P, leave: (then: () => void) => void) => ReactNode;
 }) {
   useVisitedAge(age, alsoIn);
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   const [panel, setPanel] = useState(0);
   // `place` outlives `open` so the sheet keeps its words while it falls away.
-  const [place, setPlace] = useState<MapPlace>(places[0]);
+  const [place, setPlace] = useState<P>(places[0]);
   const [open, setOpen] = useState(false);
   const moment = moments[at];
 
@@ -94,6 +101,18 @@ export function TimedMap({
     chart.current?.scrollTo({ x: aim, animated: aimed.current !== look });
     aimed.current = look;
   }, [reach, aim, look]);
+
+  const after = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (open || !after.current) return;
+    const then = after.current;
+    after.current = null;
+    whenHistorySettles(then);
+  }, [open]);
+  const leave = (then: () => void) => {
+    after.current = then;
+    setOpen(false);
+  };
 
   const now = place.later.filter((l) => l.from <= at).at(-1);
 
@@ -131,6 +150,7 @@ export function TimedMap({
                 nameAbove={p.nameAbove}
                 onEnter={() => {
                   setPlace(p);
+                  onPlace?.(p);
                   setOpen(true);
                 }}
               />
@@ -176,7 +196,7 @@ export function TimedMap({
         open={open}
         onClose={() => setOpen(false)}
         closeLabel="Back to the map"
-        heightRatio={place.art ? 0.76 : 0.6}
+        heightRatio={place.art || more ? 0.76 : 0.6}
         style={regionSheetStyle(t, ground)}
         header={<SheetHeader theme={t} title={place.name} tagline={place.tagline} onClose={() => setOpen(false)} spacing={12} />}>
         <ScrollView key={place.id} contentContainerStyle={styles.lore} showsVerticalScrollIndicator={false}>
@@ -196,6 +216,7 @@ export function TimedMap({
               <Text style={[styles.loreText, { color: t.text }]}>{now.text}</Text>
             </View>
           ) : null}
+          {more?.(place, leave)}
         </ScrollView>
       </Sheet>
     </View>

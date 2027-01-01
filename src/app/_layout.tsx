@@ -15,6 +15,8 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+// First of all, so that it hears the browser's back before the router does.
+import '@/hooks/use-back-guard';
 import { JournalProvider } from '@/state/journal';
 import { ReadingProvider } from '@/state/reading';
 import { ReadingDaysProvider } from '@/state/reading-days';

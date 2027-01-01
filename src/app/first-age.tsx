@@ -1,180 +1,92 @@
 /**
- * Beleriand — the chart of the First Age, and the way into its tales. A place on
- * the map opens a sheet with the heroes whose tales begin there. The chart fills
- * the height of the screen; on a phone it is wider than that and is dragged along.
+ * Beleriand — the map of the First Age, and the way into its tales. Draw the line of
+ * years along and the war goes over the land, until the sea does. A place opens a
+ * sheet with what it has come to, and the heroes whose tales begin there.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { MapMarker } from '@/components/map-marker';
-import { fetchArt, Painting, Summon } from '@/components/painting';
+import { BELERIAND_ART, BeleriandSky } from '@/components/beleriand-sky';
+import { NextButton } from '@/components/next-button';
+import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
-import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
-import { SoundCorner } from '@/components/sound-button';
-import { WorldButton } from '@/components/world-button';
-import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
+import { TimedMap } from '@/components/timed-map';
+import { BELERIAND_MOMENTS, CHART_RATIO, PLACES, SUNK, WRATH } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
 import { PORTRAITS, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
-import { whenHistorySettles } from '@/hooks/use-back-guard';
-import { takeRoad, useVisitedAge } from '@/state/age';
+import { takeRoad } from '@/state/age';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
 const t = getRegion('beleriand');
-const SHEET = regionSheetStyle(t, '#1a120d');
+
+/** The moment you left for a tale, to come back to; the map may have been put away meanwhile. */
+let leftAt = 0;
 
 export default function FirstAgeScreen() {
   const router = useRouter();
-  useVisitedAge('first');
   const { finished, progressOf } = useTales();
-  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
-  // `place` outlives `open` so the sheet keeps its words while it falls away.
-  const [place, setPlace] = useState<BeleriandPlace>(PLACES[0]);
-  const [open, setOpen] = useState(false);
-
-  const chart = useRef<ScrollView>(null);
-  const chartWidth = box ? box.height * CHART_RATIO : 0;
-  const viewWidth = box ? Math.min(box.width, chartWidth) : 0;
-  const reach = Math.max(0, chartWidth - viewWidth);
-  // How far along the chart we are; it opens in the middle, with more to either side.
-  const [along, setAlong] = useState(0.5);
-  // The same, exactly: to look at the same place again after a tale or a resize.
-  const exact = useRef(0.5);
-
-  const lookTo = (part: number, animated: boolean) => chart.current?.scrollTo({ x: reach * part, animated });
-
-  // Also when only the screen's width has changed, which the chart itself can't tell.
-  useEffect(() => {
-    if (reach > 0) chart.current?.scrollTo({ x: reach * exact.current, animated: false });
-  }, [reach]);
-
-  // The tale to open once the sheet has closed.
-  const [chosen, setChosen] = useState<HeroId | null>(null);
-
-  const begin = (hero: HeroId) => {
-    setOpen(false);
-    setChosen(hero);
-  };
-
-  useEffect(() => {
-    if (open || !chosen) return;
-    whenHistorySettles(() => {
-      setChosen(null);
-      router.navigate({ pathname: '/tale/[hero]', params: { hero: chosen } });
-    });
-  }, [open, chosen, router]);
-
-  return (
-    <View
-      style={styles.root}
-      onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
-      <StatusBar style="dark" animated />
-      <Summon of={PAINTINGS.beleriand} />
-
-      {box ? (
-        <ScrollView
-          ref={chart}
-          horizontal
-          style={[styles.chart, { width: viewWidth }]}
-          bounces={false}
-          overScrollMode="never"
-          showsHorizontalScrollIndicator={false}
-          scrollEventThrottle={64}
-          onScroll={(e) => {
-            const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-            // Mid-resize the browser nudges the chart by itself; that isn't a look around.
-            if (reach === 0 || Math.abs(contentSize.width - layoutMeasurement.width - reach) > 2) return;
-            exact.current = contentOffset.x / reach;
-            setAlong(Math.round(exact.current * 20) / 20);
-          }}
-          onContentSizeChange={() => lookTo(exact.current, false)}>
-          <View style={{ width: chartWidth, height: box.height, overflow: 'hidden' }}>
-            <Painting of={PAINTINGS.beleriand} fit="fill" />
-            <LinearGradient
-              colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
-              locations={[0, 0.6, 1]}
-              style={styles.headerScrim}
-            />
-            {PLACES.map((p) => (
-              <MapMarker
-                key={p.id}
-                name={p.name}
-                glow={p.glow}
-                x={p.x}
-                y={p.y}
-                nameAbove={p.nameAbove}
-                onEnter={() => {
-                  setPlace(p);
-                  // The picture each of these tales would open on.
-                  fetchArt(p.heroes.map((id) => TALE_ART[TALES[id].chapters[progressOf(id).trail.at(-1) ?? 0].art]));
-                  setOpen(true);
-                }}
-              />
-            ))}
-          </View>
-        </ScrollView>
-      ) : null}
-
-      {reach > 0 && along > 0.05 ? <Edge side="left" onPress={() => lookTo(Math.max(0, along - 0.5), true)} /> : null}
-      {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookTo(Math.min(1, along + 0.5), true)} /> : null}
-
-      <SafeAreaView edges={['top']} style={styles.header}>
-        <Text style={styles.title}>Beleriand</Text>
-        <Text style={styles.subtitle}>
-          Tales of the First Age · {finished.length} of {HERO_IDS.length} told
-        </Text>
-      </SafeAreaView>
-      <SoundCorner />
-
-      <SafeAreaView edges={['bottom']} style={styles.footer}>
-        <SailButton to="Aman" way="west" onPress={() => {
-            takeRoad(false);
-            router.replace('/aman');
-          }} />
-        <WorldButton />
-      </SafeAreaView>
-
-      <Sheet
-        open={open}
-        onClose={() => setOpen(false)}
-        closeLabel="Back to the map"
-        heightRatio={0.6}
-        style={SHEET}
-        header={<SheetHeader theme={t} title={place.name} tagline={place.tagline} onClose={() => setOpen(false)} spacing={12} />}>
-        <ScrollView contentContainerStyle={styles.heroes} showsVerticalScrollIndicator={false}>
-          {place.lore?.map((text) => (
-            <Text key={text} style={styles.lore}>
-              {text}
-            </Text>
-          ))}
-          {place.heroes.map((id) => (
-            <HeroCard key={id} hero={id} onPress={() => begin(id)} />
-          ))}
-        </ScrollView>
-      </Sheet>
-    </View>
+  const [at, setAt] = useState(() => leftAt);
+  useFocusEffect(
+    useCallback(() => {
+      leftAt = 0;
+    }, []),
   );
-}
 
-/** A quiet arrow where the chart goes on beyond the screen. */
-function Edge({ side, onPress }: { side: 'left' | 'right'; onPress: () => void }) {
   return (
-    <Pressable
-      onPress={onPress}
-      hitSlop={10}
-      style={[styles.edge, side === 'left' ? { left: 6 } : { right: 6 }]}
-      accessibilityRole="button"
-      accessibilityLabel={side === 'left' ? 'Look west' : 'Look east'}>
-      <MaterialCommunityIcons name={side === 'left' ? 'chevron-left' : 'chevron-right'} size={22} color="#f4e6c4" />
-    </Pressable>
+    <TimedMap
+      theme={t}
+      ground="#1a120d"
+      painting={PAINTINGS.beleriand}
+      ratio={CHART_RATIO}
+      start={0.5}
+      look={BELERIAND_MOMENTS[at].look}
+      title="Beleriand"
+      subtitle={`Tales of the First Age · ${finished.length} of ${HERO_IDS.length} told`}
+      moments={BELERIAND_MOMENTS}
+      at={at}
+      onChange={setAt}
+      ends={['the siege', 'the sea']}
+      places={PLACES.filter((p) => at >= (p.since ?? 0) && at <= (p.until ?? (p.since === SUNK ? SUNK : WRATH)))}
+      age="first"
+      onReady={() => fetchArt([...BELERIAND_ART, PAINTINGS.rings.image])}
+      // The picture each of these tales would open on.
+      onPlace={(p) => fetchArt(p.heroes.map((id) => TALE_ART[TALES[id].chapters[progressOf(id).trail.at(-1) ?? 0].art]))}
+      scene={(width, height) => <BeleriandSky at={at} width={width} height={height} />}
+      more={(place, leave) =>
+        place.heroes.map((id) => (
+          <HeroCard
+            key={id}
+            hero={id}
+            onPress={() =>
+              leave(() => {
+                leftAt = at;
+                router.navigate({ pathname: '/tale/[hero]', params: { hero: id } });
+              })
+            }
+          />
+        ))
+      }
+      aside={
+        at === SUNK ? (
+          <NextButton to="The Second Age" onPress={() => router.replace('/rings')} />
+        ) : (
+          <SailButton
+            to="Aman"
+            way="west"
+            onPress={() => {
+              takeRoad(false);
+              router.replace('/aman');
+            }}
+          />
+        )
+      }
+    />
   );
 }
 
@@ -187,7 +99,7 @@ function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      style={[styles.card, finished && { borderColor: t.accent }]}
+      style={({ pressed }) => [styles.card, finished && { borderColor: t.accent }, pressed && { opacity: 0.7 }]}
       accessibilityRole="button"
       accessibilityLabel={`${tale.name}, ${tale.epithet}. ${status}`}>
       <Image source={PORTRAITS[hero]} style={styles.portrait} contentFit="cover" />
@@ -203,36 +115,6 @@ function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#2a1c12', overflow: 'hidden' },
-  chart: { position: 'absolute', top: 0, bottom: 0, alignSelf: 'center' },
-  edge: {
-    position: 'absolute',
-    bottom: 92,
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(46,28,15,0.72)',
-  },
-  headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 118, pointerEvents: 'none' },
-  header: { alignItems: 'center', paddingTop: 10, pointerEvents: 'none' },
-  title: { fontFamily: AppFonts.displayItalic, fontSize: 34, color: '#3a2413', letterSpacing: 0.5 },
-  subtitle: { fontFamily: AppFonts.bodyItalic, fontSize: 15, color: '#5e452a' },
-
-  footer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: 'center',
-    gap: 10,
-    paddingBottom: 26,
-    pointerEvents: 'box-none',
-  },
-
-  heroes: { gap: 12, paddingBottom: 40, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  lore: { fontFamily: AppFonts.body, fontSize: 17, lineHeight: 25, color: t.text },
   card: {
     flexDirection: 'row',
     alignItems: 'center',

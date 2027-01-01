@@ -23,7 +23,6 @@ const stack: Guard[] = [];
 let ownPops = 0;
 /** Waiting for those pops to land. */
 let settled: (() => void)[] = [];
-let listening = false;
 
 function onPopState(e: PopStateEvent) {
   if (ownPops > 0) {
@@ -41,6 +40,12 @@ function onPopState(e: PopStateEvent) {
   e.stopImmediatePropagation();
   top.consumed = true;
   top.onBack();
+}
+
+// On the window itself listeners are called in the order they came, capturing or not. So
+// this has to be in place before the router's own, and the root layout loads this file.
+if (Platform.OS === 'web' && typeof window !== 'undefined') {
+  window.addEventListener('popstate', onPopState, { capture: true });
 }
 
 /**
@@ -66,11 +71,6 @@ export function useBackGuard(active: boolean, onBack: () => void) {
         return true;
       });
       return () => sub.remove();
-    }
-
-    if (!listening) {
-      window.addEventListener('popstate', onPopState, { capture: true });
-      listening = true;
     }
 
     const guard: Guard = { onBack: () => handler.current(), consumed: false };
