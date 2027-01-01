@@ -2,7 +2,7 @@
  * What each place sounds like. Nothing is recorded: wind, water and fire are all
  * noise through filters, and the small sounds on top are struck as they are needed.
  */
-export type Scape = 'sea' | 'wind' | 'hearth' | 'rivendell' | 'mordor' | 'gondor' | 'aman' | 'elder' | 'moria';
+export type Scape = 'sea' | 'wind' | 'hearth' | 'rivendell' | 'mordor' | 'gondor' | 'aman' | 'elder' | 'moria' | 'void';
 
 export interface Layer {
   /** What is let through of the noise. */
@@ -88,6 +88,20 @@ function tone(
   source.connect(gain).connect(out);
   source.start(at);
   source.stop(at + length);
+}
+
+/** Many voices holding a chord: each note sung by three who are not quite in tune. */
+function choir(ctx: BaseAudioContext, out: AudioNode, at: number, notes: readonly number[], loud: number, length: number, rise = length * 0.35) {
+  const hall = ctx.createBiquadFilter();
+  hall.type = 'lowpass';
+  hall.frequency.value = 1500;
+  hall.connect(out);
+  for (const freq of notes) {
+    for (const off of [-0.004, 0, 0.005]) {
+      const ear = placed(ctx, hall, 0.7);
+      tone(ctx, ear, at + between(0, 0.12), { freq: freq * (1 + off), loud: loud * 0.75, rise, length, type: 'triangle' });
+    }
+  }
 }
 
 const sparks = (loud: number): Call => ({
@@ -182,6 +196,43 @@ export const CUES = {
       burst(ctx, out, at + when, low ? 500 : 900, 1, 0.2, 0.12);
     });
   },
+  // The Music of the Ainur, a verse at a time; each has died away before the next.
+  firstTheme: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at, [146.8, 220], 0.09, 5);
+    choir(ctx, out, at + 2.2, [146.8, 220, 293.7, 370], 0.08, 5);
+    choir(ctx, out, at + 4.6, [196, 293.7, 392, 493.9], 0.08, 5.2);
+  },
+  discord: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at, [146.8, 220, 293.7], 0.07, 5);
+    // One loud voice, the same few notes again and again, beside all the others.
+    for (let i = 0; i < 9; i++) tone(ctx, out, at + 1.6 + i * 0.8, { freq: i % 3 === 2 ? 138.6 : 155.6, loud: 0.035 + 0.005 * i, rise: 0.05, length: 0.75, type: 'sawtooth' });
+  },
+  secondTheme: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at, [174.6, 261.6, 349.2], 0.08, 5);
+    choir(ctx, out, at + 3, [196, 293.7, 440, 523.3], 0.08, 6);
+    for (let i = 0; i < 9; i++) tone(ctx, out, at + 2 + i * 0.8, { freq: i % 2 ? 185 : 155.6, loud: 0.05, rise: 0.04, length: 0.75, type: 'sawtooth' });
+  },
+  thirdTheme: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at, [110, 220, 261.6], 0.085, 5.5);
+    choir(ctx, out, at + 3.2, [87.3, 174.6, 261.6, 349.2], 0.085, 5.5);
+    choir(ctx, out, at + 6.2, [110, 164.8, 261.6, 440], 0.09, 5);
+  },
+  /** Deeper than anything and higher than anything; then nothing. */
+  chord: (ctx: BaseAudioContext, out: AudioNode, at: number) =>
+    choir(ctx, out, at + 2.3, [36.7, 73.4, 146.8, 220, 293.7, 440, 587.3, 880, 1174.7], 0.13, 3.4, 0.05),
+  vision: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at + 0.6, [196, 293.7, 493.9], 0.05, 7);
+    [587.3, 740, 880, 1174.7, 987.8].forEach((freq, i) => tone(ctx, placed(ctx, out, 0.6), at + 2 + i * 1.1, { freq, loud: 0.035, rise: 0.02, length: 4 }));
+  },
+  ea: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    tone(ctx, out, at, { freq: 55, to: 73.4, loud: 0.3, rise: 1.25, length: 4.5 });
+    choir(ctx, out, at + 1.25, [73.4, 146.8, 220, 293.7, 370, 587.3], 0.11, 6, 0.12);
+    burst(ctx, out, at + 1.3, 500, 0.4, 0.35, 2.4);
+  },
+  descent: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    choir(ctx, out, at, [146.8, 220, 370], 0.07, 9);
+    for (let i = 0; i < 14; i++) tone(ctx, placed(ctx, out, 0.7), at + 0.8 + i * 0.42, { freq: [1174.7, 987.8, 880, 740, 587.3][i % 5], to: [587.3, 493.9, 440, 370, 293.7][i % 5], loud: 0.022, rise: 0.05, length: 2.6 });
+  },
   /** Doom, doom. */
   drums: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
     drum.strike(ctx, out, at);
@@ -250,6 +301,12 @@ export const SOUNDSCAPES: Record<Scape, Soundscape> = {
     ],
     calls: [drip],
   },
+  // Hardly anything: there is nothing yet to make a sound.
+  void: {
+    level: 1.4,
+    layers: [{ type: 'lowpass', freq: 90, gain: 0.3, swell: [14, 0.5] }],
+    calls: [],
+  },
   elder: {
     level: 2.7,
     layers: [
@@ -268,7 +325,8 @@ export function scapeAt(path: string): Scape {
   if (path.startsWith('/minas-tirith')) return 'gondor';
   if (path.startsWith('/moria')) return 'moria';
   if (path.startsWith('/aman')) return 'aman';
-  if (path.startsWith('/tale')) return 'elder';
+  if (path.startsWith('/music')) return 'void';
+  if (path.startsWith('/tale') || path.startsWith('/valar') || path.startsWith('/lamps')) return 'elder';
   if (path.startsWith('/first-age') || path.startsWith('/middle-earth')) return 'wind';
   return 'sea';
 }

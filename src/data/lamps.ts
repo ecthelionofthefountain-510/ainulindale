@@ -161,6 +161,8 @@ export const LAMPS_PLACES: (MapPlace & { /** The last moment it is there. */ unt
     x: 0.83,
     y: 0.86,
     glow: '#8fd0e8',
+    // After that the way to Aman lies over it.
+    until: FALL,
     lore: [
       'The Outer Sea goes all the way round the world. Beyond it are only the Walls of the World, and then the Void.',
       'Its lord is Ulmo, who seldom lives on land, not even with the other Valar. From here he hears all the waters of the earth.',
