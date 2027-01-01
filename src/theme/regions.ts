@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'beleriand' | 'numenor' | 'aman';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -106,6 +106,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#e8cf82',
     accentSoft: '#cdd6ec',
     glow: '#f0dd9a',
+  },
+  moria: {
+    key: 'moria',
+    name: 'Moria',
+    tagline: 'The Black Pit',
+    mode: 'dark',
+    // Cold stone, and the silver that only answers to the moon.
+    sky: ['#070a10', '#0f151f', '#1b2533'],
+    surface: '#161e2a',
+    surfaceAlt: '#212c3b',
+    border: '#3b4a5f',
+    text: '#e8eef6',
+    textMuted: '#93a4ba',
+    accent: '#b9dcff',
+    accentSoft: '#d8e6f5',
+    glow: '#a9d4ff',
   },
   beleriand: {
     key: 'beleriand',

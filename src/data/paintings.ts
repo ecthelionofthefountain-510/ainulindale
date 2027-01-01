@@ -40,6 +40,14 @@ export const PAINTINGS = {
     image: require('../../assets/scenes/minas-tirith.webp') as number,
     sketch: 'data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAAAwDwCdASowAFYAPu1mqE4ppaOiLjQNmTAdiUAXQQyRFo+87MSAfjqhcrvKiJphtaxnoXO+q0bYMpQmvjiPn0JIv84wVA1V2b5IQerdWNVNiIXM+ZNHM/KbWXNCCcxvEN4q7cnAAld+iwtmwY5L4v1e2ObUN2AY3lwlI1HtRQ+uFgGAAP7uj3/AUexac75HQhda/64vtclQnjcUNvbH5nPqcuBSaCTL7FV453QOSxlaY4up2sLJcy/TMVQsxzrdKzf5CqxB80JmiObFZHBBtzhy88p6vt+PNlRbwJdRGAJ4zcKOjWH+iA7opWT8AqubeMjXF6QQBniIFYtv3cwVOOPK+ZBZCpD8moQnX5LUmZ7Cgu8aE/54/hOo3hlIk0+DUcjeuOmkxNoKcKXoaSlS5yaEOgEcBdKR3j39egyn8545NwdbddYHvRqVJ3bY8B+f5R5WukDpNVcvqn+Ef7mk/HWFaNFovxlChtv03FM/P2DE+RgBlpux3HdgbrLySwczW0l7zdhRrN1G0wLdC6ykrl2At5Sb5PVw42TAAAAA',
   },
+  moriaGate: {
+    image: require('../../assets/moria/gate.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRiICAABXRUJQVlA4IBYCAACwDQCdASowAFYAPs1UokunpKMhtVaoAPAZiWcA0Q+yGx82MrDIDcpxFb6Vb6pT7I5pMF8/5SPJ9Wg5Lg19oSG/YGGjJFl3BRqcMT5NhDeSEizURmFFLWhuQBemAVfla04RjUx3QmWWftnNjYY3jWE4AF/rlOpAAP7dvVlDqR6dD2hcRGSXFQyRVk/AP+bEuHLDZTB5dQVpA+JdWl5hWGhBjOxY9sS8XUryVUfT1Y5lezSqVywXbJYgniDs+9Sq+vt5Ngdzbw2bWhBWH+ayYx16NS2YAW1NFYkGsZOPGYl8+Zp9y0TZOnKvqKage4rrweJZGggU9uZwkrQlgxsihbAo6vzgK3ockLTQlpC6FUCRVKEWy7oBfAt7kLsUbzBHWcIuCL+5/F1hoPiFnIBYhejIHMDmoHqCsTlOqo5qzby/SXJQOEdPuS3YydTj95iPS2sgv6jFsl6DJkLamBaZTa/CWSiShzh3OEu9FFoiXyIvYabJWtz6sfjnqkBVb/o3CpJa2nWZEtyBYxr1lbKExA8X8jmeI7COwhDuKg8j+gDU2EYYZylAPI/k7HYFM0cHZX6cv7IvRdGmoaKDWC2wRcEydeyb4qvFg09OQvwme1on7IYnQW5UpW/J2t0olYQssu+atNAQ8bPfUNkkZzl/U0KP8qsieFqiRzchAZDeqPhAM3XWpIHXSAi8jIlbfl3goaEgI8VAAAA=',
+  },
+  moriaHall: {
+    image: require('../../assets/moria/hall.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRs4BAABXRUJQVlA4IMIBAAAwDQCdASowAFYAPsFUnUunpSKhs5uckPAYCWcAz5invfOf8OCdDlo5xHT5b17Q84DpL5HwRtjMUlysSJazKfr6tA/oHYgiXwAqxleOd29nyOQSE7m/QjupEGPKafRartMrZSJ6UDydE68OZXSnAKcgM/AA/vNTLw0VcEI/lR7OV5j+MIkC0RM+TNm4h0/XmGtifBzKWSJa2PXaZsx47FFjxErhc1Ngzk75Zxsl+0mhBgVMigFenAjO1E6mfdiAy9ZYFUvJZtRWlKFYL/6P8I8WTieY5Zw0DpTTm77fZA85fw4iLg737uoXKAbxn/qv3EINwOgqJgAUEcwLyEKvMIojchNbIoHLWFordkBy+e5e1LhNhBGdDvq+rwuhdf25YuVXWoopoFKQUvgIToEEIZYl7vi8MFq2hS6Xb9wXS6ciVQsm3e06rO1sBiftYi9a08gvE9u+B95pCIDqZ/vzSSFFi9CM3T2/aOnbsmtgRAwXzN8eMeRz5cAOomUremVeI2BgX96vD779RRZfGVjGs+mG8xd5RPGFrDQ3geBuP/mABS2D8X0IUwYcr8OxQLUgKHT8a7+kf4W3Mx/tM6c2SILdIAA=',
+  },
 } satisfies Record<string, Painted>;
 
 export interface Painted {

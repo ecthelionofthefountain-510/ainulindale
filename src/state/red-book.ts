@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { JOURNAL_KEY, soundJournal } from '@/state/journal';
+import { MORIA_KEY, soundMoria } from '@/state/moria';
 import { READING_KEY, soundReading } from '@/state/reading';
 import { DAYS_KEY, dayOf, soundDays } from '@/state/reading-days';
 import { soundTales, TALES_KEY } from '@/state/tales';
@@ -27,6 +28,7 @@ const PARTS: Record<string, (raw: unknown) => unknown> = {
   [JOURNAL_KEY]: soundJournal,
   [TRIALS_KEY]: soundTrials,
   [TALES_KEY]: soundTales,
+  [MORIA_KEY]: soundMoria,
 };
 
 export interface RedBook {

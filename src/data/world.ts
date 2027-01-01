@@ -37,6 +37,7 @@ export const WORLD_PLACES: Record<Age, WorldPlace[]> = {
     { id: 'havens', name: 'Grey Havens', route: '/straight-road', x: 0.658, y: 0.487, glow: '#bfe0ee' },
     { id: 'shire', name: 'The Shire', route: '/shire', x: 0.801, y: 0.376, glow: '#7cc47a' },
     { id: 'rivendell', name: 'Rivendell', route: '/rivendell', x: 0.83, y: 0.478, glow: '#8fdcc9' },
+    { id: 'moria', name: 'Moria', route: '/moria', x: 0.712, y: 0.531, glow: '#a9d4ff' },
     { id: 'minas-tirith', name: 'Minas Tirith', route: '/minas-tirith', x: 0.749, y: 0.73, glow: '#f0dd9a' },
     { id: 'mordor', name: 'Mordor', route: '/mordor', x: 0.895, y: 0.735, glow: '#e0603f' },
   ],

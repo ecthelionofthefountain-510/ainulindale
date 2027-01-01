@@ -8,7 +8,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { lightAt } from '@/data/sky';
-import { type Scape, scapeAt, startScape } from '@/data/soundscapes';
+import { CUES, type Scape, scapeAt, startScape } from '@/data/soundscapes';
 
 const SOUND_KEY = 'arda.sound.v1';
 export const HAS_SOUND = Platform.OS === 'web';
@@ -69,6 +69,11 @@ function tune() {
   if (playing?.scape === here) return;
   playing?.end();
   playing = begin(ctx, here);
+}
+
+/** Something you did, if the sound is on. */
+export function playCue(cue: keyof typeof CUES) {
+  if (on && ctx?.state === 'running') CUES[cue](ctx, ctx.destination, ctx.currentTime + 0.03);
 }
 
 export function setSound(next: boolean) {

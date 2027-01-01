@@ -1,7 +1,7 @@
 /**
  * Deeds of Renown — Minas Tirith's achievements, revealed when you enter the
  * halls of the kings. Deeds are earned by reading, in the
- * tales of the First Age, and in the trials of Mordor. Slides up like
+ * tales of the First Age, in the trials of Mordor and at the Doors of Durin. Slides up like
  * the other regions' sheets so Gondor belongs to the same app.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -14,6 +14,7 @@ import { TOTAL_WORKS } from '@/data/works';
 import { FULL_BLOOM } from '@/data/white-tree';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { useJournal } from '@/state/journal';
+import { useMoria } from '@/state/moria';
 import { useReading } from '@/state/reading';
 import { useReadingDays } from '@/state/reading-days';
 import { useTales } from '@/state/tales';
@@ -36,6 +37,8 @@ interface Deeds {
   pages: number;
   finished: HeroId[];
   won: HeroId[];
+  /** The Doors of Durin have opened to you. */
+  spoken: boolean;
 }
 
 interface Achievement {
@@ -61,6 +64,7 @@ const ACHIEVEMENTS: Achievement[] = [
   { icon: 'fire-circle', title: 'The Undying Flame', detail: `Answer ${FULL_FIRE} trials right in a row`, unlocked: ({ answers }) => answers >= FULL_FIRE },
   { icon: 'eye', title: 'Under the Eye', detail: `Climb ${CLIMB_FLOORS / 2} floors of the Dark Tower`, unlocked: ({ tower }) => tower >= CLIMB_FLOORS / 2 },
   { icon: 'chess-rook', title: 'The Topmost Tower', detail: `Climb all ${CLIMB_FLOORS} floors of the Dark Tower`, unlocked: ({ tower }) => tower >= CLIMB_FLOORS },
+  { icon: 'door-open', title: 'Elf-friend', detail: 'Open the Doors of Durin', unlocked: ({ spoken }) => spoken },
   { icon: 'star-four-points', title: 'Into the Elder Days', detail: 'Finish a tale of the First Age', unlocked: ({ finished }) => finished.length >= 1 },
   { icon: 'sword-cross', title: 'Day Shall Come Again', detail: 'Win a battle of the First Age', unlocked: ({ won }) => won.length >= 1 },
   { icon: 'fire', title: 'The Doom of the Noldor', detail: 'Finish the tales of Fëanor and Fingolfin', unlocked: ({ finished }) => includesAll(finished, ['feanor', 'fingolfin']) },
@@ -75,7 +79,8 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
   const { finished, won } = useTales();
   const { longest: answers, tower } = useTrials();
   const { pages } = useJournal();
-  const deeds: Deeds = { readCount, pages, longest, answers, tower, finished, won };
+  const { spoken } = useMoria();
+  const deeds: Deeds = { readCount, pages, longest, answers, tower, finished, won, spoken };
 
   const earned = ACHIEVEMENTS.filter((a) => a.unlocked(deeds)).length;
 

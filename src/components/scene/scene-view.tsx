@@ -45,6 +45,8 @@ export interface Hotspot {
   name: string;
   /** What it opens, in a few words. */
   detail?: string;
+  /** Put the caption at the foot of the object, where its middle has something to show. */
+  foot?: boolean;
   onPress: () => void;
 }
 
@@ -133,7 +135,7 @@ export function SceneView({
 
       <View style={styles.stage}>
         <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
-          <Painting of={image} fit="cover" />
+          <Painting key={image.sketch} of={image} fit="cover" />
           {onImage ? (
             <View style={styles.onImage}>
               <View style={{ height: '100%', aspectRatio: onImage.ratio }}>{onImage.children}</View>
@@ -221,6 +223,7 @@ function HotspotButton({ spec, accent, quiet }: { spec: Hotspot; accent: string;
       accessibilityLabel={detail ? `${spec.name}, ${detail}` : spec.name}
       style={[
         styles.hotspot,
+        spec.foot && styles.foot,
         { left: `${spec.x * 100}%`, top: `${spec.y * 100}%`, width: `${spec.w * 100}%`, height: `${spec.h * 100}%` },
       ]}>
       <Animated.View style={[styles.hotspotFill, fill]} />
@@ -317,6 +320,7 @@ const styles = StyleSheet.create({
   mapText: { fontFamily: AppFonts.bodyMedium, fontSize: 12, color: '#e9dcbc', letterSpacing: 0.3 },
 
   hotspot: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderRadius: 16 },
+  foot: { justifyContent: 'flex-end' },
   hotspotFill: { ...StyleSheet.absoluteFill, borderRadius: 16, borderWidth: 1.5 },
   hotspotCenter: { alignItems: 'center', justifyContent: 'center' },
   hotspotRing: { position: 'absolute', width: 22, height: 22, borderRadius: 11, borderWidth: 1.5 },

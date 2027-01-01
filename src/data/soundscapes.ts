@@ -2,7 +2,7 @@
  * What each place sounds like. Nothing is recorded: wind, water and fire are all
  * noise through filters, and the small sounds on top are struck as they are needed.
  */
-export type Scape = 'sea' | 'wind' | 'hearth' | 'rivendell' | 'mordor' | 'gondor' | 'aman' | 'elder';
+export type Scape = 'sea' | 'wind' | 'hearth' | 'rivendell' | 'mordor' | 'gondor' | 'aman' | 'elder' | 'moria';
 
 export interface Layer {
   /** What is let through of the noise. */
@@ -152,6 +152,43 @@ const drops: Call = {
   },
 };
 
+/** One drop in a great hall, and the hall answering. */
+const drip: Call = {
+  every: [1.8, 6.5],
+  strike: (ctx, out, at) => {
+    const ear = placed(ctx, out, 0.8);
+    const freq = between(700, 1500);
+    [1, 0.4, 0.18, 0.08].forEach((loud, i) => tone(ctx, ear, at + i * 0.31, { freq, to: freq * 1.3, loud: 0.05 * loud, rise: 0.005, length: 0.11 }));
+  },
+};
+
+/** Single sounds, for things that you do. */
+export const CUES = {
+  /** Two doors of stone, moving for the first time in an age. */
+  doors: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    for (let i = 0; i < 16; i++) burst(ctx, out, at + i * 0.13, between(170, 420), 0.9, 0.5 * (1 - i / 20), 0.3);
+    tone(ctx, out, at + 2, { freq: 95, to: 45, loud: 0.3, rise: 0.02, length: 1.4 });
+  },
+  /** A stone reaching water, a long way down. */
+  plunk: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    [1, 0.45, 0.2, 0.1].forEach((loud, i) => tone(ctx, out, at + i * 0.36, { freq: 310, to: 520, loud: 0.3 * loud, rise: 0.008, length: 0.16 }));
+    burst(ctx, out, at, 900, 0.8, 0.12, 0.3);
+  },
+  /** Tom-tap, tap-tom. */
+  knock: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    [0, 0.55, 1.5, 2.05].forEach((when, i) => {
+      const low = i === 0 || i === 3;
+      tone(ctx, out, at + when, { freq: low ? 190 : 290, to: low ? 120 : 220, loud: 0.28, rise: 0.006, length: 0.4 });
+      burst(ctx, out, at + when, low ? 500 : 900, 1, 0.2, 0.12);
+    });
+  },
+  /** Doom, doom. */
+  drums: (ctx: BaseAudioContext, out: AudioNode, at: number) => {
+    drum.strike(ctx, out, at);
+    drum.strike(ctx, out, at + 1.9);
+  },
+};
+
 // Waves of two lengths, so that they never fall in step.
 const WAVES: Layer[] = [
   { type: 'lowpass', freq: 420, gain: 0.16, swell: [9.5, 0.6] },
@@ -205,6 +242,14 @@ export const SOUNDSCAPES: Record<Scape, Soundscape> = {
     layers: WAVES,
     calls: [harp([261.6, 329.6, 392, 493.9, 523.3, 659.3], [5, 12], 0.05)],
   },
+  moria: {
+    level: 2.2,
+    layers: [
+      { type: 'bandpass', freq: 360, q: 2.4, gain: 0.13, swell: [16, 0.6], wander: [21, 130] },
+      { type: 'lowpass', freq: 140, gain: 0.16, swell: [12, 0.4] },
+    ],
+    calls: [drip],
+  },
   elder: {
     level: 2.7,
     layers: [
@@ -221,6 +266,7 @@ export function scapeAt(path: string): Scape {
   if (path.startsWith('/rivendell')) return 'rivendell';
   if (path.startsWith('/mordor')) return 'mordor';
   if (path.startsWith('/minas-tirith')) return 'gondor';
+  if (path.startsWith('/moria')) return 'moria';
   if (path.startsWith('/aman')) return 'aman';
   if (path.startsWith('/tale')) return 'elder';
   if (path.startsWith('/first-age') || path.startsWith('/middle-earth')) return 'wind';
