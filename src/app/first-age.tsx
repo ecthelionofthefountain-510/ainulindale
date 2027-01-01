@@ -12,16 +12,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { WorldButton } from '@/components/world-button';
 import { BeleriandPlace, CHART_RATIO, PLACES } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
 import { PORTRAITS, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { whenHistorySettles } from '@/hooks/use-back-guard';
+import { useVisitedAge } from '@/state/age';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
@@ -31,6 +32,7 @@ const SHEET = regionSheetStyle(t, '#1a120d');
 
 export default function FirstAgeScreen() {
   const router = useRouter();
+  useVisitedAge('first');
   const { finished, progressOf } = useTales();
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   // `place` outlives `open` so the sheet keeps its words while it falls away.
@@ -132,7 +134,7 @@ export default function FirstAgeScreen() {
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
         <SailButton to="Aman" way="west" onPress={() => router.replace('/aman')} />
-        <AgesBar now="first" />
+        <WorldButton />
       </SafeAreaView>
 
       <Sheet

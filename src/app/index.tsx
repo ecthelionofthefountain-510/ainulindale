@@ -1,25 +1,27 @@
 /**
- * The map of Arda — the home page and the whole navigation. A wood-burned chart
- * of Middle-earth: the Shire in the northwest, Rivendell in the mountain valley,
- * Minas Tirith in the centre and Mordor's volcano to the southeast. Each place
- * bears a marker you tap to journey there; the marker coords are fractions of the
- * map image, so they stay on their places however much of it a screen can show.
+ * The map of the whole world — the home page and the whole navigation. Aman in the
+ * west, Middle-earth in the east and the sea between them; on a phone it is wider
+ * than the screen and is dragged along. The bar at its foot changes the Age:
+ * Beleriand sinks, Númenor rises and is drowned, and Aman fades out of the world.
+ * Tap a land or a place and you dive down into it.
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withTiming,
 } from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
@@ -27,167 +29,288 @@ import { fetchArt, Painting, Summon } from '@/components/painting';
 import { windowArt } from '@/components/window-view';
 import { PAINTINGS } from '@/data/paintings';
 import { TOTAL_WORKS } from '@/data/works';
+import {
+  BELERIAND_AT,
+  NUMENOR_AT,
+  WORLD_LOOK,
+  WORLD_PLACES,
+  WORLD_RATIO,
+  WORLD_SIZE,
+  WORLD_WORDS,
+  WorldPlace,
+} from '@/data/world';
+import { type Age, useAge } from '@/state/age';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
-import { Vignette } from '@/components/vignette';
-import { getRegion, RegionKey } from '@/theme/regions';
 
-interface MarkerDef {
-  region: RegionKey;
-  route: string;
-  /** Position as fractions of the chart image (0..1). */
-  x: number;
-  y: number;
-}
-
-const MARKERS: MarkerDef[] = [
-  { region: 'shire', route: '/shire', x: 0.215, y: 0.397 },
-  { region: 'rivendell', route: '/rivendell', x: 0.438, y: 0.489 },
-  { region: 'minas-tirith', route: '/minas-tirith', x: 0.518, y: 0.703 },
-  { region: 'mordor', route: '/mordor', x: 0.767, y: 0.689 },
-];
-
-const CHART_RATIO = 941 / 1872;
-
-/** The chart covers a tall screen, losing a little at the sides, and is shown whole on a wide one. */
-function chartRect(width: number, height: number) {
-  const w = Math.max(height * CHART_RATIO, width / height < 0.7 ? width : 0);
-  const h = w / CHART_RATIO;
-  return { left: (width - w) / 2, top: (height - h) / 2, width: w, height: h };
-}
+const BELERIAND = require('../../assets/world/beleriand.webp') as number;
+const NUMENOR = require('../../assets/world/isle.webp') as number;
 
 /** While you look at the map, so that every place is there when you travel to it. */
-const fetchPlaces = () => fetchArt([...Object.values(PAINTINGS).map((p) => p.image), ...windowArt(new Date())]);
+const fetchPlaces = () =>
+  fetchArt([BELERIAND, NUMENOR, ...Object.values(PAINTINGS).map((p) => p.image), ...windowArt(new Date())]);
 
-export default function MapScreen() {
+/** A piece of the painting, in its own place whatever the chart's size. */
+const piece = (at: { x: number; y: number; w: number; h: number }): ViewStyle => ({
+  position: 'absolute',
+  left: `${(at.x / WORLD_SIZE.w) * 100}%`,
+  top: `${(at.y / WORLD_SIZE.h) * 100}%`,
+  width: `${(at.w / WORLD_SIZE.w) * 100}%`,
+  height: `${(at.h / WORLD_SIZE.h) * 100}%`,
+});
+
+export default function WorldScreen() {
   const router = useRouter();
   const { readCount } = useReading();
-  const [{ width, height }, setBox] = useState({ width: 0, height: 0 });
-  const chart = chartRect(width || 1, height || 1);
-  const wide = chart.left > 0;
+  const age = useAge();
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
 
-  // Tapping a place "dives" the chart toward it — zoom in on the marker and fade,
-  // then travel there. Reset on return so the map is whole again.
+  const chart = useRef<ScrollView>(null);
+  const width = box ? box.height * WORLD_RATIO : 0;
+  const viewWidth = box ? Math.min(box.width, width) : 0;
+  const reach = Math.max(0, width - viewWidth);
+  /** How far along we are: exactly, and roughly for the arrows. */
+  const offset = useRef(0);
+  const [along, setAlong] = useState(1);
+
+  /** Brings a part of the chart (0..1) to the middle of the screen. */
+  const lookAt = useCallback(
+    (part: number, animated: boolean) => {
+      const x = Math.max(0, Math.min(reach, part * width - viewWidth / 2));
+      chart.current?.scrollTo({ x, animated });
+    },
+    [reach, width, viewWidth],
+  );
+
+  // --- The Ages
+  const beleriand = useSharedValue(age === 'first' ? 1 : 0);
+  const numenor = useSharedValue(age === 'second' ? 1 : 0);
+  const mist = useSharedValue(age === 'third' ? 1 : 0);
+  const shown = useRef<Age>(age);
+  const look = useRef(lookAt);
+  useEffect(() => {
+    look.current = lookAt;
+  }, [lookAt]);
+
+  useEffect(() => {
+    const before = shown.current;
+    shown.current = age;
+    const ease = Easing.inOut(Easing.quad);
+    const turn = (to: number, duration: number) => withTiming(to, { duration, easing: ease });
+    // Beleriand goes down before Númenor comes up.
+    const sinks = before === 'first' && age === 'second';
+    beleriand.value = turn(age === 'first' ? 1 : 0, 2400);
+    numenor.value = sinks ? withDelay(2600, turn(1, 2200)) : turn(age === 'second' ? 1 : 0, 2000);
+    mist.value = turn(age === 'third' ? 1 : 0, 2400);
+    if (before === age) return;
+
+    // Look at what is about to happen, and then at where there is somewhere to go.
+    const first = before === 'first' ? 0.5 : before === 'second' && age === 'third' ? WORLD_LOOK.second : null;
+    if (first === null) {
+      look.current(WORLD_LOOK[age], true);
+      return;
+    }
+    look.current(first, true);
+    const timer = setTimeout(() => look.current(WORLD_LOOK[age], true), 2300);
+    return () => clearTimeout(timer);
+  }, [age, beleriand, numenor, mist]);
+
+  const beleriandStyle = useAnimatedStyle(() => ({ opacity: beleriand.value }));
+  const numenorStyle = useAnimatedStyle(() => ({ opacity: numenor.value }));
+  const mistStyle = useAnimatedStyle(() => ({ opacity: mist.value }));
+
+  // Also when the screen changes, which the chart itself can't tell.
+  useEffect(() => {
+    if (reach > 0) lookAt(WORLD_LOOK[shown.current], false);
+  }, [reach, lookAt]);
+
+  // --- The dive: toward the tapped place, gathering speed, and out again on return.
   const dive = useSharedValue(0);
-  const tx = useSharedValue(0.5);
-  const ty = useSharedValue(0.5);
-
-  // On arrival (and return from a place) fly out: start zoomed into the last
-  // marker, then pull back to the whole chart.
+  const tx = useSharedValue(0);
+  const ty = useSharedValue(0);
   useFocusEffect(
     useCallback(() => {
       dive.value = 1;
       dive.value = withTiming(0, { duration: 560, easing: Easing.out(Easing.cubic) });
     }, [dive]),
   );
-
   const go = useCallback((route: string) => router.navigate(route as never), [router]);
-  const enterPlace = (m: MarkerDef) => {
-    tx.value = (chart.left + m.x * chart.width) / width;
-    ty.value = (chart.top + m.y * chart.height) / height;
-    // Accelerate the whole way in — a flight that gathers speed toward the place.
+  const enter = (p: WorldPlace) => {
+    if (!box) return;
+    const left = (box.width - viewWidth) / 2 - (reach > 0 ? offset.current : 0);
+    tx.value = box.width / 2 - (left + p.x * width);
+    ty.value = box.height / 2 - p.y * box.height;
+    const route = p.route as string;
     dive.value = withTiming(1, { duration: 520, easing: Easing.in(Easing.cubic) }, (done) => {
-      if (done) runOnJS(go)(m.route);
+      if (done) runOnJS(go)(route);
     });
   };
-
-  // The chart pitches forward and rushes toward the *tapped marker* (translation
-  // is scaled by the zoom so the marker actually reaches centre), blowing past
-  // into a dark whoosh — a first-person "fly in" rather than a flat zoom.
-  const DIVE_SCALE = 4.2;
   const worldStyle = useAnimatedStyle(() => ({
     opacity: interpolate(dive.value, [0, 0.75, 1], [1, 1, 0]),
     transform: [
-      { perspective: 900 },
-      { translateX: interpolate(dive.value, [0, 1], [0, (0.5 - tx.value) * width * DIVE_SCALE]) },
-      { translateY: interpolate(dive.value, [0, 1], [0, (0.5 - ty.value) * height * DIVE_SCALE]) },
-      { rotateX: `${interpolate(dive.value, [0, 1], [0, 14])}deg` },
-      { scale: interpolate(dive.value, [0, 1], [1, DIVE_SCALE]) },
+      { translateX: dive.value * tx.value * DIVE },
+      { translateY: dive.value * ty.value * DIVE },
+      { scale: interpolate(dive.value, [0, 1], [1, DIVE]) },
     ],
   }));
   const flashStyle = useAnimatedStyle(() => ({ opacity: interpolate(dive.value, [0, 0.65, 1], [0, 0, 0.72]) }));
 
   return (
     <View
-      style={[styles.root, wide && styles.rootWide]}
+      style={styles.root}
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       <StatusBar style="dark" animated />
-      <Summon of={PAINTINGS.middleEarth} />
+      <Summon of={PAINTINGS.world} />
 
       <Animated.View style={[StyleSheet.absoluteFill, worldStyle]}>
-        {width > 0 ? (
-          <View style={[styles.chart, chart]}>
-            <Painting of={PAINTINGS.middleEarth} fit="fill" onReady={fetchPlaces} />
-            {MARKERS.map((m) => (
-              <MapMarker
-                key={m.region}
-                name={getRegion(m.region).name}
-                glow={getRegion(m.region).glow}
-                x={m.x}
-                y={m.y}
-                onEnter={() => enterPlace(m)}
+        {box ? (
+          <ScrollView
+            ref={chart}
+            horizontal
+            style={[styles.chart, { width: viewWidth }]}
+            bounces={false}
+            overScrollMode="never"
+            showsHorizontalScrollIndicator={false}
+            scrollEventThrottle={32}
+            onScroll={(e) => {
+              offset.current = e.nativeEvent.contentOffset.x;
+              if (reach > 0) setAlong(Math.round((offset.current / reach) * 20) / 20);
+            }}
+            onContentSizeChange={() => lookAt(WORLD_LOOK[shown.current], false)}>
+            <View style={{ width, height: box.height, overflow: 'hidden' }}>
+              <Painting of={PAINTINGS.world} fit="fill" onReady={fetchPlaces} />
+              <Animated.View style={[piece(BELERIAND_AT), styles.quiet, beleriandStyle]}>
+                <Image source={BELERIAND} style={StyleSheet.absoluteFill} contentFit="fill" />
+              </Animated.View>
+              <Animated.View style={[piece(NUMENOR_AT), styles.quiet, numenorStyle]}>
+                <Image source={NUMENOR} style={StyleSheet.absoluteFill} contentFit="fill" />
+              </Animated.View>
+              <Animated.View style={[styles.mist, mistStyle]}>
+                <LinearGradient
+                  colors={['rgba(222,230,236,0.86)', 'rgba(222,230,236,0.8)', 'rgba(222,230,236,0)']}
+                  locations={[0, 0.62, 1]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={StyleSheet.absoluteFill}
+                />
+              </Animated.View>
+              <LinearGradient
+                colors={['rgba(244,232,204,0.95)', 'rgba(244,232,204,0.6)', 'rgba(244,232,204,0)']}
+                locations={[0, 0.6, 1]}
+                style={styles.headerScrim}
               />
-            ))}
-          </View>
+              {WORLD_PLACES[age].map((p) => (
+                <MapMarker key={p.id} name={p.name} glow={p.glow} x={p.x} y={p.y} onEnter={() => enter(p)} />
+              ))}
+            </View>
+          </ScrollView>
         ) : null}
       </Animated.View>
 
-      <View style={[styles.haze, wide && { left: chart.left, right: chart.left }]}>
-        <Vignette rgb="58,38,20" strength={0.4} />
-        <LinearGradient
-          colors={['rgba(244,235,212,0.92)', 'rgba(244,235,212,0.5)', 'rgba(244,235,212,0)']}
-          locations={[0, 0.6, 1]}
-          pointerEvents="none"
-          style={styles.headerScrim}
-        />
-      </View>
-
-      <SafeAreaView edges={['top']} pointerEvents="box-none">
-        <View style={styles.header} pointerEvents="box-none">
-          <Text style={styles.greeting}>Mae govannen</Text>
-          <Text style={styles.subtitle}>Choose where in Arda to wander</Text>
-          <View style={styles.seal}>
-            <MaterialCommunityIcons name="book-open-page-variant" size={13} color="#5a3320" />
-            <Text style={styles.sealText}>
-              {readCount} of {TOTAL_WORKS} works read
-            </Text>
-          </View>
+      <SafeAreaView edges={['top']} style={styles.header}>
+        <Text style={styles.greeting}>Mae govannen</Text>
+        <Text style={styles.subtitle}>{WORLD_WORDS[age]}</Text>
+        <View style={styles.seal}>
+          <MaterialCommunityIcons name="book-open-page-variant" size={13} color="#5a3320" />
+          <Text style={styles.sealText}>
+            {readCount} of {TOTAL_WORKS} works read
+          </Text>
         </View>
       </SafeAreaView>
 
-      <SafeAreaView edges={['bottom']} pointerEvents="box-none" style={styles.footer}>
-        <AgesBar now="third" />
+      {reach > 0 && along > 0.05 ? <Edge side="left" onPress={() => lookAt((offset.current - viewWidth * 0.3) / width, true)} /> : null}
+      {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookAt((offset.current + viewWidth * 1.3) / width, true)} /> : null}
+
+      <SafeAreaView edges={['bottom']} style={styles.footer}>
+        {age === 'third' ? (
+          <Pressable
+            onPress={() => router.navigate('/middle-earth')}
+            style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
+            accessibilityRole="button">
+            <MaterialCommunityIcons name="magnify-plus-outline" size={17} color="#f0dcae" />
+            <Text style={styles.closerText}>Middle-earth up close</Text>
+          </Pressable>
+        ) : null}
+        <AgesBar now={age} />
       </SafeAreaView>
 
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.diveFlash, flashStyle]} />
+      <Animated.View style={[StyleSheet.absoluteFill, styles.diveFlash, flashStyle]} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#c9aa7c', overflow: 'hidden' },
-  rootWide: { backgroundColor: '#2a1c12' },
-  chart: { position: 'absolute' },
-  haze: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
-  headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: '24%' },
-  diveFlash: { backgroundColor: '#0a0e24' },
+/** How near the dive comes. */
+const DIVE = 3.6;
 
-  header: { alignItems: 'center', gap: 3, paddingTop: 10, paddingHorizontal: 24 },
+/** A quiet arrow where the world goes on beyond the screen. */
+function Edge({ side, onPress }: { side: 'left' | 'right'; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={10}
+      style={[styles.edge, side === 'left' ? { left: 6 } : { right: 6 }]}
+      accessibilityRole="button"
+      accessibilityLabel={side === 'left' ? 'Look west' : 'Look east'}>
+      <MaterialCommunityIcons name={side === 'left' ? 'chevron-left' : 'chevron-right'} size={22} color="#f4e6c4" />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#2a1c12', overflow: 'hidden' },
+  chart: { position: 'absolute', top: 0, bottom: 0, alignSelf: 'center' },
+  quiet: { pointerEvents: 'none' },
+  mist: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '36%', pointerEvents: 'none' },
+  headerScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 150, pointerEvents: 'none' },
+  diveFlash: { backgroundColor: '#0a0e24', pointerEvents: 'none' },
+
+  header: { alignItems: 'center', gap: 3, paddingTop: 10, paddingHorizontal: 24, pointerEvents: 'none' },
   greeting: { fontFamily: AppFonts.displayItalic, fontSize: 34, color: '#3f2d18', letterSpacing: 0.5 },
-  subtitle: { fontFamily: AppFonts.bodyItalic, fontSize: 15, color: '#6b563a' },
+  subtitle: { fontFamily: AppFonts.bodyItalic, fontSize: 15, color: '#5e452a' },
   seal: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginTop: 10,
+    marginTop: 8,
     paddingHorizontal: 13,
     paddingVertical: 6,
     borderRadius: 20,
-    backgroundColor: 'rgba(247,240,222,0.72)',
+    backgroundColor: 'rgba(247,240,222,0.78)',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(90,51,32,0.4)',
   },
   sealText: { fontFamily: AppFonts.bodyMedium, fontSize: 13, color: '#5a3320', letterSpacing: 0.3 },
 
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: 44 },
+  edge: {
+    position: 'absolute',
+    top: '58%',
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(46,28,15,0.72)',
+  },
+  footer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    gap: 10,
+    paddingBottom: 30,
+    pointerEvents: 'box-none',
+  },
+  closer: {
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 15,
+    borderRadius: 21,
+    backgroundColor: 'rgba(18,38,54,0.9)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#e6c27a',
+  },
+  closerText: { fontFamily: AppFonts.displayMedium, fontSize: 17, color: '#f4e6c4' },
 });

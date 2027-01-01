@@ -1,43 +1,29 @@
-/**
- * The three Ages, each with a map of its own, side by side at the foot of every
- * map. The Third Age is home: going back from the others always ends there.
- */
-import { Href, useRouter } from 'expo-router';
+/** The three Ages side by side at the foot of the world; press one and the world changes. */
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { type Age, setAge } from '@/state/age';
 import { AppFonts } from '@/theme/fonts';
 
-export type Age = 'first' | 'second' | 'third';
-
-const AGES: { age: Age; name: string; land: string; route: Href }[] = [
-  { age: 'first', name: 'First Age', land: 'Beleriand', route: '/first-age' },
-  { age: 'second', name: 'Second Age', land: 'Númenor', route: '/numenor' },
-  { age: 'third', name: 'Third Age', land: 'Middle-earth', route: '/' },
+const AGES: { age: Age; name: string; land: string }[] = [
+  { age: 'first', name: 'First Age', land: 'Beleriand' },
+  { age: 'second', name: 'Second Age', land: 'Númenor' },
+  { age: 'third', name: 'Third Age', land: 'Middle-earth' },
 ];
 
-/** `land` is where you are, when that isn't the Age's usual map. */
-export function AgesBar({ now, land: elsewhere }: { now: Age; land?: string }) {
-  const router = useRouter();
-  const travel = (age: Age, route: Href) => {
-    if (age === 'third') router.dismissTo(route);
-    else if (now === 'third') router.navigate(route);
-    else router.replace(route);
-  };
-
+export function AgesBar({ now }: { now: Age }) {
   return (
-    <View style={styles.bar}>
-      {AGES.map(({ age, name, land: usual, route }) => {
+    <View style={styles.bar} accessibilityRole="tablist">
+      {AGES.map(({ age, name, land }) => {
         const here = age === now;
-        const land = (here && elsewhere) || usual;
         return (
           <Pressable
             key={age}
-            disabled={here}
-            onPress={() => travel(age, route)}
+            onPress={() => setAge(age)}
             style={({ pressed }) => [styles.age, here && styles.here, pressed && { opacity: 0.7 }]}
-            accessibilityRole="button"
-            accessibilityState={{ selected: here, disabled: here }}
-            accessibilityLabel={here ? `${name}, ${land}. You are here` : `Go to the ${name}, ${land}`}>
+            accessibilityRole="tab"
+            accessibilityState={{ selected: here }}
+            aria-selected={here}
+            accessibilityLabel={`${name}, the age of ${land}`}>
             <Text style={[styles.name, here && styles.nameHere]}>{name}</Text>
             <Text style={[styles.land, here && styles.landHere]}>{land}</Text>
           </Pressable>

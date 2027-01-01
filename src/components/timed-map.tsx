@@ -10,13 +10,14 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AgesBar, type Age } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { Painting, Summon } from '@/components/painting';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
+import { WorldButton } from '@/components/world-button';
 import { YearSlider } from '@/components/year-slider';
 import type { Painted } from '@/data/paintings';
 import type { MapPlace, Moment } from '@/data/timed-map';
+import { type Age, useVisitedAge } from '@/state/age';
 import { AppFonts } from '@/theme/fonts';
 import type { RegionTheme } from '@/theme/regions';
 
@@ -37,7 +38,7 @@ export function TimedMap({
   ends,
   places,
   age,
-  land,
+  alsoIn,
   scene,
   aside,
   onReady,
@@ -59,14 +60,16 @@ export function TimedMap({
   ends: [string, string];
   /** The places there are at this moment. */
   places: MapPlace[];
+  /** Where you come out in the world when you leave. */
   age: Age;
-  /** The name of this map in the bar of Ages, when it isn't the Age's usual one. */
-  land?: string;
+  /** Another Age whose world has this land too; come from there, you go back there. */
+  alsoIn?: Age;
   scene: (width: number, height: number) => ReactNode;
   /** Something to press at the chart's lower right. */
   aside?: ReactNode;
   onReady?: () => void;
 }) {
+  useVisitedAge(age, alsoIn);
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   const [panel, setPanel] = useState(0);
   // `place` outlives `open` so the sheet keeps its words while it falls away.
@@ -154,7 +157,7 @@ export function TimedMap({
             onChange={onChange}
           />
           <View style={styles.ages}>
-            <AgesBar now={age} land={land} />
+            <WorldButton />
           </View>
         </SafeAreaView>
       </View>

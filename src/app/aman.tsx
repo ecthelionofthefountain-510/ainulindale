@@ -35,7 +35,7 @@ export default function AmanScreen() {
       ends={['the Trees', 'the Straight Road']}
       places={beyond ? LAST : AMAN_PLACES}
       age="first"
-      land="Aman"
+      alsoIn="second"
       onReady={() => fetchArt([...AMAN_ART, PAINTINGS.beleriand.image])}
       scene={(width, height) => <AmanSky at={at} width={width} height={height} />}
       aside={<SailButton to="Beleriand" way="east" onPress={() => router.replace('/first-age')} />}

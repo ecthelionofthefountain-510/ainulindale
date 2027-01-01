@@ -1,0 +1,41 @@
+/**
+ * The Age the world is in, for as long as the app is open. The world map shows it,
+ * and a land you visit sets it, so that you come out again in the same Age.
+ */
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useSyncExternalStore } from 'react';
+
+export type Age = 'first' | 'second' | 'third';
+
+let age: Age = 'third';
+const listeners = new Set<() => void>();
+
+export function setAge(next: Age) {
+  if (next === age) return;
+  age = next;
+  listeners.forEach((tell) => tell());
+}
+
+const subscribe = (tell: () => void) => {
+  listeners.add(tell);
+  return () => {
+    listeners.delete(tell);
+  };
+};
+
+export function useAge(): Age {
+  return useSyncExternalStore(
+    subscribe,
+    () => age,
+    () => 'third' as const,
+  );
+}
+
+/** For a land's own screen: being here, you are in its Age, or in another that also has it. */
+export function useVisitedAge(here: Age, also?: Age) {
+  useFocusEffect(
+    useCallback(() => {
+      if (age !== also) setAge(here);
+    }, [here, also]),
+  );
+}

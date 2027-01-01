@@ -4,6 +4,10 @@
  * painting has arrived. Make a new sketch when a painting changes.
  */
 export const PAINTINGS = {
+  world: {
+    image: require('../../assets/world/world.webp') as number,
+    sketch: 'data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAAAwBwCdASowACAAPwVwqlArpqOitVv4AXAgiWwAnTKEip/nKbgN/rnHu4IZ8BH4UHf8O9JOF2RWcyqgieobxwYwUkAA/o4jy4hIuazF+0G7J96fZulZ0Bw7NgGayUgAF3Ozccb9DdhHh/HU5XnJJDNcdzP8S0hdqBIp7LrGd7dwESo7fz64HeHtTxVIY+UkC/9GR2AfZCNNOdeeuQKlfgr7h6tKSpmXAWZMFVyW/NVdUhwhlmzDe1KFznhOxHc6xDMQcBc+zLexcJak9a60/gZSzJ0fe7hngJ/mMPfO4KoFFnV/LXKkCGKK7GH0gciWWbPERYgXQ0otwAAA',
+  },
   middleEarth: {
     image: require('../../assets/middle-earth.webp') as number,
     sketch: 'data:image/webp;base64,UklGRqIBAABXRUJQVlA4IJYBAACQDACdASowAF8APs1SoE2npKMiOrzIAPAZiUAZCoAxzdKBKRv2LqlDG64o5vlj28T335KPQJiM1Ch/nAnTBLct4gd10aav/qYfPN7I+pOwa5cq4IxTKn/fP8YqpU9K3LNIR8RLfJQdTtu8Fe6uAP7txaK9Y0LrQTfXqb8NFfVcAxGwMSJ5aOpT5SRtatvTuAGICo88VKGYym6M7+ai9T5HSn04BUDJYiCsiarba3ABiibU4iT/W4vx0P4zFYwZJ27f63hqaL3K5lk/RxUTR3xBNEWeR0lN6oU0WrwWx+pm0nPubQTaQ3zp5R8sD/ZM5tXi8qzUc4iDFO1eDzq4ca3Ik1JXHOzhWJLfjjIAmNe1Ad1A252vZjW2Gfw1Ujx/N08NVStZMMhPwXGadspcXIClwO9/0dMVbWjsiV9w++sJkTujWBDEnGJArO5bYzh1W20s71ky1gs1/PMyT7TjnlFrjv5/yBJ5iDj3lXga/LsTBEupHoZt3ClenBKuIVDI+5y5aqchqicYDTgJ5IHFUWvsojg+YAAA',
