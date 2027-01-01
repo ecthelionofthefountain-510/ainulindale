@@ -22,7 +22,7 @@ import { PAINTINGS } from '@/data/paintings';
 import { PORTRAITS, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
 import { whenHistorySettles } from '@/hooks/use-back-guard';
-import { useVisitedAge } from '@/state/age';
+import { takeRoad, useVisitedAge } from '@/state/age';
 import { useTales } from '@/state/tales';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
@@ -133,7 +133,10 @@ export default function FirstAgeScreen() {
       </SafeAreaView>
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
-        <SailButton to="Aman" way="west" onPress={() => router.replace('/aman')} />
+        <SailButton to="Aman" way="west" onPress={() => {
+            takeRoad(false);
+            router.replace('/aman');
+          }} />
         <WorldButton />
       </SafeAreaView>
 

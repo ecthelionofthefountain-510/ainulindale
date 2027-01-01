@@ -31,6 +31,14 @@ export function useAge(): Age {
   );
 }
 
+let road = false;
+
+/** Whether Aman was last reached by the Straight Road, and not over the seas of old. */
+export const cameByRoad = () => road;
+export function takeRoad(taken: boolean) {
+  road = taken;
+}
+
 /** For a land's own screen: being here, you are in its Age, or in another that also has it. */
 export function useVisitedAge(here: Age, also?: Age) {
   useFocusEffect(

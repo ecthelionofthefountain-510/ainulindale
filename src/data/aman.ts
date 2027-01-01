@@ -208,6 +208,22 @@ export const AMAN_PLACES: MapPlace[] = [
     ],
   },
   {
+    id: 'enchanted-isles',
+    name: 'The Enchanted Isles',
+    tagline: 'the net across the sea',
+    x: 0.733,
+    y: 0.635,
+    glow: '#c3b4ee',
+    since: HIDING,
+    lore: [
+      'When the Valar hid their land, they strung these islands from north to south across the Shadowy Seas, so that every ship from the east must pass between them before it can come to Tol Eressëa.',
+      'In the twilight and the mist the waves sigh against dark rocks, and sailors grow weary and sick of the sea. Anyone who sets foot on one of the islands falls asleep, and sleeps until the world is changed.',
+    ],
+    later: [
+      { from: HIDING, text: 'Turgon of Gondolin sends ship after ship to ask the Valar for help. None of them gets through. Eärendil will, with Elwing beside him and a Silmaril on his brow.' },
+    ],
+  },
+  {
     id: 'mandos',
     name: 'Halls of Mandos',
     tagline: 'where the dead wait',

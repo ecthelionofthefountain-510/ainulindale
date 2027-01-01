@@ -24,10 +24,12 @@ import { AMAN_MOMENTS, BEYOND, DARKENING, FLIGHT, HIDING, SUNRISE } from '@/data
 
 const GLOW = require('../../assets/glow.png') as number;
 const WITHERED = require('../../assets/aman/withered.webp') as number;
-export const AMAN_ART = [WITHERED];
+const ISLES = require('../../assets/aman/isles.webp') as number;
+export const AMAN_ART = [WITHERED, ISLES];
 
 /** Where things are in the painting, in its pixels. */
 const PAINTING = { w: 1086, h: 1448 };
+const ISLES_AT = { x: 777, y: 300, w: 155, h: 634 };
 const TREES = { x: 230, y: 468, w: 156, h: 120 };
 const TELPERION = { x: 287, y: 522 };
 const LAURELIN = { x: 347, y: 526 };
@@ -44,13 +46,13 @@ const TORCHES = Array.from({ length: 14 }, (_, i) => i / 14);
 export function AmanSky({ at, width, height }: { at: number; width: number; height: number }) {
   const still = useReducedMotion();
   const clock = useSharedValue(still ? 0.5 : 0.12);
-  const life = useSharedValue(1);
-  const dark = useSharedValue(AMAN_MOMENTS[0].shadow);
+  const life = useSharedValue(at < DARKENING ? 1 : 0);
+  const dark = useSharedValue(AMAN_MOMENTS[at].shadow);
   const webs = useSharedValue(0);
   const march = useSharedValue(0);
   const walk = useSharedValue(0);
   const rise = useSharedValue(0);
-  const veil = useSharedValue(0);
+  const veil = useSharedValue(at >= HIDING ? 1 : 0);
   const gone = useSharedValue(0);
 
   useEffect(() => {
@@ -146,15 +148,17 @@ export function AmanSky({ at, width, height }: { at: number; width: number; heig
       </Animated.View>
 
       <Animated.View style={[StyleSheet.absoluteFill, veilStyle]}>
-        {ISLES.map(([x, y, size]) => (
-          <View key={y} style={[styles.isle, { left: x * width, top: y * height, width: size, height: size * 0.55 }]} />
-        ))}
         <LinearGradient
           colors={['rgba(214,224,232,0)', 'rgba(214,224,232,0.62)', 'rgba(222,230,236,0.9)']}
           locations={[0, 0.5, 1]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.mist}
+        />
+        <Image
+          source={ISLES}
+          style={{ position: 'absolute', left: ISLES_AT.x * scale, top: ISLES_AT.y * scale, width: ISLES_AT.w * scale, height: ISLES_AT.h * scale }}
+          contentFit="fill"
         />
       </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#dfe6f0' }, goneStyle]} />
@@ -164,12 +168,6 @@ export function AmanSky({ at, width, height }: { at: number; width: number; heig
     </View>
   );
 }
-
-/** The Enchanted Isles, strung from north to south: x, y and width. */
-const ISLES = [
-  [0.79, 0.2, 13], [0.84, 0.27, 17], [0.8, 0.34, 11], [0.86, 0.41, 15], [0.82, 0.49, 18],
-  [0.87, 0.56, 12], [0.83, 0.64, 16], [0.88, 0.71, 12],
-];
 
 function Torch({
   from,
@@ -220,5 +218,4 @@ const styles = StyleSheet.create({
   sunDisc: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#ffeeb0' },
   sunlight: { position: 'absolute', left: -83, top: -83, width: 200, height: 200 },
   mist: { position: 'absolute', left: '62%', right: 0, top: 0, bottom: 0 },
-  isle: { position: 'absolute', borderRadius: 20, backgroundColor: '#4d5f4e', borderWidth: 1, borderColor: '#2f3c38' },
 });

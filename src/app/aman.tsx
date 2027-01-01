@@ -11,13 +11,16 @@ import { SailButton } from '@/components/sail-button';
 import { TimedMap } from '@/components/timed-map';
 import { AMAN_MOMENTS, AMAN_PLACES, AMAN_RATIO, BEYOND } from '@/data/aman';
 import { PAINTINGS } from '@/data/paintings';
+import { cameByRoad } from '@/state/age';
 import { getRegion } from '@/theme/regions';
 
 const LAST = AMAN_PLACES.filter((p) => p.id === 'tol-eressea');
 
 export default function AmanScreen() {
   const router = useRouter();
-  const [at, setAt] = useState(0);
+  // By the Straight Road you come to Aman as it is now; otherwise you begin in its light.
+  const [byRoad] = useState(cameByRoad);
+  const [at, setAt] = useState(byRoad ? BEYOND : 0);
   const beyond = at === BEYOND;
 
   return (
@@ -33,12 +36,13 @@ export default function AmanScreen() {
       at={at}
       onChange={setAt}
       ends={['the Trees', 'the Straight Road']}
-      places={beyond ? LAST : AMAN_PLACES}
+      places={beyond ? LAST : AMAN_PLACES.filter((p) => at >= (p.since ?? 0))}
       age="first"
-      alsoIn="second"
+      alsoIn={byRoad ? 'third' : 'second'}
       onReady={() => fetchArt([...AMAN_ART, PAINTINGS.beleriand.image])}
       scene={(width, height) => <AmanSky at={at} width={width} height={height} />}
-      aside={<SailButton to="Beleriand" way="east" onPress={() => router.replace('/first-age')} />}
+      // Beyond the world there is no Beleriand left to sail to.
+      aside={beyond ? null : <SailButton to="Beleriand" way="east" onPress={() => router.replace('/first-age')} />}
     />
   );
 }

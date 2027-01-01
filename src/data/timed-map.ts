@@ -19,6 +19,8 @@ export interface MapPlace {
   nameAbove?: boolean;
   /** A painting from the tales, if there is one. */
   art?: number;
+  /** The moment from which the place is there at all. */
+  since?: number;
   lore: string[];
   /** What the place has come to, from a certain moment on; the latest one counts. */
   later: { from: number; text: string }[];

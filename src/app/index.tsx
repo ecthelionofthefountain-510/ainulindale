@@ -26,11 +26,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AgesBar } from '@/components/ages-bar';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
+import { ROAD_ART } from '@/components/straight-road';
 import { windowArt } from '@/components/window-view';
 import { PAINTINGS } from '@/data/paintings';
 import { TOTAL_WORKS } from '@/data/works';
 import {
   BELERIAND_AT,
+  ISLES_AT,
   NUMENOR_AT,
   WORLD_LOOK,
   WORLD_PLACES,
@@ -39,16 +41,17 @@ import {
   WORLD_WORDS,
   WorldPlace,
 } from '@/data/world';
-import { type Age, useAge } from '@/state/age';
+import { type Age, takeRoad, useAge } from '@/state/age';
 import { useReading } from '@/state/reading';
 import { AppFonts } from '@/theme/fonts';
 
 const BELERIAND = require('../../assets/world/beleriand.webp') as number;
+const ISLES = require('../../assets/world/isles.webp') as number;
 const NUMENOR = require('../../assets/world/isle.webp') as number;
 
 /** While you look at the map, so that every place is there when you travel to it. */
 const fetchPlaces = () =>
-  fetchArt([BELERIAND, NUMENOR, ...Object.values(PAINTINGS).map((p) => p.image), ...windowArt(new Date())]);
+  fetchArt([BELERIAND, NUMENOR, ISLES, ...ROAD_ART, ...Object.values(PAINTINGS).map((p) => p.image), ...windowArt(new Date())]);
 
 /** A piece of the painting, in its own place whatever the chart's size. */
 const piece = (at: { x: number; y: number; w: number; h: number }): ViewStyle => ({
@@ -117,6 +120,7 @@ export default function WorldScreen() {
 
   const beleriandStyle = useAnimatedStyle(() => ({ opacity: beleriand.value }));
   const numenorStyle = useAnimatedStyle(() => ({ opacity: numenor.value }));
+  const islesStyle = useAnimatedStyle(() => ({ opacity: 1 - mist.value }));
   const mistStyle = useAnimatedStyle(() => ({ opacity: mist.value }));
 
   // Also when the screen changes, which the chart itself can't tell.
@@ -141,9 +145,17 @@ export default function WorldScreen() {
     tx.value = box.width / 2 - (left + p.x * width);
     ty.value = box.height / 2 - p.y * box.height;
     const route = p.route as string;
+    takeRoad(false);
     dive.value = withTiming(1, { duration: 520, easing: Easing.in(Easing.cubic) }, (done) => {
       if (done) runOnJS(go)(route);
     });
+  };
+  /** Straight there, or first along the chart to where the ship lies. */
+  const travel = (p: WorldPlace) => {
+    const quay = WORLD_PLACES[age].find((q) => q.id === p.from);
+    if (!quay || reach === 0) return enter(quay ?? p);
+    lookAt(quay.x, true);
+    setTimeout(() => enter(quay), 1100);
   };
   const worldStyle = useAnimatedStyle(() => ({
     opacity: interpolate(dive.value, [0, 0.75, 1], [1, 1, 0]),
@@ -182,6 +194,9 @@ export default function WorldScreen() {
               <Animated.View style={[piece(BELERIAND_AT), styles.quiet, beleriandStyle]}>
                 <Image source={BELERIAND} style={StyleSheet.absoluteFill} contentFit="fill" />
               </Animated.View>
+              <Animated.View style={[piece(ISLES_AT), styles.quiet, islesStyle]}>
+                <Image source={ISLES} style={StyleSheet.absoluteFill} contentFit="fill" />
+              </Animated.View>
               <Animated.View style={[piece(NUMENOR_AT), styles.quiet, numenorStyle]}>
                 <Image source={NUMENOR} style={StyleSheet.absoluteFill} contentFit="fill" />
               </Animated.View>
@@ -200,7 +215,7 @@ export default function WorldScreen() {
                 style={styles.headerScrim}
               />
               {WORLD_PLACES[age].map((p) => (
-                <MapMarker key={p.id} name={p.name} glow={p.glow} x={p.x} y={p.y} onEnter={() => enter(p)} />
+                <MapMarker key={p.id} name={p.name} glow={p.glow} x={p.x} y={p.y} onEnter={() => travel(p)} />
               ))}
             </View>
           </ScrollView>
