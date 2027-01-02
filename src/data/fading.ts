@@ -375,7 +375,7 @@ export const FADING_PLACES: (MapPlace & { /** The last moment it is there. */ un
     id: 'isengard',
     name: 'Isengard',
     tagline: 'Saruman’s tower',
-    ...at(880, 690),
+    ...at(862, 638),
     glow: '#e8eef6',
     since: SMAUG,
     lore: [
@@ -392,7 +392,7 @@ export const FADING_PLACES: (MapPlace & { /** The last moment it is there. */ un
     id: 'edoras',
     name: 'Edoras',
     tagline: 'the Riders of Rohan',
-    ...at(1000, 790),
+    ...at(948, 756),
     glow: '#a9e08a',
     since: EORL,
     lore: [

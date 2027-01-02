@@ -44,6 +44,8 @@ const BUILT: Building[] = [
   // Elendil's city by the lake, left empty; and the one in the downs.
   { art: ARNOR, x: 481, y: 282, w: 75, h: 68, since: LOST, until: LOST },
   { art: ARNOR, x: 588, y: 274, w: 75, h: 68, since: LOST, until: SHIRE },
+  // Orthanc, which Gondor built, and left.
+  { art: TOWER, x: 842, y: 586, w: 40, h: 48, since: LOST, until: PARTY },
   { art: TOWER, x: 879, y: 128, w: 52, h: 62, since: ANGMAR, until: SHIRE },
   { art: TOWER, x: 1121, y: 452, w: 48, h: 57, since: WIZARDS, until: PARTY },
   { art: TOWER, x: 1505, y: 710, w: 115, h: 137, since: RETURN, until: PARTY },
@@ -104,7 +106,7 @@ const HOSTS: Host[] = [
   { id: 'hobbits', color: '#a8f07a', count: 9, size: 24, wide: 11, stages: [AWAY(LOST, [770, 420]), { from: SHIRE, to: HOBBITON, via: [620, 380] }] },
 
   // The five who came over the sea. Two of them went east, and no one knows more.
-  { id: 'saruman', color: '#ffffff', count: 1, size: 54, wide: 0, stages: [AWAY(LOST, [120, 540]), { from: WIZARDS, to: [760, 600], via: [420, 420] }, { from: FOUND, to: [960, 550] }, { from: SMAUG, to: [880, 665] }, { from: BURGLAR, to: [1105, 545], wait: 1800 }, { from: RETURN, to: [880, 665] }] },
+  { id: 'saruman', color: '#ffffff', count: 1, size: 54, wide: 0, stages: [AWAY(LOST, [120, 540]), { from: WIZARDS, to: [760, 600], via: [420, 420] }, { from: FOUND, to: [960, 550] }, { from: SMAUG, to: [862, 612] }, { from: BURGLAR, to: [1105, 545], wait: 1800 }, { from: RETURN, to: [862, 612] }] },
   {
     id: 'gandalf',
     color: '#a9c4ff',
@@ -146,7 +148,7 @@ const HOSTS: Host[] = [
     count: 12,
     size: 26,
     wide: 12,
-    stages: [AWAY(LOST, [1040, 220]), { from: EORL, to: [1095, 690], via: [1050, 480], wait: 1400 }, { from: SMAUG, to: [1000, 765] }],
+    stages: [AWAY(LOST, [1040, 220]), { from: EORL, to: [1095, 690], via: [1050, 480], wait: 1400 }, { from: SMAUG, to: [955, 735] }],
   },
   { id: 'easterlings', color: '#ff4a24', count: 12, size: 28, wide: 13, stages: [AWAY(LOST, [1400, 540]), { from: EORL, to: [1130, 715] }, AWAY(SMAUG, [1400, 540])] },
   { id: 'smaug', color: '#ff3a14', count: 1, size: 130, wide: 0, stages: [AWAY(LOST, [1180, 110]), { from: SMAUG, to: MOUNTAIN, via: [1330, 60] }, AWAY(BURGLAR, [1420, 330], [1470, 240], 2200)] },
@@ -159,9 +161,9 @@ const HOSTS: Host[] = [
     count: 1,
     size: 90,
     wide: 0,
-    stages: [AWAY(LOST, BARAD_DUR), { from: ANGMAR, to: CARN_DUM }, { from: NORTH, to: [690, 300], via: [800, 200] }, { from: BALROG, to: [1520, 790], via: [1250, 420], wait: 600 }, { from: MORGUL, to: MORGUL_VALE }, { from: PARTY, to: [800, 640], via: [1180, 640], wait: 2200 }],
+    stages: [AWAY(LOST, BARAD_DUR), { from: ANGMAR, to: CARN_DUM }, { from: NORTH, to: [690, 300], via: [800, 200] }, { from: BALROG, to: [1520, 790], via: [1250, 420], wait: 600 }, { from: MORGUL, to: MORGUL_VALE }, { from: PARTY, to: [770, 690], via: [1180, 640], wait: 2200 }],
   },
-  { id: 'nine', color: '#c9a8ff', count: 8, size: 30, wide: 20, stages: [AWAY(LOST, BARAD_DUR), { from: BALROG, to: [1520, 790] }, { from: MORGUL, to: MORGUL_VALE }, { from: PARTY, to: [800, 640], via: [1180, 640], wait: 2200 }] },
+  { id: 'nine', color: '#c9a8ff', count: 8, size: 30, wide: 20, stages: [AWAY(LOST, BARAD_DUR), { from: BALROG, to: [1520, 790] }, { from: MORGUL, to: MORGUL_VALE }, { from: PARTY, to: [770, 690], via: [1180, 640], wait: 2200 }] },
   { id: 'corpse-light', color: '#7affb8', count: 1, size: 88, wide: 0, stages: [AWAY(LOST, [1380, 795]), { from: MORGUL, to: [1380, 795], wait: 2600 }] },
   {
     id: 'sauron',
