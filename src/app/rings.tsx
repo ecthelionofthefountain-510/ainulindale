@@ -43,7 +43,7 @@ export default function RingsScreen() {
         at === TAKEN ? (
           <SailButton to="Númenor" way="west" onPress={() => router.replace('/numenor')} />
         ) : at === CUT ? (
-          <NextButton to="The Third Age" onPress={() => router.replace('/middle-earth')} />
+          <NextButton to="The Third Age" onPress={() => router.replace('/fading-years')} />
         ) : null
       }
     />

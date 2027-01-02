@@ -17,6 +17,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Building, Built } from '@/components/built';
 import { AWAY, Battle, Host, Hosts, Spot } from '@/components/hosts';
 import { ALLIANCE, CUT, FLEET, FORGING, GIFTS, NINE, ONE, PEACE, REALMS, RINGS, RINGS_MOMENTS, SACK, SMITHS, TAKEN, TOWER } from '@/data/rings';
 
@@ -29,8 +30,8 @@ const GONDOR = require('../../assets/rings/gondor.webp') as number;
 const ARNOR = require('../../assets/rings/arnor.webp') as number;
 export const RINGS_ART = [EREGION, GATE, VALLEY, DARK_TOWER, GONDOR, ARNOR];
 
-/** What is built and torn down: where it lies in the painting, and its first and last moment. */
-const BUILT = [
+/** What is built and torn down. */
+const BUILT: Building[] = [
   { art: EREGION, x: 724, y: 514, w: 104, h: 67, since: SMITHS, until: ONE },
   { art: GATE, x: 868, y: 464, w: 51, h: 56, since: PEACE, until: CUT },
   { art: VALLEY, x: 806, y: 311, w: 104, h: 97, since: SACK, until: CUT },
@@ -238,8 +239,7 @@ export function RingsSky({ at, width, height }: { at: number; width: number; hei
   return (
     <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', pointerEvents: 'none' }]}>
       {BUILT.map((b) => (
-        <Built key={b.art} art={b.art} here={at >= b.since && at <= b.until} slow={at === b.until + 1}
-          box={{ left: b.x * scale, top: b.y * scale, width: b.w * scale, height: b.h * scale }} />
+        <Built key={b.art} of={b} at={at} scale={scale} />
       ))}
 
       <Animated.View style={[styles.dim, dimStyle]} />
@@ -262,20 +262,6 @@ export function RingsSky({ at, width, height }: { at: number; width: number; hei
         <View style={styles.one} />
       </Animated.View>
     </View>
-  );
-}
-
-function Built({ art, here, slow, box }: { art: number; here: boolean; slow: boolean; box: { left: number; top: number; width: number; height: number } }) {
-  const up = useSharedValue(here ? 1 : 0);
-  useEffect(() => {
-    // What falls in war stands until the enemy has come.
-    up.value = withDelay(slow ? 2800 : 0, withTiming(here ? 1 : 0, { duration: 1800 }));
-  }, [here, slow, up]);
-  const style = useAnimatedStyle(() => ({ opacity: up.value }));
-  return (
-    <Animated.View style={[{ position: 'absolute', ...box }, style]}>
-      <Image source={art} style={StyleSheet.absoluteFill} contentFit="fill" />
-    </Animated.View>
   );
 }
 

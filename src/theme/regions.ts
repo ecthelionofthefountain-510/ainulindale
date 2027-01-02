@@ -3,7 +3,7 @@
  * glow. Screens adopt a region so the whole app "feels" like where you are.
  */
 
-export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur' | 'awakening' | 'rings';
+export type RegionKey = 'arda' | 'shire' | 'rivendell' | 'mordor' | 'minas-tirith' | 'moria' | 'beleriand' | 'numenor' | 'aman' | 'lamps' | 'ainur' | 'awakening' | 'rings' | 'fading';
 
 export interface RegionTheme {
   key: RegionKey;
@@ -218,6 +218,22 @@ export const REGIONS: Record<RegionKey, RegionTheme> = {
     accent: '#f0c060',
     accentSoft: '#f0dcae',
     glow: '#ffcf70',
+  },
+  fading: {
+    key: 'fading',
+    name: 'The Fading Years',
+    tagline: 'Middle-earth in the Third Age',
+    mode: 'dark',
+    // Grey stone in the rain, and a little gold that is still left.
+    sky: ['#0c0e10', '#16191c', '#283036'],
+    surface: '#22282c',
+    surfaceAlt: '#30383d',
+    border: '#55626a',
+    text: '#eef0ec',
+    textMuted: '#a5b2b6',
+    accent: '#e6c98a',
+    accentSoft: '#f0e2bc',
+    glow: '#ffd98a',
   },
   ainur: {
     key: 'ainur',

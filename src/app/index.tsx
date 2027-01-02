@@ -11,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -239,20 +239,36 @@ export default function WorldScreen() {
       {reach > 0 && along < 0.95 ? <Edge side="right" onPress={() => lookAt((offset.current + viewWidth * 1.3) / width, true)} /> : null}
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
-        {age !== 'first' ? (
-          <Pressable
-            onPress={() => router.navigate(age === 'third' ? '/middle-earth' : '/rings')}
-            style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
-            accessibilityRole="button">
-            <MaterialCommunityIcons name="ring" size={17} color="#f0dcae" />
-            <Text style={styles.closerText}>{age === 'third' ? 'The Quest of the Ring' : 'The Rings of Power'}</Text>
-          </Pressable>
-        ) : null}
+        <View style={styles.tales}>
+          {age === 'second' ? <Tale name="The Rings of Power" onPress={() => router.navigate('/rings')} /> : null}
+          {age === 'third' ? (
+            <>
+              <Tale name="The Fading Years" onPress={() => router.navigate('/fading-years')} />
+              <Tale name="The Quest of the Ring" onPress={() => router.navigate('/middle-earth')} />
+            </>
+          ) : null}
+        </View>
         <AgesBar now={age} />
       </SafeAreaView>
 
       <Animated.View style={[StyleSheet.absoluteFill, styles.diveFlash, flashStyle]} />
     </View>
+  );
+}
+
+/** A tale of the whole land, and not of one place in it. */
+function Tale({ name, onPress }: { name: string; onPress: () => void }) {
+  // Two of them have to fit beside each other on the smallest phone.
+  const narrow = useWindowDimensions().width < 360;
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
+      accessibilityRole="button"
+      accessibilityLabel={name}>
+      {narrow ? null : <MaterialCommunityIcons name="ring" size={15} color="#f0dcae" />}
+      <Text style={styles.closerText}>{name}</Text>
+    </Pressable>
   );
 }
 
@@ -318,16 +334,17 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
     pointerEvents: 'box-none',
   },
+  tales: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, pointerEvents: 'box-none' },
   closer: {
     minHeight: 42,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
-    paddingHorizontal: 15,
+    gap: 6,
+    paddingHorizontal: 11,
     borderRadius: 21,
     backgroundColor: 'rgba(18,38,54,0.9)',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: '#e6c27a',
   },
-  closerText: { fontFamily: AppFonts.displayMedium, fontSize: 17, color: '#f4e6c4' },
+  closerText: { fontFamily: AppFonts.displayMedium, fontSize: 16, color: '#f4e6c4' },
 });
