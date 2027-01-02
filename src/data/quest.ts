@@ -11,7 +11,9 @@ export const QUEST_RATIO = 941 / 1872;
 export const MORIA = 3;
 export const BEACONS = 7;
 export const DOOM = 10;
-export const HAVENS = 12;
+export const WEDDING = 12;
+export const BYWATER = 13;
+export const HAVENS = 14;
 
 export interface QuestMoment extends Moment {
   /** What the map looks at, and how near. */
@@ -117,6 +119,21 @@ export const QUEST: QuestMoment[] = [
     shadow: 0,
   },
   {
+    when: 'Midsummer 3019',
+    title: 'The wedding',
+    text: 'Elrond has ridden south with his daughter Arwen. She marries Aragorn in the white city, and chooses to live and die as Men do. Her father must part from her for ever.',
+    look: { x: 0.5, y: 0.63, near: 1.2 },
+    shadow: 0,
+  },
+  {
+    when: '3 Nov. 3019',
+    title: 'The battle of Bywater',
+    text: 'The hobbits come home to a Shire ruled by thugs. Merry and Pippin rouse the people, and win. At the door of Bag End Saruman is killed by Wormtongue, his own servant.',
+    look: { x: 0.28, y: 0.45, near: 1.5 },
+    spot: { name: 'Bywater', x: 0.262, y: 0.418, side: 'below' },
+    shadow: 0.1,
+  },
+  {
     when: '29 Sept. 3021',
     title: 'The Grey Havens',
     text: 'The Shire is saved, but not for Frodo, whose wounds do not heal. He sails with Bilbo, Gandalf, Elrond and Galadriel. Sam goes home, and says: “Well, I’m back.”',
@@ -153,10 +170,11 @@ export const TRAVELLERS: Traveller[] = [
       { from: 1, name: 'Strider and the hobbits' },
       { from: 2, name: 'The Fellowship' },
       { from: 5, name: 'Frodo and Sam' },
-      { from: 12, name: 'Frodo' },
+      { from: 11, name: 'The four hobbits' },
+      { from: HAVENS, name: 'Frodo' },
     ],
     from: 0,
-    to: 12,
+    to: HAVENS,
     start: [0.218, 0.408],
     legs: [
       [[0.3, 0.405], [0.385, 0.391], [0.465, 0.425]],
@@ -170,15 +188,17 @@ export const TRAVELLERS: Traveller[] = [
       [[0.668, 0.699]],
       [[0.715, 0.708], [0.767, 0.682]],
       [[0.68, 0.655], [0.6, 0.668], MINAS_TIRITH],
-      [[0.47, 0.69], [0.39, 0.655], [0.4, 0.605], [0.33, 0.575], [0.38, 0.51], [0.44, 0.45], [0.385, 0.391], [0.24, 0.418], [0.13, 0.43], [0.05, 0.437]],
+      [],
+      [[0.47, 0.69], [0.39, 0.655], [0.4, 0.605], [0.33, 0.575], [0.38, 0.51], [0.44, 0.45], [0.385, 0.391], [0.262, 0.418]],
+      [[0.2, 0.426], [0.13, 0.43], [0.05, 0.437]],
     ],
   },
   {
     id: 'aragorn',
     color: '#1f6b4a',
-    names: [{ from: 5, name: 'Aragorn, Legolas and Gimli' }, { from: 11, name: 'King Elessar' }],
+    names: [{ from: 5, name: 'Aragorn, Legolas and Gimli' }, { from: 11, name: 'King Elessar' }, { from: BYWATER, name: 'Elessar and Arwen' }],
     from: 5,
-    to: 12,
+    to: HAVENS,
     start: [0.574, 0.617],
     legs: [
       [[0.505, 0.622], [0.45, 0.63], [0.385, 0.65], [0.325, 0.645]],
@@ -187,6 +207,8 @@ export const TRAVELLERS: Traveller[] = [
       [[0.5, 0.782], [0.578, 0.76], [0.553, 0.746]],
       [[0.582, 0.7], [0.6, 0.655], [0.664, 0.63]],
       [[0.6, 0.66], [0.58, 0.7], [0.55, 0.735]],
+      [],
+      [],
       [],
     ],
   },
@@ -210,7 +232,7 @@ export const TRAVELLERS: Traveller[] = [
     color: '#f4f6fb',
     names: [{ from: 6, name: 'Gandalf' }, { from: 7, name: 'Gandalf and Pippin' }, { from: 9, name: 'Gandalf' }],
     from: 6,
-    to: 11,
+    to: WEDDING,
     start: [0.366, 0.637],
     legs: [
       [[0.4, 0.647], [0.455, 0.672]],
@@ -218,7 +240,28 @@ export const TRAVELLERS: Traveller[] = [
       [],
       [[0.57, 0.715], [0.592, 0.65], [0.705, 0.635]],
       [[0.6, 0.65], [0.57, 0.71], [0.518, 0.706]],
+      [],
     ],
+  },
+  // They left home on the very day of the crowning, and went by the Golden Wood.
+  {
+    id: 'arwen',
+    color: '#6fa8dc',
+    names: [{ from: 11, name: 'Elrond and Arwen' }],
+    from: 11,
+    to: WEDDING,
+    start: [0.438, 0.494],
+    legs: [[[0.49, 0.505], [0.53, 0.54], [0.54, 0.573], [0.5, 0.615], [0.43, 0.64], [0.46, 0.685], [0.5, 0.728]], []],
+  },
+  // Still shut up in his tower at midsummer. Then the Ents let him go.
+  {
+    id: 'saruman',
+    color: '#8a7f9c',
+    names: [{ from: WEDDING, name: 'Saruman' }],
+    from: WEDDING,
+    to: BYWATER,
+    start: [0.372, 0.618],
+    legs: [[[0.335, 0.59], [0.3, 0.53], [0.275, 0.47], [0.2, 0.43], [0.19, 0.408]], []],
   },
 ];
 

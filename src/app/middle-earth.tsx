@@ -26,7 +26,7 @@ import { SoundCorner } from '@/components/sound-button';
 import { WorldButton } from '@/components/world-button';
 import { YearSlider } from '@/components/year-slider';
 import { PAINTINGS } from '@/data/paintings';
-import { HAVENS, QUEST, QUEST_RATIO, QuestMoment, TRAVELLERS } from '@/data/quest';
+import { BYWATER, HAVENS, QUEST, QUEST_RATIO, QuestMoment, TRAVELLERS } from '@/data/quest';
 import { useVisitedAge } from '@/state/age';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion, RegionKey } from '@/theme/regions';
@@ -42,9 +42,9 @@ interface MarkerDef {
 }
 
 const MARKERS: MarkerDef[] = [
-  { region: 'shire', route: '/shire', x: 0.215, y: 0.397 },
+  { region: 'shire', route: '/shire', x: 0.215, y: 0.397, nameAbove: [BYWATER] },
   { region: 'rivendell', route: '/rivendell', x: 0.438, y: 0.489 },
-  { region: 'minas-tirith', route: '/minas-tirith', x: 0.518, y: 0.703, nameAbove: [9, 10, 11] },
+  { region: 'minas-tirith', route: '/minas-tirith', x: 0.518, y: 0.703, nameAbove: [9, 10, 11, 12] },
   { region: 'mordor', route: '/mordor', x: 0.767, y: 0.689 },
 ];
 

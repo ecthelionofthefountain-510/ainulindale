@@ -1,7 +1,7 @@
 /**
  * What moves on the map during the Quest: each company's trail, dotted out as they
- * walk it, and a mark where they are; the beacons of Gondor; and the fires of Moria
- * and Mount Doom. Fills the chart; everything follows from the moment, `at`.
+ * walk it, and a mark where they are; the beacons of Gondor; the fires of Moria,
+ * Mount Doom and the Shire; and the light over the city at the wedding. Fills the chart; everything follows from the moment, `at`.
  */
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
@@ -19,7 +19,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { BEACON_HILLS, BEACONS, DOOM, MORIA, QUEST, Trail, trailOf, Traveller, TRAVELLERS } from '@/data/quest';
+import { BEACON_HILLS, BEACONS, BYWATER, DOOM, MORIA, QUEST, Trail, trailOf, Traveller, TRAVELLERS, WEDDING } from '@/data/quest';
 
 const GLOW = require('../../assets/glow.png') as number;
 
@@ -70,6 +70,8 @@ export function QuestTrails({ at, width, height }: { at: number; width: number; 
         <Fire key={x} lit={at === BEACONS} delay={700 + i * 420} x={x * width} y={y * height} size={width * 0.11} />
       ))}
       <Fire lit={at === MORIA} delay={WALK - 400} x={0.475 * width} y={0.549 * height} size={width * 0.3} />
+      <Fire lit={at === BYWATER} delay={WALK - 400} x={0.262 * width} y={0.414 * height} size={width * 0.17} />
+      <Fire lit={at === WEDDING} delay={WALK - 400} x={0.518 * width} y={0.706 * height} size={width * 0.42} color="#dfe9ff" />
       <Eruption lit={at === DOOM} x={0.767 * width} y={0.67 * height} size={width} />
       {COMPANIES.map((c) => (
         <Company key={c.who.id} {...c} at={at} />
@@ -157,7 +159,7 @@ function Mark({ who, trail, at, width, height }: { who: Traveller; trail: Trail;
 }
 
 /** A fire seen from afar, that flickers for as long as it is lit. */
-function Fire({ lit, delay, x, y, size }: { lit: boolean; delay: number; x: number; y: number; size: number }) {
+function Fire({ lit, delay, x, y, size, color = '#ff7a1c' }: { lit: boolean; delay: number; x: number; y: number; size: number; color?: string }) {
   const still = useReducedMotion();
   const light = useSharedValue(0);
   const flicker = useSharedValue(1);
@@ -173,7 +175,7 @@ function Fire({ lit, delay, x, y, size }: { lit: boolean; delay: number; x: numb
   const style = useAnimatedStyle(() => ({ opacity: light.value * flicker.value, transform: [{ scale: 0.6 + 0.4 * light.value }] }));
   return (
     <Animated.View style={[{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff7a1c" />
+      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor={color} />
       <Image source={GLOW} style={styles.heart} contentFit="fill" tintColor="#fff0b0" />
     </Animated.View>
   );
