@@ -4,7 +4,8 @@
  * handful of turning-point events. It opens before time itself, with the Music of
  * the Ainur, and runs to the Dominion of Men. Dates follow Tolkien's reckoning —
  * the early ages are given as mood, not number; the First Age counts from the
- * first Sunrise. Keep bodies short enough to read at a glance; easy to grow.
+ * first Sunrise. "F.A." is the First Age, and "Fo.A." the Fourth. Keep bodies
+ * short enough to read at a glance; easy to grow.
  */
 
 export interface AnnalEvent {
@@ -104,6 +105,16 @@ export const ANNALS: AnnalEra[] = [
         body: 'By the waters under starlight the Firstborn open their eyes, and name themselves the Quendi, those that speak.',
       },
       {
+        year: 'the Great March',
+        title: 'The Elves go west',
+        body: 'Ingwë, Finwë and Elwë lead their peoples toward the light of the Trees. Many turn aside on the way, and Elwë stays behind for the love of Melian.',
+      },
+      {
+        year: 'the Parole of Melkor',
+        title: 'Melkor is set free',
+        body: 'After three ages in chains he begs for pardon, and Manwë believes him. He begins to whisper among the Noldor.',
+      },
+      {
         year: 'the Noontide',
         title: 'The Silmarils are made',
         body: 'Fëanor captures the light of the Trees in three jewels — the fairest works of the Eldar, and the seed of much sorrow.',
@@ -122,9 +133,24 @@ export const ANNALS: AnnalEra[] = [
     note: 'The long wars of Beleriand against Morgoth.',
     events: [
       {
+        year: 'before the Sun',
+        title: 'Fëanor falls',
+        body: 'He burns the ships at Losgar and drives the Orcs before him under the stars, until the Balrogs close around him. Fingolfin comes after him over the ice.',
+      },
+      {
         year: 'F.A. 1',
         title: 'The Sun first rises',
-        body: 'The last fruit of Laurelin is set in the sky as the Moon and Sun. With the first dawn, Men awake in the east.',
+        body: 'The last flower of Telperion becomes the Moon, and the last fruit of Laurelin the Sun. With the first dawn, Men awake in the east.',
+      },
+      {
+        year: 'F.A. 60',
+        title: 'The siege of Angband',
+        body: 'The Noldor close a ring around Morgoth’s fortress, and hold it for nearly four hundred years. Behind it Gondolin and Nargothrond are built.',
+      },
+      {
+        year: 'F.A. 455',
+        title: 'The Sudden Flame',
+        body: 'Rivers of fire break the siege in a single night. Fingolfin challenges Morgoth alone, and wounds him seven times before he falls.',
       },
       {
         year: 'F.A. 465',
@@ -142,7 +168,7 @@ export const ANNALS: AnnalEra[] = [
         body: 'The hidden city, greatest of the Elven realms, is betrayed and burned. From its ruin flees Eärendil, still a child.',
       },
       {
-        year: 'F.A. 590',
+        year: 'F.A. 545–587',
         title: 'The War of Wrath',
         body: 'The Host of Valinor casts Morgoth into the Void. Beleriand is drowned, and the First Age ends beneath the sea.',
       },
@@ -165,9 +191,19 @@ export const ANNALS: AnnalEra[] = [
         body: 'In secret at Orodruin, Sauron pours his will into a Master Ring to rule the others — and the Elves perceive him at last.',
       },
       {
+        year: 'S.A. 1697',
+        title: 'Eregion is laid waste',
+        body: 'Sauron comes for the rings he helped to make. Celebrimbor dies without betraying the Three, and Elrond founds Rivendell.',
+      },
+      {
         year: 'S.A. 3319',
         title: 'The Downfall of Númenor',
         body: 'Beguiled by Sauron, the Númenóreans assail Valinor. The world is made round, the isle drowned; Elendil’s ships escape east to Middle-earth.',
+      },
+      {
+        year: 'S.A. 3320',
+        title: 'Arnor and Gondor',
+        body: 'Elendil and his sons found two kingdoms in exile, one in the north and one in the south.',
       },
       {
         year: 'S.A. 3441',
@@ -188,9 +224,39 @@ export const ANNALS: AnnalEra[] = [
         body: 'The One Ring betrays Isildur at the Gladden Fields and slips into the Anduin, lost for two and a half thousand years.',
       },
       {
+        year: 'c. T.A. 1000',
+        title: 'The wizards come',
+        body: 'Five messengers from the West land at the Grey Havens in the shape of old men. About the same time a shadow falls on Greenwood.',
+      },
+      {
+        year: 'T.A. 1974',
+        title: 'The North-kingdom falls',
+        body: 'The Witch-king of Angmar takes Fornost, and Arvedui, last king of Arnor, is lost in the ice. His heirs live on as rangers.',
+      },
+      {
+        year: 'T.A. 1980',
+        title: 'Durin’s Bane',
+        body: 'The Dwarves of Khazad-dûm wake a Balrog deep under the mountains. They flee, and the place is called Moria.',
+      },
+      {
+        year: 'T.A. 2050',
+        title: 'Gondor’s last king',
+        body: 'Eärnur rides to Minas Morgul to fight the Witch-king, and is never seen again. The Stewards rule in his place.',
+      },
+      {
         year: 'T.A. 2463',
         title: 'Sméagol takes the Ring',
         body: 'The Ring is found by the river-folk. It passes to Sméagol, who bears it into the dark under the mountains and becomes Gollum.',
+      },
+      {
+        year: 'T.A. 2510',
+        title: 'The ride of Eorl',
+        body: 'The Éothéod come out of the north and save Gondor in battle. They are given a land of their own, and it is called Rohan.',
+      },
+      {
+        year: 'T.A. 2770',
+        title: 'Smaug comes to Erebor',
+        body: 'The dragon destroys Dale and drives Durin’s folk from the Lonely Mountain.',
       },
       {
         year: 'T.A. 2941',
@@ -202,6 +268,16 @@ export const ANNALS: AnnalEra[] = [
         title: 'The Ring is unmade',
         body: 'On the 25th of March the Ring goes into the Fire of Orodruin. Sauron is undone, and the Third Age draws to its close.',
       },
+      {
+        year: 'T.A. 3019',
+        title: 'The King returns',
+        body: 'Aragorn is crowned Elessar before the gates of Minas Tirith, and weds Arwen at midsummer.',
+      },
+      {
+        year: 'T.A. 3021',
+        title: 'The Ring-bearers depart',
+        body: 'From the Grey Havens Elrond, Galadriel, Gandalf, Bilbo and Frodo sail into the West, and the Three Rings pass out of Middle-earth.',
+      },
     ],
   },
   {
@@ -211,14 +287,14 @@ export const ANNALS: AnnalEra[] = [
     note: 'The Elves depart; the world is given to Men.',
     events: [
       {
-        year: 'F.A. 1',
-        title: 'The King returns',
-        body: 'Aragorn is crowned Elessar and weds Arwen. The realms of Gondor and Arnor are joined and renewed.',
+        year: 'Fo.A. 1',
+        title: 'A new reckoning',
+        body: 'Gondor and Arnor are one kingdom again, and the years are counted anew. The world belongs to Men.',
       },
       {
-        year: 'F.A. 1',
-        title: 'The Ring-bearers depart',
-        body: 'From the Grey Havens Elrond, Galadriel, Gandalf and Frodo sail into the West, and the Three Rings pass out of Middle-earth.',
+        year: 'Fo.A. 120',
+        title: 'The passing of Elessar',
+        body: 'King Elessar lays down his life of his own will. Arwen dies alone in Lórien, and Legolas builds a ship and takes Gimli with him over the sea.',
       },
       {
         year: 'the years after',

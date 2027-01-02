@@ -51,7 +51,7 @@ export default function FirstAgeScreen() {
       moments={BELERIAND_MOMENTS}
       at={at}
       onChange={setAt}
-      ends={['the siege', 'the sea']}
+      ends={['Morgoth’s cry', 'the sea']}
       places={PLACES.filter((p) => at >= (p.since ?? 0) && at <= (p.until ?? (p.since === SUNK ? SUNK : WRATH)))}
       age="first"
       onReady={() => fetchArt([...BELERIAND_ART, PAINTINGS.rings.image])}

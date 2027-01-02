@@ -1,7 +1,7 @@
 /**
- * Beleriand through the long war against Morgoth, from the siege of Angband until the
- * sea came in, and the heroes whose tales begin at its places. The years are those of
- * the Sun, as the Tale of Years has them. Coords are fractions of assets/beleriand.webp.
+ * Beleriand through the long war against Morgoth, from the day he came back until
+ * the sea came in, and the heroes whose tales begin at its places. The first years are
+ * those of the Trees, and the rest those of the Sun. Coords are fractions of assets/beleriand.webp.
  */
 import type { HeroId } from '@/data/tales';
 import { TALE_ART } from '@/data/tale-art';
@@ -12,22 +12,62 @@ export const BELERIAND = { w: 1122, h: 1402 };
 export const CHART_RATIO = BELERIAND.w / BELERIAND.h;
 
 /** The moments by name, for what is to be seen on the map. */
-export const SIEGE = 0;
-export const HIDDEN = 1;
-export const DRAGON = 2;
-export const EOL = 3;
-export const FLAME = 4;
-export const JEWEL = 5;
-export const TEARS = 6;
-export const NARGOTHROND = 7;
-export const DORIATH = 8;
-export const GONDOLIN = 9;
-export const HAVENS = 10;
-export const WRATH = 11;
-export const SUNK = 12;
+export const CRY = 0;
+export const FIRST = 1;
+export const LOSGAR = 2;
+export const MOONRISE = 3;
+export const EAGLE = 4;
+export const SIEGE = 5;
+export const HIDDEN = 6;
+export const DRAGON = 7;
+export const EOL = 8;
+export const FLAME = 9;
+export const JEWEL = 10;
+export const TEARS = 11;
+export const NARGOTHROND = 12;
+export const DORIATH = 13;
+export const GONDOLIN = 14;
+export const HAVENS = 15;
+export const WRATH = 16;
+export const SUNK = 17;
 
 /** `shadow` is how far the darkness of Angband has come, 0..1; `look` is the part of the chart it happens in. */
 export const BELERIAND_MOMENTS: (Moment & { shadow: number; look: number })[] = [
+  {
+    when: 'Y.T. 1495',
+    title: 'Morgoth’s cry',
+    text: 'Morgoth is back with the Silmarils. Ungoliant wants to eat them too, and has him caught in her webs when his Balrogs hear him scream. She flees south.',
+    shadow: 0.34,
+    look: 0.56,
+  },
+  {
+    when: 'Y.T. 1497',
+    title: 'The first battle',
+    text: 'Orcs pour out over a land that has only known starlight. Thingol wins in the east, but at a terrible price. So Melian lays a girdle around Doriath.',
+    shadow: 0.42,
+    look: 0.62,
+  },
+  {
+    when: 'Y.T. 1497',
+    title: 'Ships on fire',
+    text: 'Fëanor lands, and burns the ships so that no one can follow. He beats the Orcs under the stars. Then he rides too far ahead, and the Balrogs are waiting.',
+    shadow: 0.34,
+    look: 0.38,
+  },
+  {
+    when: 'F.A. 1',
+    title: 'Over the ice',
+    text: 'Fingolfin’s people have walked all the way. As they come down from the north the Moon rises for the first time, and after it the Sun. The Orcs run and hide.',
+    shadow: 0.02,
+    look: 0.4,
+  },
+  {
+    when: 'F.A. 5',
+    title: 'The eagle',
+    text: 'Maedhros, Fëanor’s son, hangs by his wrist from a cliff in Angband. His friend Fingon goes there alone and sings. An eagle lifts him up to cut Maedhros free.',
+    shadow: 0.14,
+    look: 0.5,
+  },
   {
     when: 'F.A. 60',
     title: 'The siege of Angband',
@@ -141,6 +181,10 @@ export const PLACES: BeleriandPlace[] = [
     heroes: ['fingolfin', 'eonwe'],
     lore: ['Three smoking peaks, and under them the halls where Morgoth sits with the Silmarils in his crown. He piled up Thangorodrim himself, out of slag.'],
     later: [
+      { from: CRY, text: 'Sauron has looked after the fortress while his master sat in chains. Now it is dug deeper. Morgoth has made an iron crown, and set the three jewels in it. They burned his hands black, and the pain never stops.' },
+      { from: LOSGAR, text: 'Fëanor saw the three peaks from far off as he lay dying, and knew that no Elves would ever break them. All the same he made his sons swear the oath again.' },
+      { from: MOONRISE, text: 'Morgoth hates the new lights. He sent spirits of shadow up against the Moon, and they were beaten. So he hides in smoke, and never goes out by day. He pretended to negotiate, and took Maedhros prisoner.' },
+      { from: EAGLE, text: 'The steel around Maedhros’s wrist could not be opened, and Fingon had to cut off the hand. The eagle was Thorondor, the largest of them all.' },
       { from: SIEGE, text: 'He can’t get out with an army. But in the north the siege has a gap, and spies go out that way.' },
       { from: FLAME, text: 'He won, but he has a limp now, and a wound from Fingolfin’s sword that never heals. He has not gone out to fight since.' },
       { from: TEARS, text: 'Húrin sits in a stone chair high on the mountain. Through Morgoth’s eyes he must watch what becomes of his children.' },
@@ -157,8 +201,13 @@ export const PLACES: BeleriandPlace[] = [
     glow: '#ffb04a',
     heroes: ['feanor'],
     nameAbove: true,
-    lore: ['The Noldor made their first camp by this grey lake, in the land called Hithlum. Fingolfin rules here, and his son Fingon after him.'],
+    lore: ['A grey lake among high mountains, in the land called Hithlum. This is where the Noldor made their first camp in Middle-earth.'],
     later: [
+      { from: CRY, text: 'Grey-elves live around the lake. They have no walls, and need none yet.' },
+      { from: LOSGAR, text: 'Fëanor was carried back this way by his sons, and died on the slopes above. His spirit was so hot that his body fell to ashes. He has no grave.' },
+      { from: MOONRISE, text: 'Now there are two camps, with the lake between them. Fëanor’s sons are ashamed, and move to the southern shore. Hardly anyone crosses over to talk.' },
+      { from: EAGLE, text: 'Maedhros asks for forgiveness, and gives the crown to Fingolfin. Not all his brothers like it. But the Noldor are one people again.' },
+      { from: SIEGE, text: 'Fingolfin is High King, and rules here with his son Fingon.' },
       { from: FLAME, text: 'The mountains held against the fire. Fingolfin is dead, and Fingon is High King.' },
       { from: TEARS, text: 'Fingon is dead. Morgoth has given Hithlum to the Easterlings who betrayed the others, and will not let them leave it.' },
     ],
@@ -171,7 +220,8 @@ export const PLACES: BeleriandPlace[] = [
     y: 0.337,
     glow: '#e0c26a',
     heroes: ['hurin'],
-    lore: ['The Elf-kings gave this land to the Men of Hador, tall and golden-haired, who had become their best friends in war.'],
+    since: SIEGE,
+    lore: ['One day the Elf-kings will give this land to the Men of Hador, tall and golden-haired, who become their best friends in war.'],
     later: [
       { from: SIEGE, text: 'No Men have come here yet. They are still somewhere far to the east.' },
       { from: EOL, text: 'Men have come over the mountains. Hador will soon be lord here.' },
@@ -187,8 +237,10 @@ export const PLACES: BeleriandPlace[] = [
     y: 0.289,
     glow: '#8fd0a0',
     heroes: ['beren'],
-    lore: ['Highlands with dark lakes and pine forest. Finrod’s brothers, Angrod and Aegnor, keep watch here over the plain.'],
+    lore: ['Highlands with dark lakes and pine forest, sixty leagues from west to east. From the northern edge you can see all the way to Angband.'],
     later: [
+      { from: CRY, text: 'No one lives up here. South of it Ungoliant has found herself a valley, and darkness hangs over the cliffs.' },
+      { from: SIEGE, text: 'Finrod’s brothers, Angrod and Aegnor, keep watch here over the plain.' },
       { from: EOL, text: 'The Men of the House of Bëor live here now, under the protection of the Elves.' },
       { from: FLAME, text: 'Angrod and Aegnor burned with their people. Barahir and twelve others go on fighting as outlaws in the woods.' },
       { from: JEWEL, text: 'Taur-nu-Fuin, the forest under night. Beren was the last who lived here, and even he had to go.' },
@@ -204,6 +256,8 @@ export const PLACES: BeleriandPlace[] = [
     heroes: ['tuor'],
     lore: ['Turgon’s first halls in Middle-earth, under Mount Taras.'],
     later: [
+      { from: CRY, text: 'Only a bare headland, and the sound of the sea. Ulmo likes this coast.' },
+      { from: MOONRISE, text: 'Turgon has lost his wife Elenwë on the ice. Before long he will settle here, as close to the water as he can come.' },
       { from: SIEGE, text: 'The halls are full of people still. But Turgon has found a valley, and told almost no one.' },
       { from: HIDDEN, text: 'They left by night, a few at a time. At Ulmo’s bidding Turgon hung up a helm, a mail-coat and a sword, for someone who has not been born yet.' },
       { from: GONDOLIN, text: 'The armour is gone from the wall. Tuor found it, and wore it to Gondolin.' },
@@ -221,6 +275,9 @@ export const PLACES: BeleriandPlace[] = [
       'Where the river Brithon meets the Sea stands one of the two great havens of the Falas. Its people are the Falathrim, the first shipbuilders of Middle-earth.',
     ],
     later: [
+      { from: FIRST, text: 'The Orcs have driven Círdan’s people back to the walls. They are shut in with the sea behind them.' },
+      { from: LOSGAR, text: 'All at once the besiegers went away. They had been called north to stop Fëanor, and few of them came back.' },
+      { from: SIEGE, text: 'There is peace on the coast. Círdan builds ships, and is a friend of Finrod’s.' },
       { from: HIDDEN, text: 'Finrod’s masons have helped Círdan to build the walls higher.' },
       { from: NARGOTHROND, text: 'Morgoth’s army came the year after the great battle and broke the havens down. Círdan got away with some of his people to the isle of Balar.' },
     ],
@@ -235,6 +292,7 @@ export const PLACES: BeleriandPlace[] = [
     heroes: ['ecthelion'],
     lore: ['A white city on a hill, in a green valley with mountains all around it. Turgon built it in memory of Tirion. No one who finds the way in may leave.'],
     later: [
+      { from: CRY, text: 'A hidden valley, with a green hill in the middle. Only the eagles know of it.' },
       { from: SIEGE, text: 'There is only an empty valley here. Turgon found it with Ulmo’s help, and is building in secret.' },
       { from: HIDDEN, text: 'It took more than fifty years to build, and now it is done.' },
       { from: EOL, text: 'Eöl was thrown from the walls for what he did. Maeglin stood by and said nothing. He stays, and the king grows fond of him.' },
@@ -250,8 +308,12 @@ export const PLACES: BeleriandPlace[] = [
     y: 0.598,
     glow: '#8fe0b0',
     heroes: ['thingol', 'melian', 'luthien'],
-    lore: ['Thingol’s halls are carved like a beech wood under the ground. Around all of Doriath lies the Girdle of Melian, where no one finds the way unless she wills it.'],
+    lore: ['Thingol’s halls are carved like a beech wood under the ground. Dwarves helped him to build them, and he paid them in pearls.'],
     later: [
+      { from: CRY, text: 'Thingol calls himself king of all Beleriand. Melian has long seen that the peace would not last, and it was she who told him to build under the ground.' },
+      { from: FIRST, text: 'Denethor of the Green-elves came to help, and fell with all his kin on a hill. Now no one gets into Doriath unless Melian wills it.' },
+      { from: LOSGAR, text: 'A strange fire has been seen in the north-west. No one here knows yet who has come, or why.' },
+      { from: EAGLE, text: 'Thingol lets no one in but the children of Finarfin, for their mother is his brother’s daughter. The rest may stay in the north, as long as they remember who is king.' },
       { from: HIDDEN, text: 'Thingol has heard of the blood that was shed at Alqualondë. He has forbidden the tongue of the Noldor in his kingdom.' },
       { from: JEWEL, text: 'Beren came back with the Silmaril, in a hand that a wolf had bitten off. Thingol gave in. After that he could not stop looking at the jewel.' },
       { from: DORIATH, text: 'Dior fell, and three of Fëanor’s sons with him. His two small boys were left in the forest, and never found. His daughter Elwing got away with the Silmaril.' },
@@ -267,6 +329,9 @@ export const PLACES: BeleriandPlace[] = [
     heroes: ['azaghal'],
     lore: ['The Dwarves of the Blue Mountains trade with the Elves, and work for them. A little to the south lies their other city, Nogrod.'],
     later: [
+      { from: CRY, text: 'The Dwarves have made weapons for the Elves, because Melian asked for them. Until now they have hung unused in Menegroth.' },
+      { from: FIRST, text: 'The Orcs who fled east ran straight into the axes of the Dwarves. Few of them got home.' },
+      { from: SIEGE, text: 'The road over the mountains is busy again. The Dwarves have found new customers in Fëanor’s sons.' },
       { from: TEARS, text: 'The Dwarves alone could stand against dragon-fire, behind their iron masks. Azaghâl stabbed Glaurung in the belly as he died. His people carried him home, singing.' },
       { from: DORIATH, text: 'It was smiths from Nogrod who killed Thingol. Belegost would have no part in it. Beren and the Ents caught the army of Nogrod on its way home.' },
     ],
@@ -279,8 +344,9 @@ export const PLACES: BeleriandPlace[] = [
     y: 0.731,
     glow: '#c8a0e0',
     heroes: ['turin'],
-    lore: ['The largest kingdom of the Noldor is ruled from a cave. Finrod is its king, the wisest of them and the best friend that Men ever had.'],
+    lore: ['From a cave by this river the largest kingdom of the Noldor will be ruled. Its king is Finrod, the wisest of them and the best friend that Men ever had.'],
     later: [
+      { from: CRY, text: 'Caves above a river, and no one in them but some small, shy Dwarves that others have driven out.' },
       { from: SIEGE, text: 'Finrod has not yet had his dream. There are only caves above a river.' },
       { from: HIDDEN, text: 'Dwarves helped him to widen the halls. In thanks for his treasures they made him the Nauglamír, a necklace that will cause much grief.' },
       { from: JEWEL, text: 'Finrod had sworn to help Beren’s family. He went with him, and died in Sauron’s dungeon, killing a wolf with his bare hands.' },
@@ -295,14 +361,85 @@ export const PLACES: BeleriandPlace[] = [
     ...at(900, 512),
     glow: '#f0a070',
     heroes: [],
+    since: SIEGE,
     lore: [
-      'Maedhros, Fëanor’s eldest son, once hung by one hand from a cliff in Angband. Fingon saved him. After that he gave up the crown to Fingon’s father, and chose the most dangerous border for himself.',
+      'Maedhros lost his right hand on the cliff in Angband, and learned to fight with the left. He gave up the crown to Fingon’s father, and chose the most dangerous border for himself.',
     ],
     later: [
       { from: FLAME, text: 'The other brothers were driven off, but Himring held. Maedhros fought as if he were already dead.' },
       { from: TEARS, text: 'The great attack was his plan. Now his people live scattered in the woods, and the oath is almost all they have left.' },
       { from: HAVENS, text: 'The oath has made the brothers attack their own kin twice. At the Havens Maglor found two boys, Elrond and Elros, and took care of them.' },
       { from: WRATH, text: 'Maedhros and Maglor steal the last two Silmarils, and the jewels burn their hands. One throws himself into a chasm of fire. The other casts his into the sea.' },
+    ],
+  },
+  {
+    id: 'losgar',
+    name: 'Losgar',
+    tagline: 'where the white ships burned',
+    ...at(75, 400),
+    glow: '#ffb080',
+    heroes: [],
+    since: LOSGAR,
+    until: EAGLE,
+    lore: [
+      'The Noldor landed here in the ships they had taken from the Teleri. There was not room for everyone, so Fingolfin’s people had to wait on the other shore.',
+      'Maedhros asked who should be fetched first, and thought of his friend Fingon. Fëanor laughed, and called for torches. Maedhros alone stood aside.',
+    ],
+    later: [
+      { from: LOSGAR, text: 'The glow was seen on the clouds, far away over the sea. So Fingolfin understood that he had been betrayed.' },
+      { from: MOONRISE, text: 'Only charred timbers are left. Those who were betrayed came anyway.' },
+    ],
+  },
+  {
+    id: 'dungortheb',
+    name: 'Nan Dungortheb',
+    tagline: 'the valley of dreadful death',
+    ...at(440, 522),
+    glow: '#a080c0',
+    heroes: [],
+    since: FIRST,
+    until: EAGLE,
+    lore: [
+      'Ungoliant hid in this valley below Dorthonion. She mated with the spiders that lived here, and ate them. The water still drives anyone mad who drinks it.',
+      'Later she went away into the south, and no one knows where. It is said that in the end she was so hungry that she ate herself. But her children stayed.',
+    ],
+    later: [],
+  },
+  {
+    id: 'tol-sirion',
+    name: 'Tol Sirion',
+    tagline: 'the island in the river',
+    ...at(736, 522),
+    glow: '#a8d0ff',
+    heroes: [],
+    art: TALE_ART['Tol-in-Gaurhoth'],
+    since: SIEGE,
+    lore: ['A green island where the river Sirion runs through a narrow pass. Whoever holds it holds the road from the north.'],
+    later: [
+      { from: SIEGE, text: 'Finrod has built a watchtower here. It is called Minas Tirith, like another tower long after.' },
+      { from: HIDDEN, text: 'Finrod has moved to Nargothrond, and left the tower to his brother Orodreth.' },
+      { from: FLAME, text: 'Two years after the fire Sauron comes himself, and terror goes before him. Orodreth flees. Now it is Tol-in-Gaurhoth, the Isle of Werewolves.' },
+      { from: JEWEL, text: 'Finrod sang against Sauron here, and lost. Then Lúthien came with the hound Huan. Sauron had to give up the tower and flew away as a bat. Finrod is buried on the top of the island.' },
+      { from: TEARS, text: 'The island is clean and green again. No one from Angband has touched Finrod’s grave.' },
+    ],
+  },
+  {
+    id: 'brethil',
+    name: 'Brethil',
+    tagline: 'the forest of Haleth’s people',
+    ...at(540, 790),
+    glow: '#9fd08a',
+    heroes: [],
+    since: EOL,
+    until: HAVENS,
+    lore: [
+      'Haleth was a chieftain’s daughter. When Orcs had killed her father and her brother she held the last stockade for seven days, until help came. Then she led her people here.',
+      'They live by themselves and want no lord over them. Thingol lets them stay, if they guard the crossings of the river.',
+    ],
+    later: [
+      { from: FLAME, text: 'Together with Beleg and the archers of Doriath they have destroyed a whole legion of Orcs.' },
+      { from: TEARS, text: 'Nearly all who went to the battle from here are dead. They stood in the rear, and covered the retreat.' },
+      { from: NARGOTHROND, text: 'Túrin hid here and took a new name. He married Níniel, who had lost her memory. The dragon told her the truth before it died: she was his sister. The two of them lie by the ravine where it fell.' },
     ],
   },
   {
