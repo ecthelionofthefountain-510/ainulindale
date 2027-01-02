@@ -71,6 +71,7 @@ const EVENTS: Record<string, ShireEvent[]> = {
   '06-14': [{ year: 'T.A. 3019', text: 'Arwen comes to Edoras with her brothers, on her way to Minas Tirith.' }],
   '06-20': [{ year: 'T.A. 3018', text: 'Sauron attacks Osgiliath, and the War of the Ring begins in earnest.' }],
   '06-25': [{ year: 'T.A. 3019', text: 'High on the mountain King Elessar finds a sapling of the White Tree.' }],
+  '07-01': [{ year: 'T.A. 3019', text: 'On Mid-year’s Day, between June and July, King Elessar marries Arwen in Minas Tirith.' }],
   '07-04': [{ year: 'T.A. 3018', text: 'Boromir sets out from Minas Tirith to seek the answer to a dream.' }],
   '07-10': [{ year: 'T.A. 3018', text: 'Saruman shuts Gandalf up on the pinnacle of Orthanc.' }],
   '07-19': [{ year: 'T.A. 3019', text: 'The funeral escort of King Théoden leaves Minas Tirith.' }],

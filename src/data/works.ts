@@ -55,6 +55,7 @@ export const WORKS: Work[] = [
   { id: 'smith-wootton', title: 'Smith of Wootton Major', year: 1967, category: 'lifetime' },
 
   // Published posthumously
+  { id: 'bilbos-last-song', title: 'Bilbo’s Last Song', year: 1974, category: 'posthumous' },
   { id: 'silmarillion', title: 'The Silmarillion', year: 1977, category: 'posthumous' },
   { id: 'unfinished-tales', title: 'Unfinished Tales', year: 1980, category: 'posthumous' },
   { id: 'letters', title: 'The Letters of J.R.R. Tolkien', year: 1981, category: 'posthumous' },
@@ -63,6 +64,7 @@ export const WORKS: Work[] = [
   { id: 'fall-gondolin', title: 'The Fall of Gondolin', year: 2018, category: 'posthumous' },
   { id: 'nature-middle-earth', title: 'The Nature of Middle-earth', year: 2021, category: 'posthumous' },
   { id: 'fall-numenor', title: 'The Fall of Númenor', year: 2022, category: 'posthumous' },
+  { id: 'collected-poems', title: 'The Collected Poems of J.R.R. Tolkien', year: 2024, category: 'posthumous' },
 
   // Other tales and legends
   { id: 'father-christmas', title: 'Letters from Father Christmas', year: 1976, category: 'other' },
@@ -72,6 +74,7 @@ export const WORKS: Work[] = [
   { id: 'fall-arthur', title: 'The Fall of Arthur', year: 2013, category: 'other' },
   { id: 'beowulf', title: 'Beowulf: A Translation and Commentary', year: 2014, category: 'other' },
   { id: 'kullervo', title: 'The Story of Kullervo', year: 2015, category: 'other' },
+  { id: 'aotrou-itroun', title: 'The Lay of Aotrou and Itroun', year: 2016, category: 'other' },
 
   // The History of Middle-earth
   { id: 'home-1', title: 'I. The Book of Lost Tales, Part One', year: 1983, category: 'home' },

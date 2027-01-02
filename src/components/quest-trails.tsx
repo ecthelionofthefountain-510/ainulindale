@@ -1,7 +1,7 @@
 /**
  * What moves on the map during the Quest: each company's trail, dotted out as they
  * walk it, and a mark where they are; the beacons of Gondor; the fires of Moria,
- * Mount Doom and the Shire; and the light over the city at the wedding. Fills the chart; everything follows from the moment, `at`.
+ * the Pelennor, the north, Mount Doom and the Shire; and the light over the city at the wedding. Fills the chart; everything follows from the moment, `at`.
  */
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
@@ -19,7 +19,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { BEACON_HILLS, BEACONS, BYWATER, DOOM, MORIA, QUEST, Trail, trailOf, Traveller, TRAVELLERS, WEDDING } from '@/data/quest';
+import { BEACON_HILLS, BEACONS, BYWATER, DOOM, MORIA, PELENNOR, QUEST, Trail, trailOf, Traveller, TRAVELLERS, WEDDING } from '@/data/quest';
 
 const GLOW = require('../../assets/glow.png') as number;
 
@@ -70,6 +70,9 @@ export function QuestTrails({ at, width, height }: { at: number; width: number; 
         <Fire key={x} lit={at === BEACONS} delay={700 + i * 420} x={x * width} y={y * height} size={width * 0.11} />
       ))}
       <Fire lit={at === MORIA} delay={WALK - 400} x={0.475 * width} y={0.549 * height} size={width * 0.3} />
+      <Fire lit={at === PELENNOR} delay={WALK - 400} x={0.5 * width} y={0.742 * height} size={width * 0.2} />
+      <Fire lit={at === PELENNOR} delay={WALK + 500} x={0.54 * width} y={0.573 * height} size={width * 0.13} />
+      <Fire lit={at === PELENNOR} delay={WALK + 1100} x={0.905 * width} y={0.385 * height} size={width * 0.16} />
       <Fire lit={at === BYWATER} delay={WALK - 400} x={0.262 * width} y={0.414 * height} size={width * 0.17} />
       <Fire lit={at === WEDDING} delay={WALK - 400} x={0.518 * width} y={0.706 * height} size={width * 0.42} color="#dfe9ff" />
       <Eruption lit={at === DOOM} x={0.767 * width} y={0.67 * height} size={width} />

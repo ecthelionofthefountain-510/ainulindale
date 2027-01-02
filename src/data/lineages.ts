@@ -58,7 +58,7 @@ export const LINEAGES: Lineage[] = [
       {
         kind: 'fork',
         heading: 'Elrond  &  Elros',
-        note: 'The Peredhil, the Half-elven. To them alone the Valar granted a choice of kindreds.',
+        note: 'The Peredhil, the Half-elven. Like their parents, they were allowed to choose which kindred to belong to.',
         left: {
           names: 'Elros Tar-Minyatur',
           epithet: 'chose the fate of Men',
@@ -74,7 +74,7 @@ export const LINEAGES: Lineage[] = [
         kind: 'reunion',
         names: 'Aragorn  ⚭  Arwen',
         epithet: 'heir of Elros · daughter of Elrond',
-        note: 'After an Age apart, the sundered lines of the Half-elven were joined again — and, as Lúthien before her, Arwen chose a mortal life.',
+        note: 'After two Ages apart, the sundered lines of the Half-elven were joined again — and, as Lúthien before her, Arwen chose a mortal life.',
       },
     ],
   },
@@ -284,7 +284,7 @@ export const LINEAGES: Lineage[] = [
         right: {
           names: 'Huor',
           epithet: 'fell at the Nírnaeth',
-          note: 'His son was Tuor, who alone was led to the hidden city of Gondolin.',
+          note: 'His son was Tuor, whom Ulmo sent to Gondolin. Huor and Húrin had been there as boys, and never told anyone the way.',
         },
       },
       {

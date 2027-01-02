@@ -11,6 +11,7 @@ import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { TimedMap } from '@/components/timed-map';
 import { AWAKENINGS, BEOR, EAST_PLACES, EAST_RATIO, FERRY, MEN } from '@/data/awakening';
+import { EOL } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
 import { takeRoad } from '@/state/age';
 import { getRegion } from '@/theme/regions';
@@ -47,7 +48,7 @@ export default function AwakeningScreen() {
             }}
           />
         ) : at === BEOR ? (
-          <NextButton to="Beleriand" onPress={() => router.replace('/first-age')} />
+          <NextButton to="Beleriand" onPress={() => router.replace(`/first-age?at=${EOL}`)} />
         ) : null
       }
     />

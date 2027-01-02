@@ -5,7 +5,7 @@
  */
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -14,7 +14,7 @@ import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { TimedMap } from '@/components/timed-map';
-import { BELERIAND_MOMENTS, CHART_RATIO, PLACES, SUNK, WRATH } from '@/data/beleriand';
+import { BELERIAND_MOMENTS, CHART_RATIO, EOL, PLACES, SUNK, WRATH } from '@/data/beleriand';
 import { PAINTINGS } from '@/data/paintings';
 import { PORTRAITS, TALE_ART } from '@/data/tale-art';
 import { HERO_IDS, HeroId, TALES } from '@/data/tales';
@@ -26,15 +26,17 @@ import { getRegion } from '@/theme/regions';
 const t = getRegion('beleriand');
 
 /** The moment you left for a tale, to come back to; the map may have been put away meanwhile. */
-let leftAt = 0;
+let leftAt: number | null = null;
 
 export default function FirstAgeScreen() {
   const router = useRouter();
   const { finished, progressOf } = useTales();
-  const [at, setAt] = useState(() => leftAt);
+  // Those who come over the mountains with the first Men come in the middle of the tale.
+  const from = Number(useLocalSearchParams<{ at?: string }>().at);
+  const [at, setAt] = useState(() => leftAt ?? (from === EOL ? EOL : 0));
   useFocusEffect(
     useCallback(() => {
-      leftAt = 0;
+      leftAt = null;
     }, []),
   );
 
