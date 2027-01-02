@@ -3,7 +3,6 @@
  * blow, a guard, or one of the hero's two great moves. The rules live in
  * data/duel.ts, this only shows them.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -11,6 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { beginDuel, Duel, fight, FULL, Intent, isReady, Move } from '@/data/duel';
 import { ArtKey, TALE_ART } from '@/data/tale-art';
 import type { Battle } from '@/data/tales';
@@ -66,7 +66,7 @@ export function DuelView({
             ) : (
               <>
                 <View style={styles.intentRow}>
-                  <MaterialCommunityIcons name={intent.icon} size={20} color={intent.color} />
+                  <Icon name={intent.icon} size={20} color={intent.color} />
                   <Text style={[styles.intent, { color: intent.color }]}>
                     {battle.tells?.[duel.intent] ?? `The enemy ${intent.text}`}
                   </Text>
@@ -82,7 +82,7 @@ export function DuelView({
           {duel.result ? (
             <Pressable onPress={() => onOver(duel.result === 'won')} style={styles.onward} accessibilityRole="button">
               <Text style={styles.onwardText}>See what follows</Text>
-              <MaterialCommunityIcons name="arrow-right" size={18} color="#241a13" />
+              <Icon name="arrow-right" size={18} color="#241a13" />
             </Pressable>
           ) : (
             <>
@@ -192,7 +192,7 @@ function MoveButton({
       style={({ pressed }) => [styles.move, great && styles.moveGreat, !ready && styles.moveResting, pressed && styles.movePressed]}
       accessibilityRole="button"
       accessibilityState={{ disabled: !ready }}>
-      <MaterialCommunityIcons name={icon} size={20} color={great ? '#ffdf9a' : t.accentSoft} />
+      <Icon name={icon} size={20} color={great ? '#ffdf9a' : t.accentSoft} />
       <View style={styles.moveBody}>
         <Text style={styles.moveText}>{label}</Text>
         {great ? <Text style={styles.moveRest}>{ready ? 'Ready' : `Ready in ${rest}`}</Text> : null}

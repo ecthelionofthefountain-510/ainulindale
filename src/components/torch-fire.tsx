@@ -15,9 +15,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { FULL_FIRE } from '@/state/trials';
 
-const GLOW = require('../../assets/glow.png');
 
 /** Width over height of assets/scenes/mordor.webp. */
 const PAINTING = { w: 768, h: 1376 };
@@ -59,7 +59,7 @@ export function TorchFire({ streak }: { streak: number }) {
           { position: 'absolute', left: px(COALS.x - 290), top: py(COALS.y - 52 - 290), width: px(580), aspectRatio: 1 },
           glow,
         ]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff7a1e" />
+        <Glow style={StyleSheet.absoluteFill} color="#ff7a1e" />
       </Animated.View>
       {TONGUES.map((tongue, i) => (
         <Tongue key={i} {...tongue} level={level} lit={lit} />

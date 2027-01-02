@@ -3,12 +3,12 @@
  * coming, the North falling, Dwarves and riders on the move, and one small ring that
  * hardly moves at all. Fills the chart; everything follows from the moment, `at`.
  */
-import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { Building, Built } from '@/components/built';
+import { Glow } from '@/components/glow';
 import { AWAY, Battle, Host, Hosts, Spot } from '@/components/hosts';
 import {
   ANGMAR,
@@ -29,7 +29,6 @@ import {
 } from '@/data/fading';
 import { RINGS } from '@/data/rings';
 
-const GLOW = require('../../assets/glow.png') as number;
 const GATE = require('../../assets/rings/gate.webp') as number;
 const VALLEY = require('../../assets/rings/rivendell.webp') as number;
 const TOWER = require('../../assets/rings/tower.webp') as number;
@@ -241,7 +240,7 @@ function Shade({ from, deep, reach, scale, wait = 0 }: { from: Spot; deep: numbe
   const size = reach * scale;
   return (
     <Animated.View style={[{ position: 'absolute', left: from[0] * scale - size / 2, top: from[1] * scale - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#14060a" />
+      <Glow style={StyleSheet.absoluteFill} color="#14060a" />
     </Animated.View>
   );
 }

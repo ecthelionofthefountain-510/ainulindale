@@ -2,12 +2,12 @@
  * The great shelves of Rivendell: a row of books on dark wood. Take one down and
  * it lies open below, or let the house choose something for you.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { LORE, LORE_COUNT, LoreBook } from '@/data/lore';
 import { AppFonts } from '@/theme/fonts';
@@ -100,7 +100,7 @@ export function LorePanel({ open, onClose }: { open: boolean; onClose: () => voi
           onPress={choose}
           accessibilityRole="button"
           style={({ pressed }) => [styles.button, pressed && { opacity: 0.75 }]}>
-          <MaterialCommunityIcons name="auto-fix" size={18} color="#12282d" />
+          <Icon name="auto-fix" size={18} color="#12282d" />
           <Text style={styles.buttonText}>Choose something for me</Text>
         </Pressable>
       </View>

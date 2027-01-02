@@ -2,11 +2,11 @@
  * The torch: how your trials stand. True answers in a row feed the fire, and one
  * false answer brings it down; below it, the best round at each depth.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { MORDOR_RATIO, TorchFire } from '@/components/torch-fire';
 import { ROUND_LENGTH, TIERS } from '@/data/trials';
@@ -73,7 +73,7 @@ export function TorchPanel({
           onPress={onEnterTrial}
           accessibilityRole="button"
           style={({ pressed }) => [styles.button, pressed && { opacity: 0.75 }]}>
-          <MaterialCommunityIcons name="fire" size={20} color="#fff1ea" />
+          <Icon name="fire" size={20} color="#fff1ea" />
           <Text style={styles.buttonText}>Enter the Trial</Text>
         </Pressable>
 
@@ -91,7 +91,7 @@ export function TorchPanel({
             return (
               <View key={tier.id} style={styles.depth}>
                 <Text style={styles.depthName}>{tier.name}</Text>
-                {flawless ? <MaterialCommunityIcons name="fire" size={17} color={t.accentSoft} /> : null}
+                {flawless ? <Icon name="fire" size={17} color={t.accentSoft} /> : null}
                 <Text style={[styles.depthScore, score === undefined && { color: t.textMuted }]}>
                   {score === undefined ? 'not yet faced' : `${score} / ${total}`}
                 </Text>

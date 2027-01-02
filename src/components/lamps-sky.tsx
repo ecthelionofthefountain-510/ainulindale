@@ -19,9 +19,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { FALL, LAMPS_MOMENTS, LIT, SPRING, UTUMNO, WAR, WEST } from '@/data/lamps';
 
-const GLOW = require('../../assets/glow.png') as number;
 const GREEN = require('../../assets/lamps/spring.webp') as number;
 const BROKEN = require('../../assets/lamps/broken.webp') as number;
 const PIT = require('../../assets/lamps/utumno.webp') as number;
@@ -137,7 +137,7 @@ export function LampsSky({ at, width, height }: { at: number; width: number; hei
 
       <Animated.View style={[StyleSheet.absoluteFill, westStyle]}>
         <View style={disc(0, 0.5 * height, width * 0.9)}>
-          <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ffe9b0" />
+          <Glow style={StyleSheet.absoluteFill} color="#ffe9b0" />
         </View>
         {HOST.map((from, i) => (
           <Traveller key={from} from={from} side={((i * 5) % 7) - 3} walk={walk} width={width} height={height} />
@@ -217,9 +217,9 @@ function Light({
   const at = (d: number) => ({ position: 'absolute' as const, left: -d / 2, top: -d / 2, width: d, height: d });
   return (
     <Animated.View style={[{ position: 'absolute', left: x, top: y, width: 0, height: 0 }, style]}>
-      <Image source={GLOW} style={[at(size * 1.15), { opacity: 0.38 }]} contentFit="fill" tintColor={wash} />
-      <Image source={GLOW} style={[at(size * 0.42), { opacity: 0.9 }]} contentFit="fill" tintColor={color} />
-      <Image source={GLOW} style={at(size * 0.13)} contentFit="fill" tintColor="#ffffff" />
+      <Glow style={[at(size * 1.15), { opacity: 0.38 }]} color={wash} />
+      <Glow style={[at(size * 0.42), { opacity: 0.9 }]} color={color} />
+      <Glow style={at(size * 0.13)} color="#ffffff" />
     </Animated.View>
   );
 }
@@ -231,7 +231,7 @@ function Fire({ war, beat, from, style }: { war: SharedValue<number>; beat: Shar
   });
   return (
     <Animated.View style={[style, flicker]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff5a1e" />
+      <Glow style={StyleSheet.absoluteFill} color="#ff5a1e" />
     </Animated.View>
   );
 }
@@ -244,7 +244,7 @@ function Flood({ ruin, style }: { ruin: SharedValue<number>; style: ViewStyle })
   }));
   return (
     <Animated.View style={[style, spread]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff6a1c" />
+      <Glow style={StyleSheet.absoluteFill} color="#ff6a1c" />
     </Animated.View>
   );
 }
@@ -259,7 +259,7 @@ function Traveller({ from, side, walk, width, height }: { from: number; side: nu
   });
   return (
     <Animated.View style={[styles.traveller, style]}>
-      <Image source={GLOW} style={styles.halo} contentFit="fill" tintColor="#fff0c0" />
+      <Glow style={styles.halo} color="#fff0c0" />
       <View style={styles.spark} />
     </Animated.View>
   );

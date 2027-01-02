@@ -1,8 +1,8 @@
 /** From a land back out to the map of the whole world. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { AppFonts } from '@/theme/fonts';
 
 export function WorldButton() {
@@ -13,7 +13,7 @@ export function WorldButton() {
       style={({ pressed }) => [styles.button, pressed && { opacity: 0.7 }]}
       accessibilityRole="button"
       accessibilityLabel="Back to the whole world">
-      <MaterialCommunityIcons name="earth" size={18} color="#ffe2a0" />
+      <Icon name="earth" size={18} color="#ffe2a0" />
       <Text style={styles.text}>The whole world</Text>
     </Pressable>
   );

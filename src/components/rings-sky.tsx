@@ -3,7 +3,6 @@
  * the rings and where they went, the hosts on the march, and the darkness out of
  * Mordor. Fills the chart; everything follows from the moment, `at`.
  */
-import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -18,10 +17,10 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Building, Built } from '@/components/built';
+import { Glow } from '@/components/glow';
 import { AWAY, Battle, Host, Hosts, Spot } from '@/components/hosts';
 import { ALLIANCE, CUT, FLEET, FORGING, GIFTS, NINE, ONE, PEACE, REALMS, RINGS, RINGS_MOMENTS, SACK, SMITHS, TAKEN, TOWER } from '@/data/rings';
 
-const GLOW = require('../../assets/glow.png') as number;
 const EREGION = require('../../assets/rings/eregion.webp') as number;
 const GATE = require('../../assets/rings/gate.webp') as number;
 const VALLEY = require('../../assets/rings/rivendell.webp') as number;
@@ -245,7 +244,7 @@ export function RingsSky({ at, width, height }: { at: number; width: number; hei
       <Animated.View style={[styles.dim, dimStyle]} />
       <Animated.View
         style={[{ position: 'absolute', left: BARAD_DUR[0] * scale - reach / 2, top: BARAD_DUR[1] * scale - reach / 2, width: reach, height: reach }, shadowStyle]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#14060a" />
+        <Glow style={StyleSheet.absoluteFill} color="#14060a" />
       </Animated.View>
 
       {BATTLES.map((b) => (
@@ -258,7 +257,7 @@ export function RingsSky({ at, width, height }: { at: number; width: number; hei
         <View style={[styles.wave, { left: -width, top: -width, width: width * 2, height: width * 2, borderRadius: width }]} />
       </Animated.View>
       <Animated.View style={[styles.point, { left: MOUNTAIN[0] * scale, top: (MOUNTAIN[1] - 62) * scale }, oneStyle]}>
-        <Image source={GLOW} style={styles.oneLight} contentFit="fill" tintColor="#ffb030" />
+        <Glow style={styles.oneLight} color="#ffb030" />
         <View style={styles.one} />
       </Animated.View>
     </View>

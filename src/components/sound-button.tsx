@@ -1,8 +1,8 @@
 /** Turns the sound of the place on and off. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { HAS_SOUND, setSound, useSound } from '@/state/sound';
 
 export function SoundButton() {
@@ -17,7 +17,7 @@ export function SoundButton() {
       accessibilityState={{ checked: on }}
       aria-checked={on}
       accessibilityLabel="Sounds of Arda">
-      <MaterialCommunityIcons name={on ? 'volume-high' : 'volume-off'} size={17} color={on ? '#ffe2a0' : '#cdbf9f'} />
+      <Icon name={on ? 'volume-high' : 'volume-off'} size={17} color={on ? '#ffe2a0' : '#cdbf9f'} />
     </Pressable>
   );
 }

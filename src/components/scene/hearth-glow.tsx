@@ -2,7 +2,6 @@
  * A warm, breathing pool of firelight for a hearth. Pure light — position it
  * over the fireplace in a scene and let it flicker.
  */
-import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, {
@@ -14,8 +13,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
+
 /** A white spot fading to nothing, tinted to the colour of the fire. */
-const GLOW = require('../../../assets/glow.png');
 
 export function HearthGlow({
   left = '10%',
@@ -42,7 +42,7 @@ export function HearthGlow({
   return (
     <Animated.View
       style={[{ position: 'absolute', left: left as any, top: top as any, width: size, height: size, pointerEvents: 'none' }, breath]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor={color} />
+      <Glow style={StyleSheet.absoluteFill} color={color} />
     </Animated.View>
   );
 }

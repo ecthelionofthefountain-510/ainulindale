@@ -2,12 +2,12 @@
  * Peoples on the move over a map: each host is a handful of lights, and at every moment
  * of the map's line of years it has a place to be. They walk there when the moment comes.
  */
-import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
-const GLOW = require('../../assets/glow.png') as number;
+import { Glow } from '@/components/glow';
+
 
 /** In the painting's own pixels. */
 export type Spot = [number, number];
@@ -55,7 +55,7 @@ export function Battle({ on, wait, beat, x, y, size }: { on: boolean; wait: numb
   });
   return (
     <Animated.View style={[{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff7a30" />
+      <Glow style={StyleSheet.absoluteFill} color="#ff7a30" />
     </Animated.View>
   );
 }
@@ -116,7 +116,7 @@ function Light({ host, i, at, beat, scale, still }: { host: Host; i: number; at:
   const half = host.size / 2;
   return (
     <Animated.View style={[styles.point, style]}>
-      <Image source={GLOW} style={{ position: 'absolute', left: -half, top: -half, width: host.size, height: host.size }} contentFit="fill" tintColor={host.color} />
+      <Glow style={{ position: 'absolute', left: -half, top: -half, width: host.size, height: host.size }} color={host.color} />
       <View style={host.ring ? [styles.ring, { borderColor: host.color }] : [styles.spark, { backgroundColor: host.color }]} />
     </Animated.View>
   );

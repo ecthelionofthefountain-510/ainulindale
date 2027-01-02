@@ -22,9 +22,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Glow } from '@/components/glow';
 import { AppFonts } from '@/theme/fonts';
 
-const GLOW = require('../../assets/glow.png') as number;
 const SHIP = require('../../assets/road/ship.svg') as number;
 const SHORE = require('../../assets/road/shore.svg') as number;
 export const ROAD_ART = [SHIP, SHORE];
@@ -174,7 +174,7 @@ function Scene({ clock, width, height }: { clock: SharedValue<number>; width: nu
         ))}
       </Animated.View>
       <Animated.View style={[{ position: 'absolute', left: -width * 0.5, top: sea - width * 0.55, width: width * 1.1, height: width * 1.1 }, duskStyle]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ffd890" />
+        <Glow style={StyleSheet.absoluteFill} color="#ffd890" />
       </Animated.View>
 
       <Animated.View
@@ -188,10 +188,10 @@ function Scene({ clock, width, height }: { clock: SharedValue<number>; width: nu
       </Animated.View>
 
       <Animated.View style={[{ position: 'absolute', left: -width * 0.45, top: sea - width * 0.45, width: width * 0.9, height: width * 0.9 }, beaconStyle]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#fff3cf" />
+        <Glow style={StyleSheet.absoluteFill} color="#fff3cf" />
       </Animated.View>
       <Animated.View style={[styles.road, { top: sea - 13 }, roadStyle]}>
-        <Image source={GLOW} style={styles.roadGlow} contentFit="fill" tintColor="#fff0c8" />
+        <Glow style={styles.roadGlow} color="#fff0c8" />
         <LinearGradient
           colors={['#ffffff', '#fff3cf', 'rgba(255,240,200,0.75)', 'rgba(255,240,200,0)']}
           locations={[0, 0.45, 0.62, 1]}
@@ -204,7 +204,7 @@ function Scene({ clock, width, height }: { clock: SharedValue<number>; width: nu
       <Animated.View style={[StyleSheet.absoluteFill, dawnStyle]}>
         <LinearGradient colors={['#8fb4d6', '#cfdde0', '#fbe9bf', '#ffdf9c']} locations={[0, 0.3, 0.52, SEA]} style={StyleSheet.absoluteFill} />
         <View style={{ position: 'absolute', left: width / 2 - height * 0.4, top: sea - height * 0.62, width: height * 0.8, height: height * 0.8 }}>
-          <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#fff6d8" />
+          <Glow style={StyleSheet.absoluteFill} color="#fff6d8" />
         </View>
         <Animated.View
           style={[{ position: 'absolute', left: (width - shore) / 2, top: sea - shore * 0.29, width: shore, height: shore * 0.325 }, shoreStyle]}>

@@ -2,10 +2,10 @@
  * The reading chair: the book you are in the middle of, and the road it carries
  * you along. Every page read is a mile from Bag End toward Mount Doom.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { RoadMap } from '@/components/road-map';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { ROAD_LENGTH, whereabouts } from '@/data/road';
@@ -64,7 +64,7 @@ export function ChairPanel({ open, onClose }: { open: boolean; onClose: () => vo
                   onPress={() => setChoosing(true)}
                   accessibilityRole="button"
                   style={({ pressed }) => [styles.primary, pressed && styles.pressed]}>
-                  <MaterialCommunityIcons name="book-open-page-variant" size={19} color="#fbf5e2" />
+                  <Icon name="book-open-page-variant" size={19} color="#fbf5e2" />
                   <Text style={styles.primaryText}>Choose a book</Text>
                 </Pressable>
               </View>
@@ -147,7 +147,7 @@ function Book({ id, onChange }: { id: string; onChange: () => void }) {
         }}
         accessibilityRole="button"
         style={({ pressed }) => [atEnd ? styles.primary : styles.quiet, pressed && styles.pressed]}>
-        <MaterialCommunityIcons name="check" size={18} color={atEnd ? '#fbf5e2' : t.accent} />
+        <Icon name="check" size={18} color={atEnd ? '#fbf5e2' : t.accent} />
         <Text style={atEnd ? styles.primaryText : styles.quietText}>
           {sure && !atEnd ? 'Finished to the last page? Tap again' : 'I have finished it'}
         </Text>
@@ -216,7 +216,7 @@ function Chooser({ onDone }: { onDone: () => void }) {
   return (
     <View>
       <Pressable onPress={onDone} accessibilityRole="button" hitSlop={8} style={styles.back}>
-        <MaterialCommunityIcons name="chevron-left" size={20} color={t.accent} />
+        <Icon name="chevron-left" size={20} color={t.accent} />
         <Text style={styles.changeText}>Back to the chair</Text>
       </Pressable>
       {CATEGORIES.map((c) => (

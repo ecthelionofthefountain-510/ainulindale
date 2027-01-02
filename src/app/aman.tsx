@@ -9,12 +9,14 @@ import { AMAN_ART, AmanSky } from '@/components/aman-sky';
 import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
 import { TimedMap } from '@/components/timed-map';
-import { AMAN_MOMENTS, AMAN_PLACES, AMAN_RATIO, BEYOND } from '@/data/aman';
+import { AMAN_MOMENTS, AMAN_PLACES, AMAN_RATIO, BEYOND, FLIGHT } from '@/data/aman';
 import { PAINTINGS } from '@/data/paintings';
 import { cameByRoad } from '@/state/age';
 import { getRegion } from '@/theme/regions';
 
 const LAST = AMAN_PLACES.filter((p) => p.id === 'tol-eressea');
+
+const THE_ICE = { x: 0.68, y: 0.1, near: 1.6, drop: 0.33 };
 
 export default function AmanScreen() {
   const router = useRouter();
@@ -30,6 +32,9 @@ export default function AmanScreen() {
       painting={PAINTINGS.aman}
       ratio={AMAN_RATIO}
       start={0.45}
+      // Up to the strait in the north, where the last of them go over on foot.
+      look={at === FLIGHT ? 1 : undefined}
+      close={at === FLIGHT ? THE_ICE : undefined}
       title="Aman"
       subtitle={beyond ? 'beyond the circles of the world' : 'the Blessed Realm'}
       moments={AMAN_MOMENTS}

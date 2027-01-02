@@ -2,7 +2,6 @@
  * The Ainulindalë — how the world was sung. It tells itself, verse by verse; press to
  * go on sooner. At its end it opens onto the Valar, and the lands they came down to.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
@@ -10,6 +9,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { MUSIC_ART, MusicSky } from '@/components/music-sky';
 import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
@@ -136,7 +136,7 @@ function Arrow({ icon, label, off, onPress }: { icon: 'chevron-left' | 'chevron-
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: off }}>
-      <MaterialCommunityIcons name={icon} size={28} color="#f2dc9c" />
+      <Icon name={icon} size={28} color="#f2dc9c" />
     </Pressable>
   );
 }

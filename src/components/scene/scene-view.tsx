@@ -7,7 +7,6 @@
  * so it has bleed at the edges; the "living" feel comes from the ambient
  * light overlays, not from tilting the phone.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
@@ -23,6 +22,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Icon } from '@/components/icon';
 import { Painting, Summon } from '@/components/painting';
 import { SoundButton } from '@/components/sound-button';
 import { Painted } from '@/data/paintings';
@@ -164,7 +164,7 @@ export function SceneView({
               style={styles.mapBtn}
               accessibilityRole="button"
               accessibilityLabel="Back to the map of Arda">
-              <MaterialCommunityIcons name="map-outline" size={15} color="#e9dcbc" />
+              <Icon name="map-outline" size={15} color="#e9dcbc" />
               <Text style={styles.mapText}>the map</Text>
             </Pressable>
           </View>

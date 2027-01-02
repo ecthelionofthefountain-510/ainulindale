@@ -1,13 +1,3 @@
-import {
-  CormorantGaramond_500Medium,
-  CormorantGaramond_500Medium_Italic,
-  CormorantGaramond_600SemiBold,
-} from '@expo-google-fonts/cormorant-garamond';
-import {
-  EBGaramond_400Regular,
-  EBGaramond_400Regular_Italic,
-  EBGaramond_500Medium,
-} from '@expo-google-fonts/eb-garamond';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -17,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // First of all, so that it hears the browser's back before the router does.
 import '@/hooks/use-back-guard';
+import { Icon } from '@/components/icon';
 import { JournalProvider } from '@/state/journal';
 import { ReadingProvider } from '@/state/reading';
 import { ReadingDaysProvider } from '@/state/reading-days';
@@ -26,15 +17,19 @@ import { TrialsProvider } from '@/state/trials';
 
 SplashScreen.preventAutoHideAsync();
 
+/** Cut down to the letters in use by scripts/make-fonts.py, and the icons with them. */
+const FONTS = {
+  CormorantGaramond_500Medium: require('../../assets/fonts/CormorantGaramond_500Medium.ttf'),
+  CormorantGaramond_500Medium_Italic: require('../../assets/fonts/CormorantGaramond_500Medium_Italic.ttf'),
+  CormorantGaramond_600SemiBold: require('../../assets/fonts/CormorantGaramond_600SemiBold.ttf'),
+  EBGaramond_400Regular: require('../../assets/fonts/EBGaramond_400Regular.ttf'),
+  EBGaramond_400Regular_Italic: require('../../assets/fonts/EBGaramond_400Regular_Italic.ttf'),
+  EBGaramond_500Medium: require('../../assets/fonts/EBGaramond_500Medium.ttf'),
+  ...Icon.font,
+};
+
 export default function RootLayout() {
-  const [loaded] = useFonts({
-    CormorantGaramond_600SemiBold,
-    CormorantGaramond_500Medium,
-    CormorantGaramond_500Medium_Italic,
-    EBGaramond_400Regular,
-    EBGaramond_500Medium,
-    EBGaramond_400Regular_Italic,
-  });
+  const [loaded] = useFonts(FONTS);
 
   useEffect(() => {
     if (loaded) SplashScreen.hideAsync();

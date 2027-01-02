@@ -3,11 +3,11 @@
  * which has pages of its own; then the three Ages, where pressing one changes the
  * world. A phone has room for three, and draws the older days in from the left.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { type Age, setAge } from '@/state/age';
 import { AppFonts } from '@/theme/fonts';
 
@@ -105,7 +105,7 @@ export function AgesBar({ now }: { now: Age }) {
           style={styles.more}
           accessibilityRole="button"
           accessibilityLabel={older ? 'Before the Ages' : 'The three Ages'}>
-          <MaterialCommunityIcons name={older ? 'chevron-double-left' : 'chevron-double-right'} size={20} color="#e6c27a" />
+          <Icon name={older ? 'chevron-double-left' : 'chevron-double-right'} size={20} color="#e6c27a" />
         </Pressable>
       ) : null}
     </View>

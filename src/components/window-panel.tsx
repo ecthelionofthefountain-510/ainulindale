@@ -2,11 +2,11 @@
  * The round window: the day by the Shire's calendar, what befell on it, and the
  * sky as it stands outside. Look back or ahead a day at a time.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { BAG_END_RATIO, WindowView } from '@/components/window-view';
 import { eventsOn, ourDate, shireDate, shireWeekday } from '@/data/shire-calendar';
@@ -120,7 +120,7 @@ function Turn({ icon, label, onPress }: { icon: 'chevron-left' | 'chevron-right'
       accessibilityRole="button"
       accessibilityLabel={label}
       style={({ pressed }) => [styles.turn, pressed && { opacity: 0.6 }]}>
-      <MaterialCommunityIcons name={icon} size={26} color={t.accent} />
+      <Icon name={icon} size={26} color={t.accent} />
     </Pressable>
   );
 }

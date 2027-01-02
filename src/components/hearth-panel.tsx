@@ -2,11 +2,11 @@
  * The hearth, where the Red Book is kept: save a copy of all you have done here,
  * send it somewhere safe, or read one in again.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon, type IconName } from '@/components/icon';
 import { HearthGlow } from '@/components/scene/hearth-glow';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { BAG_END_RATIO } from '@/components/window-view';
@@ -208,7 +208,7 @@ function Button({
   onPress,
 }: {
   label: string;
-  icon?: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  icon?: IconName;
   strong?: boolean;
   onPress: () => void;
 }) {
@@ -218,7 +218,7 @@ function Button({
       onPress={onPress}
       accessibilityRole="button"
       style={({ pressed }) => [styles.button, strong && styles.buttonStrong, pressed && { opacity: 0.75 }]}>
-      {icon ? <MaterialCommunityIcons name={icon} size={20} color={color} /> : null}
+      {icon ? <Icon name={icon} size={20} color={color} /> : null}
       <Text style={[styles.buttonText, { color }]}>{label}</Text>
     </Pressable>
   );

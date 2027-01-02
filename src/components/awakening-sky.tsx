@@ -19,9 +19,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { AULE, AWAKENINGS, BEOR, DWARVES, EAST, ELVES, FERRY, MARCH, MEN, RIDER, RIVER, SIEGE } from '@/data/awakening';
 
-const GLOW = require('../../assets/glow.png') as number;
 const PIT = require('../../assets/awakening/utumno.webp') as number;
 const ISLE = require('../../assets/awakening/isle.webp') as number;
 export const AWAKENING_ART = [PIT, ISLE];
@@ -142,7 +142,7 @@ export function AwakeningSky({ at, width, height }: { at: number; width: number;
       </Animated.View>
       <Animated.View
         style={[{ position: 'absolute', left: PIT_HEART.x * scale - big, top: PIT_HEART.y * scale - big, width: big * 2, height: big * 2 }, warStyle]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff8a40" />
+        <Glow style={StyleSheet.absoluteFill} color="#ff8a40" />
       </Animated.View>
 
       {FATHERS.map(([x, y], i) => (
@@ -166,7 +166,7 @@ export function AwakeningSky({ at, width, height }: { at: number; width: number;
         <Walker key={`nandor${i}`} i={i} road={RIVER_ROAD} front={south} here={south} beat={beat} scale={scale} color="#a8e88a" />
       ))}
       <Animated.View style={[styles.point, riderStyle]}>
-        <Image source={GLOW} style={styles.riderLight} contentFit="fill" tintColor="#ffffff" />
+        <Glow style={styles.riderLight} color="#ffffff" />
       </Animated.View>
 
       <Animated.View style={[StyleSheet.absoluteFill, dawnStyle]}>
@@ -178,7 +178,7 @@ export function AwakeningSky({ at, width, height }: { at: number; width: number;
         />
       </Animated.View>
       <Animated.View style={[{ position: 'absolute', left: 0.07 * width, top: 0.3 * height }, sunStyle]}>
-        <Image source={GLOW} style={styles.sunlight} contentFit="fill" tintColor="#ffcf5a" />
+        <Glow style={styles.sunlight} color="#ffcf5a" />
         <View style={styles.sunDisc} />
       </Animated.View>
       {WANDERERS.map((i) => (
@@ -198,8 +198,8 @@ function Ember({ x, y, size, forge, beat, order }: { x: number; y: number; size:
   const style = useAnimatedStyle(() => ({ opacity: forge.value * (0.8 + 0.2 * Math.sin((beat.value * 5 + order) * Math.PI * 2)) }));
   return (
     <Animated.View style={[{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff8a2a" />
-      <Image source={GLOW} style={styles.heart} contentFit="fill" tintColor="#fff0c0" />
+      <Glow style={StyleSheet.absoluteFill} color="#ff8a2a" />
+      <Glow style={styles.heart} color="#fff0c0" />
     </Animated.View>
   );
 }
@@ -247,7 +247,7 @@ function Walker({
   });
   return (
     <Animated.View style={[styles.point, style]}>
-      <Image source={GLOW} style={styles.light} contentFit="fill" tintColor={color} />
+      <Glow style={styles.light} color={color} />
       <View style={[styles.spark, { backgroundColor: color }]} />
     </Animated.View>
   );

@@ -3,7 +3,6 @@
  * another chapter, into the tale's battle, or to an ending. The trail is kept, so
  * you can step back, or leave and take the tale up again where you were.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -13,6 +12,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DuelView } from '@/components/duel-view';
+import { Icon } from '@/components/icon';
 import { fetchArt } from '@/components/painting';
 import { SoundButton } from '@/components/sound-button';
 import { ArtKey, TALE_ART } from '@/data/tale-art';
@@ -178,7 +178,7 @@ function Page({
           style={styles.leave}
           accessibilityRole="button"
           accessibilityLabel="Back to the map of Beleriand">
-          <MaterialCommunityIcons name="map-outline" size={15} color="#e9dcbc" />
+          <Icon name="map-outline" size={15} color="#e9dcbc" />
           <Text style={styles.leaveText}>Beleriand</Text>
         </Pressable>
       </SafeAreaView>
@@ -197,7 +197,7 @@ function Choice({ text, onPress, battle, quiet }: { text: string; onPress: () =>
         pressed && styles.choicePressed,
       ]}
       accessibilityRole="button">
-      {battle ? <MaterialCommunityIcons name="sword-cross" size={18} color="#ffd9c2" /> : null}
+      {battle ? <Icon name="sword-cross" size={18} color="#ffd9c2" /> : null}
       <Text style={styles.choiceText}>{text}</Text>
     </Pressable>
   );
@@ -206,7 +206,7 @@ function Choice({ text, onPress, battle, quiet }: { text: string; onPress: () =>
 function Tool({ icon, label, onPress }: { icon: 'arrow-u-left-top' | 'restart'; label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} hitSlop={8} style={styles.tool} accessibilityRole="button">
-      <MaterialCommunityIcons name={icon} size={16} color={t.textMuted} />
+      <Icon name={icon} size={16} color={t.textMuted} />
       <Text style={styles.toolText}>{label}</Text>
     </Pressable>
   );

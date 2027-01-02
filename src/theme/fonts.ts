@@ -1,7 +1,7 @@
 /**
  * Typography for Arda. Cormorant Garamond for display/headings (elegant, high
- * contrast), EB Garamond for body/reading text. Family names match the exports
- * from @expo-google-fonts and are registered in the root layout.
+ * contrast), EB Garamond for body/reading text. The files are made from
+ * @expo-google-fonts by scripts/make-fonts.py, and registered in the root layout.
  */
 
 export const AppFonts = {

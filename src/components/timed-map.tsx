@@ -8,6 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapMarker } from '@/components/map-marker';
@@ -33,6 +34,7 @@ export function TimedMap<P extends MapPlace>({
   ratio,
   start,
   look,
+  close,
   title,
   subtitle,
   moments,
@@ -59,6 +61,9 @@ export function TimedMap<P extends MapPlace>({
   /** What a narrow screen has in its middle at this moment, 0..1 of the chart. The map
    *  goes there when it changes. */
   look?: number;
+  /** A part of the chart to come closer to at this moment: the point, how much closer, and
+   *  how far down the chart's window it is to be seen. */
+  close?: { x: number; y: number; near: number; drop: number };
   title: string;
   subtitle: string;
   moments: Moment[];
@@ -102,6 +107,17 @@ export function TimedMap<P extends MapPlace>({
     aimed.current = look;
   }, [reach, aim, look]);
 
+  const near = close?.near ?? 1;
+  const camera = useSharedValue({ x: 0, y: 0, near: 1 });
+  const camX = close ? (0.5 - close.x) * near * width : 0;
+  const camY = close ? (close.drop - 0.5 - (close.y - 0.5) * near) * height : 0;
+  useEffect(() => {
+    camera.value = withTiming({ x: camX, y: camY, near }, { duration: 2600, easing: Easing.inOut(Easing.cubic) });
+  }, [camX, camY, near, camera]);
+  const closer = useAnimatedStyle(() => ({
+    transform: [{ translateX: camera.value.x }, { translateY: camera.value.y }, { scale: camera.value.near }],
+  }));
+
   const after = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (open || !after.current) return;
@@ -133,28 +149,31 @@ export function TimedMap<P extends MapPlace>({
           showsHorizontalScrollIndicator={false}
           onContentSizeChange={() => chart.current?.scrollTo({ x: aim, animated: false })}>
           <View style={{ width, height, overflow: 'hidden' }}>
-            <Painting of={painting} fit="fill" onReady={onReady} />
-            {scene(width, height)}
+            <Animated.View style={[StyleSheet.absoluteFill, closer]}>
+              <Painting of={painting} fit="fill" onReady={onReady} />
+              {scene(width, height)}
+              {places.map((p) => (
+                <MapMarker
+                  key={p.id}
+                  name={p.name}
+                  glow={p.glow}
+                  x={p.x}
+                  y={p.y}
+                  nameAbove={p.nameAbove}
+                  size={1 / near}
+                  onEnter={() => {
+                    setPlace(p);
+                    onPlace?.(p);
+                    setOpen(true);
+                  }}
+                />
+              ))}
+            </Animated.View>
             <LinearGradient
               colors={['rgba(236,214,174,0.95)', 'rgba(236,214,174,0.6)', 'rgba(236,214,174,0)']}
               locations={[0, 0.6, 1]}
               style={styles.headerScrim}
             />
-            {places.map((p) => (
-              <MapMarker
-                key={p.id}
-                name={p.name}
-                glow={p.glow}
-                x={p.x}
-                y={p.y}
-                nameAbove={p.nameAbove}
-                onEnter={() => {
-                  setPlace(p);
-                  onPlace?.(p);
-                  setOpen(true);
-                }}
-              />
-            ))}
           </View>
         </ScrollView>
       ) : null}

@@ -68,7 +68,7 @@ export const AMAN_MOMENTS: (Moment & { shadow: number })[] = [
   {
     when: 'Y.T. 1495',
     title: 'The Flight of the Noldor',
-    text: 'By torchlight Fëanor leads his people north along the coast, to win back the jewels. Behind them lies blood on the quays of Alqualondë.',
+    text: 'Fëanor takes the ships of the Teleri with bloodshed, sails, and burns them on the far shore. Fingolfin sees the fire, and leads his people over the ice on foot.',
     shadow: 0.68,
   },
   {

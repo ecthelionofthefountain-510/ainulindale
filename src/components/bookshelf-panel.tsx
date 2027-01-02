@@ -5,7 +5,6 @@
  * right page lists its works, and tapping a title marks it read. Swipe (or use
  * the corner chevrons) to turn the page. Same data and persistence as before.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -19,6 +18,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Icon } from '@/components/icon';
 import { Sheet } from '@/components/sheet';
 import { CATEGORIES, TOTAL_WORKS, Work, WORKS } from '@/data/works';
 import { useReading } from '@/state/reading';
@@ -48,7 +48,7 @@ function WorkRow({ work }: { work: Work }) {
       accessibilityRole="checkbox"
       accessibilityState={{ checked: read }}
       accessibilityLabel={work.title}>
-      <MaterialCommunityIcons
+      <Icon
         name={read ? 'circle-slice-8' : 'circle-outline'}
         size={16}
         color={read ? GREEN : '#b9a877'}
@@ -239,7 +239,7 @@ export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () =
         </View>
       }>
       <Pressable onPress={onClose} style={styles.close} accessibilityRole="button" accessibilityLabel="Close">
-        <MaterialCommunityIcons name="close" size={18} color="#f2e6c8" />
+        <Icon name="close" size={18} color="#f2e6c8" />
       </Pressable>
 
       <GestureDetector gesture={pan}>
@@ -282,7 +282,7 @@ export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () =
           style={styles.chevron}
           accessibilityRole="button"
           accessibilityLabel="Previous page">
-          <MaterialCommunityIcons name="chevron-left" size={22} color={page === 0 ? '#c8b090' : INK} />
+          <Icon name="chevron-left" size={22} color={page === 0 ? '#c8b090' : INK} />
         </Pressable>
         <View style={styles.dots}>
           {Array.from({ length: pageCount }).map((_, i) => (
@@ -295,7 +295,7 @@ export function BookshelfPanel({ open, onClose }: { open: boolean; onClose: () =
           style={styles.chevron}
           accessibilityRole="button"
           accessibilityLabel="Next page">
-          <MaterialCommunityIcons name="chevron-right" size={22} color={page === pageCount - 1 ? '#c8b090' : INK} />
+          <Icon name="chevron-right" size={22} color={page === pageCount - 1 ? '#c8b090' : INK} />
         </Pressable>
       </View>
     </Sheet>

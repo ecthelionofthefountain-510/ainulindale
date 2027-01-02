@@ -5,7 +5,6 @@
  * scene). Panels supply the header and the body; `SheetHeader` is the standard
  * grip + title + close row for the regions' sheets.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ReactNode, useEffect, useMemo } from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, useWindowDimensions, View, ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -19,6 +18,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Icon } from '@/components/icon';
 import { useBackGuard } from '@/hooks/use-back-guard';
 import { AppFonts } from '@/theme/fonts';
 import { RegionTheme } from '@/theme/regions';
@@ -146,7 +146,7 @@ export function SheetHeader({
           style={[styles.close, { backgroundColor: theme.surfaceAlt }]}
           accessibilityRole="button"
           accessibilityLabel="Close">
-          <MaterialCommunityIcons name="close" size={20} color={accent} />
+          <Icon name="close" size={20} color={accent} />
         </Pressable>
       </View>
     </View>

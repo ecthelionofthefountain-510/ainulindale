@@ -5,7 +5,6 @@
  * Beleriand sinks, Númenor rises and is drowned, and Aman fades out of the world.
  * Tap a land or a place and you dive down into it.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -24,6 +23,7 @@ import Animated, {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AgesBar } from '@/components/ages-bar';
+import { Icon } from '@/components/icon';
 import { MapMarker } from '@/components/map-marker';
 import { fetchArt, Painting, Summon } from '@/components/painting';
 import { SoundCorner } from '@/components/sound-button';
@@ -227,7 +227,7 @@ export default function WorldScreen() {
         <Text style={styles.greeting}>Mae govannen</Text>
         <Text style={styles.subtitle}>{WORLD_WORDS[age]}</Text>
         <View style={styles.seal}>
-          <MaterialCommunityIcons name="book-open-page-variant" size={13} color="#5a3320" />
+          <Icon name="book-open-page-variant" size={13} color="#5a3320" />
           <Text style={styles.sealText}>
             {readCount} of {TOTAL_WORKS} works read
           </Text>
@@ -266,7 +266,7 @@ function Tale({ name, onPress }: { name: string; onPress: () => void }) {
       style={({ pressed }) => [styles.closer, pressed && { opacity: 0.7 }]}
       accessibilityRole="button"
       accessibilityLabel={name}>
-      {narrow ? null : <MaterialCommunityIcons name="ring" size={15} color="#f0dcae" />}
+      {narrow ? null : <Icon name="ring" size={15} color="#f0dcae" />}
       <Text style={styles.closerText}>{name}</Text>
     </Pressable>
   );
@@ -284,7 +284,7 @@ function Edge({ side, onPress }: { side: 'left' | 'right'; onPress: () => void }
       style={[styles.edge, side === 'left' ? { left: 6 } : { right: 6 }]}
       accessibilityRole="button"
       accessibilityLabel={side === 'left' ? 'Look west' : 'Look east'}>
-      <MaterialCommunityIcons name={side === 'left' ? 'chevron-left' : 'chevron-right'} size={22} color="#f4e6c4" />
+      <Icon name={side === 'left' ? 'chevron-left' : 'chevron-right'} size={22} color="#f4e6c4" />
     </Pressable>
   );
 }

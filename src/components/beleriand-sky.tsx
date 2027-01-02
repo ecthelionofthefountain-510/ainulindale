@@ -4,10 +4,12 @@
  * takes it all. Fills the chart; everything follows from the moment, `at`.
  */
 import { Image } from 'expo-image';
+import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, SharedValue, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, Easing, SharedValue, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { AWAY, Battle, Host, Hosts, Spot } from '@/components/hosts';
 import {
   BELERIAND,
@@ -32,7 +34,6 @@ import {
   WRATH,
 } from '@/data/beleriand';
 
-const GLOW = require('../../assets/glow.png') as number;
 /** The sea, higher each time. */
 const SEAS = [
   require('../../assets/first-age/sea/low.webp') as number,
@@ -320,11 +321,17 @@ export function BeleriandSky({ at, width, height }: { at: number; width: number;
   const still = useReducedMotion();
   const beat = useSharedValue(0.2);
   const shadow = useSharedValue(BELERIAND_MOMENTS[at].shadow);
+  /** Not while a tale lies open on top of the map. */
+  const seen = useIsFocused();
   const night = useSharedValue(at < MOONRISE ? 1 : 0);
 
   useEffect(() => {
-    if (!still) beat.value = withRepeat(withTiming(1.2, { duration: 9000, easing: Easing.linear }), -1, false);
-  }, [beat, still]);
+    if (still || !seen) return;
+    // All over again each time, or what is left of an interrupted beat would be the loop.
+    beat.value = 0.2;
+    beat.value = withRepeat(withTiming(1.2, { duration: 9000, easing: Easing.linear }), -1, false);
+    return () => cancelAnimation(beat);
+  }, [beat, still, seen]);
   useEffect(() => {
     shadow.value = withTiming(BELERIAND_MOMENTS[at].shadow, { duration: still ? 300 : 2400 });
     // It grows lighter when the Moon is up, and light when the Sun is.
@@ -353,7 +360,7 @@ export function BeleriandSky({ at, width, height }: { at: number; width: number;
       <Girdle on={at >= FIRST && at < DORIATH} late={at === FIRST} beat={beat} scale={scale} />
       <Animated.View
         style={[{ position: 'absolute', left: GATE[0] * scale - reach / 2, top: GATE[1] * scale - reach / 2, width: reach, height: reach }, shadowStyle]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#14060a" />
+        <Glow style={StyleSheet.absoluteFill} color="#14060a" />
       </Animated.View>
 
       {BATTLES.map((b) => (
@@ -384,7 +391,7 @@ function Ashes({ here, late, box }: { here: boolean; late: boolean; box: { left:
   const style = useAnimatedStyle(() => ({ opacity: 0.85 * burnt.value }));
   return (
     <Animated.View style={[{ position: 'absolute', ...box }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#170d09" />
+      <Glow style={StyleSheet.absoluteFill} color="#170d09" />
     </Animated.View>
   );
 }

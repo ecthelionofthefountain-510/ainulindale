@@ -4,9 +4,9 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { asPicture, carve } from '@/data/runes';
 
-const GLOW = require('../../assets/glow.png');
 const px = (n: number): `${number}%` => `${(n / 768) * 100}%`;
 const py = (n: number): `${number}%` => `${(n / 1376) * 100}%`;
 
@@ -30,8 +30,8 @@ export function MoriaHall({ carving, stirred }: { carving: string; stirred: numb
   return (
     <View style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }]}>
       <Animated.View style={[StyleSheet.absoluteFill, glow]}>
-        <Image source={GLOW} style={styles.wide} contentFit="fill" tintColor="#d8340c" />
-        <Image source={GLOW} style={styles.near} contentFit="fill" tintColor="#ff9a3c" />
+        <Glow style={styles.wide} color="#d8340c" />
+        <Glow style={styles.near} color="#ff9a3c" />
       </Animated.View>
       {svg ? <Image source={asPicture(svg)} style={styles.face} contentFit="contain" /> : null}
     </View>

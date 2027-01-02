@@ -3,12 +3,12 @@
  * flowers to the tree in the Court of the Fountain; miss a day and it stands
  * bare again, though the longest flowering is remembered.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Blossoms, MINAS_TIRITH_RATIO } from '@/components/blossoms';
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { FULL_BLOOM } from '@/data/white-tree';
 import { shiftDay, useReadingDays } from '@/state/reading-days';
@@ -69,7 +69,7 @@ export function WhiteTreePanel({ open, onClose }: { open: boolean; onClose: () =
           accessibilityState={{ selected: readToday }}
           accessibilityLabel={readToday ? 'Read today. Tap to undo' : 'I have read today'}
           style={({ pressed }) => [styles.button, readToday && styles.buttonDone, pressed && { opacity: 0.75 }]}>
-          <MaterialCommunityIcons
+          <Icon
             name={readToday ? 'check' : 'book-open-page-variant'}
             size={20}
             color={readToday ? t.accent : '#1a2036'}
@@ -90,7 +90,7 @@ export function WhiteTreePanel({ open, onClose }: { open: boolean; onClose: () =
                 accessible
                 accessibilityLabel={`${day === today ? 'Today' : day}: ${read ? 'read' : 'not read'}`}>
                 <View style={[styles.dayDot, read && styles.dayRead, day === today && styles.dayToday]}>
-                  {read ? <MaterialCommunityIcons name="flower" size={18} color={t.accent} /> : null}
+                  {read ? <Icon name="flower" size={18} color={t.accent} /> : null}
                 </View>
                 <Text style={[styles.dayName, day === today && { color: t.text }]}>{weekdayOf(day)}</Text>
               </View>

@@ -1,9 +1,9 @@
 /** The carving stone: write something, and see it in the runes of Thrór's map. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { ALPHABET, asPicture, carve, hasRunes, signPicture } from '@/data/runes';
 import { changeMoria, MOST_LETTERS, useMoria } from '@/state/moria';
@@ -64,7 +64,7 @@ export function RunesPanel({ open, onClose }: { open: boolean; onClose: () => vo
         />
         {CAN_PICTURE && some ? (
           <Pressable onPress={keep} style={({ pressed }) => [styles.keep, pressed && { opacity: 0.7 }]} accessibilityRole="button">
-            <MaterialCommunityIcons name="image-outline" size={18} color={t.accent} />
+            <Icon name="image-outline" size={18} color={t.accent} />
             <Text style={styles.keepText}>Keep as a picture</Text>
           </Pressable>
         ) : null}

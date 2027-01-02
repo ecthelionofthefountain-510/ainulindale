@@ -3,7 +3,6 @@
  * questions darken as you rise, and the Eye opens while you think. One false
  * answer, or its full gaze, and you fall.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -16,6 +15,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { TowerEye } from '@/components/tower-eye';
 import { CLIMB_FLOORS, ClimbTrial, dealClimb } from '@/data/trials';
@@ -139,7 +139,7 @@ export function TowerPanel({ open, onClose }: { open: boolean; onClose: () => vo
               <TowerView crop={STRIP} style={styles.strip} gaze={gaze} floor={floor} best={tower} />
               <View style={styles.ask}>
                 <View style={styles.clock}>
-                  <MaterialCommunityIcons name="eye" size={18} color={left <= 5 ? '#ff7a4a' : t.accentSoft} />
+                  <Icon name="eye" size={18} color={left <= 5 ? '#ff7a4a' : t.accentSoft} />
                   <Text style={[styles.clockText, left <= 5 && { color: '#ff7a4a' }]}>
                     {phase === 'right' ? 'Unseen' : left <= 5 ? `It turns to you · ${left}` : `${left} seconds`}
                   </Text>
@@ -159,7 +159,7 @@ export function TowerPanel({ open, onClose }: { open: boolean; onClose: () => vo
                     accessibilityLabel={opt}
                     style={[styles.option, right && styles.optionRight]}>
                     <Text style={[styles.optionText, right && { color: '#eafbe0' }]}>{opt}</Text>
-                    {right ? <MaterialCommunityIcons name="chevron-double-up" size={20} color="#eafbe0" /> : null}
+                    {right ? <Icon name="chevron-double-up" size={20} color="#eafbe0" /> : null}
                   </Pressable>
                 );
               })}
@@ -201,7 +201,7 @@ export function TowerPanel({ open, onClose }: { open: boolean; onClose: () => vo
               onPress={climb}
               accessibilityRole="button"
               style={({ pressed }) => [styles.button, pressed && { opacity: 0.75 }]}>
-              <MaterialCommunityIcons name="stairs-up" size={20} color="#fff1ea" />
+              <Icon name="stairs-up" size={20} color="#fff1ea" />
               <Text style={styles.buttonText}>{phase === 'foot' ? 'Begin the climb' : 'Climb again'}</Text>
             </Pressable>
           </>

@@ -3,13 +3,13 @@
  * The deploy also saves this page as 404.html, which is what GitHub Pages serves
  * for an address it does not know.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { TALE_ART } from '@/data/tale-art';
 import { AppFonts } from '@/theme/fonts';
 
@@ -33,7 +33,7 @@ export default function NotFoundScreen() {
           onPress={() => router.replace('/')}
           style={({ pressed }) => [styles.button, pressed && { opacity: 0.75 }]}
           accessibilityRole="button">
-          <MaterialCommunityIcons name="map-outline" size={19} color="#ffe2a0" />
+          <Icon name="map-outline" size={19} color="#ffe2a0" />
           <Text style={styles.buttonText}>Find the way back</Text>
         </Pressable>
       </View>

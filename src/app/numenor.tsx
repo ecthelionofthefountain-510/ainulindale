@@ -2,13 +2,13 @@
  * Númenor — the map of the Second Age. Draw the line of years along and the shadow
  * grows over the isle, until the wave comes.
  */
-import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { Downfall, DOWNFALL_ART, NineShips } from '@/components/downfall';
+import { Glow } from '@/components/glow';
 import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { TimedMap } from '@/components/timed-map';
@@ -17,7 +17,6 @@ import { PAINTINGS } from '@/data/paintings';
 import { REALMS } from '@/data/rings';
 import { getRegion } from '@/theme/regions';
 
-const GLOW = require('../../assets/glow.png') as number;
 /** Armenelos by the light of its temple. */
 const BURNING = ISLE_PLACES.map((p) => (p.id === 'armenelos' ? { ...p, glow: '#ff5a2a' } : p));
 
@@ -76,7 +75,7 @@ export default function NumenorScreen() {
       scene={(width, height) => (
         <>
           <Animated.View style={[styles.temple, { width: width * 0.3, height: width * 0.3 }, fireStyle]}>
-            <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff4a12" />
+            <Glow style={StyleSheet.absoluteFill} color="#ff4a12" />
           </Animated.View>
           <Downfall tide={tide} width={width} height={height} />
           <NineShips away={away} width={width} height={height} />

@@ -1,8 +1,8 @@
 /** A line of years to draw a finger along; it stops at each of the moments. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRef, useState } from 'react';
 import { GestureResponderEvent, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { AppFonts } from '@/theme/fonts';
 
 export function YearSlider({
@@ -90,7 +90,7 @@ function Arrow({ icon, label, off, color, onPress }: { icon: 'chevron-left' | 'c
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: off }}>
-      <MaterialCommunityIcons name={icon} size={28} color={color} />
+      <Icon name={icon} size={28} color={color} />
     </Pressable>
   );
 }

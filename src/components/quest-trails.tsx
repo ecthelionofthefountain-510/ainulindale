@@ -3,7 +3,6 @@
  * walk it, and a mark where they are; the beacons of Gondor; the fires of Moria,
  * the Pelennor, the north, Mount Doom and the Shire; and the light over the city at the wedding. Fills the chart; everything follows from the moment, `at`.
  */
-import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -19,9 +18,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
 import { BEACON_HILLS, BEACONS, BYWATER, DOOM, MORIA, PELENNOR, QUEST, Trail, trailOf, Traveller, TRAVELLERS, WEDDING } from '@/data/quest';
 
-const GLOW = require('../../assets/glow.png') as number;
 
 /** How long they take from one moment to another, in ms. */
 export const WALK = 2400;
@@ -178,8 +177,8 @@ function Fire({ lit, delay, x, y, size, color = '#ff7a1c' }: { lit: boolean; del
   const style = useAnimatedStyle(() => ({ opacity: light.value * flicker.value, transform: [{ scale: 0.6 + 0.4 * light.value }] }));
   return (
     <Animated.View style={[{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor={color} />
-      <Image source={GLOW} style={styles.heart} contentFit="fill" tintColor="#fff0b0" />
+      <Glow style={StyleSheet.absoluteFill} color={color} />
+      <Glow style={styles.heart} color="#fff0b0" />
     </Animated.View>
   );
 }
@@ -196,8 +195,8 @@ function Eruption({ lit, x, y, size }: { lit: boolean; x: number; y: number; siz
   }));
   return (
     <Animated.View style={[{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
-      <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff5a14" />
-      <Image source={GLOW} style={styles.heart} contentFit="fill" tintColor="#ffe08a" />
+      <Glow style={StyleSheet.absoluteFill} color="#ff5a14" />
+      <Glow style={styles.heart} color="#ffe08a" />
     </Animated.View>
   );
 }

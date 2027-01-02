@@ -1,7 +1,7 @@
 /** On to what comes next in the tale of Arda. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { AppFonts } from '@/theme/fonts';
 
 export function NextButton({ to, onPress }: { to: string; onPress: () => void }) {
@@ -12,7 +12,7 @@ export function NextButton({ to, onPress }: { to: string; onPress: () => void })
       accessibilityRole="button"
       accessibilityLabel={`On to ${to}`}>
       <Text style={styles.text}>{to}</Text>
-      <MaterialCommunityIcons name="arrow-right" size={18} color="#2e1c0f" />
+      <Icon name="arrow-right" size={18} color="#2e1c0f" />
     </Pressable>
   );
 }

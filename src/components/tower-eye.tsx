@@ -6,8 +6,9 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
+import { Glow } from '@/components/glow';
+
 const EYE = require('../../assets/eye.webp');
-const GLOW = require('../../assets/glow.png');
 
 /** assets/scenes/mordor.webp, and where the Eye and its light sit in it, in its pixels. */
 const PAINTING = { w: 768, h: 1376 };
@@ -34,7 +35,7 @@ export function TowerEye({ gaze }: { gaze: SharedValue<number> }) {
           { position: 'absolute', left: px(EYE_AT.x - LIGHT / 2), top: py(EYE_AT.y - LIGHT / 2), width: px(LIGHT), aspectRatio: 1 },
           light,
         ]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor="#ff5010" />
+        <Glow style={StyleSheet.absoluteFill} color="#ff5010" />
       </Animated.View>
       <Animated.View
         style={[

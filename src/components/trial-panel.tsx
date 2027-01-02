@@ -5,10 +5,10 @@
  * and Rivendell's Compendium, so every region shares one shape. Real state: score
  * and progress, with a judgement at the end.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { dealTrials, ROUND_LENGTH, TIERS, Trial, TrialTier } from '@/data/trials';
 import { useTrials } from '@/state/trials';
@@ -121,21 +121,21 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
                     {it.level} · {total} questions
                   </Text>
                 </View>
-                {kept === total ? <MaterialCommunityIcons name="fire" size={20} color={t.accentSoft} /> : null}
+                {kept === total ? <Icon name="fire" size={20} color={t.accentSoft} /> : null}
                 <View style={styles.tierBest}>
                   <Text style={[styles.tierScore, kept === undefined && { color: t.textMuted }]}>
                     {kept === undefined ? '–' : `${kept} / ${total}`}
                   </Text>
                   <Text style={styles.tierBestWord}>{kept === undefined ? 'not faced' : 'your best'}</Text>
                 </View>
-                <MaterialCommunityIcons name="chevron-right" size={22} color={t.accentSoft} />
+                <Icon name="chevron-right" size={22} color={t.accentSoft} />
               </Pressable>
             );
           })}
         </ScrollView>
       ) : done ? (
         <View style={styles.result}>
-          <MaterialCommunityIcons name="fire" size={40} color={t.accent} />
+          <Icon name="fire" size={40} color={t.accent} />
           <Text style={styles.resultScore}>
             {score} / {deck.length}
           </Text>
@@ -145,7 +145,7 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
           </Text>
           {streak > 0 ? <Text style={styles.resultStreak}>The torch burns: {streak} right in a row</Text> : null}
           <Pressable onPress={() => begin(tier)} style={styles.primaryBtn} accessibilityRole="button">
-            <MaterialCommunityIcons name="restart" size={18} color="#f2ddd4" />
+            <Icon name="restart" size={18} color="#f2ddd4" />
             <Text style={styles.primaryText}>Face it again</Text>
           </Pressable>
           <Pressable onPress={() => setTier(null)} style={styles.secondaryBtn} accessibilityRole="button">
@@ -190,9 +190,9 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
                   accessibilityLabel={opt}>
                   <Text style={[styles.optionText, { color }]}>{opt}</Text>
                   {answered && isAnswer ? (
-                    <MaterialCommunityIcons name="check" size={18} color="#eafbe0" />
+                    <Icon name="check" size={18} color="#eafbe0" />
                   ) : answered && isPicked ? (
-                    <MaterialCommunityIcons name="close" size={18} color="#fbe0da" />
+                    <Icon name="close" size={18} color="#fbe0da" />
                   ) : null}
                 </Pressable>
               );
@@ -203,7 +203,7 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
 
           {answered ? (
             <View style={styles.torch}>
-              <MaterialCommunityIcons name="fire" size={18} color={streak > 0 ? t.accentSoft : t.textMuted} />
+              <Icon name="fire" size={18} color={streak > 0 ? t.accentSoft : t.textMuted} />
               <Text style={[styles.torchText, streak === 0 && { color: t.textMuted }]}>
                 {streak > 0 ? `${streak} right in a row` : 'The torch burns low'}
               </Text>
@@ -213,7 +213,7 @@ export function TrialPanel({ open, onClose }: { open: boolean; onClose: () => vo
           {answered ? (
             <Pressable onPress={next} style={styles.primaryBtn} accessibilityRole="button">
               <Text style={styles.primaryText}>{isLast ? 'See your judgement' : 'Next trial'}</Text>
-              <MaterialCommunityIcons name="arrow-right" size={18} color="#f2ddd4" />
+              <Icon name="arrow-right" size={18} color="#f2ddd4" />
             </Pressable>
           ) : null}
         </ScrollView>

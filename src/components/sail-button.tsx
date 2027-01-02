@@ -1,7 +1,7 @@
 /** Over the sea to another map. */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { AppFonts } from '@/theme/fonts';
 
 export function SailButton({ to, way, onPress }: { to: string; way: 'west' | 'east'; onPress: () => void }) {
@@ -11,7 +11,7 @@ export function SailButton({ to, way, onPress }: { to: string; way: 'west' | 'ea
       style={({ pressed }) => [styles.button, pressed && { opacity: 0.7 }]}
       accessibilityRole="button"
       accessibilityLabel={`Sail ${way} to ${to}`}>
-      <MaterialCommunityIcons name="sail-boat" size={18} color="#f0dcae" />
+      <Icon name="sail-boat" size={18} color="#f0dcae" />
       <Text style={styles.text}>
         Sail to {to}
       </Text>

@@ -2,10 +2,11 @@
  * The end of Númenor: the great wave going over the chart from the west, leaving
  * nothing but sea behind it. Fills the chart; `tide` (0..1) is how far it has come.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated';
+
+import { Icon } from '@/components/icon';
 
 const SEA = require('../../assets/numenor/drowned.webp') as number;
 const WAVE = require('../../assets/numenor/wave.webp') as number;
@@ -50,7 +51,7 @@ export function NineShips({ away, width, height }: { away: SharedValue<number>; 
     <Animated.View style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }, style]}>
       {FLEET.map(([x, y]) => (
         <View key={y} style={{ position: 'absolute', left: x * width - 9, top: y * height - 9 }}>
-          <MaterialCommunityIcons name="sail-boat" size={18} color="#f6ecd0" />
+          <Icon name="sail-boat" size={18} color="#f6ecd0" />
         </View>
       ))}
     </Animated.View>

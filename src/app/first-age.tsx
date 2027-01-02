@@ -3,13 +3,13 @@
  * years along and the war goes over the land, until the sea does. A place opens a
  * sheet with what it has come to, and the heroes whose tales begin there.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BELERIAND_ART, BeleriandSky } from '@/components/beleriand-sky';
+import { Icon } from '@/components/icon';
 import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { SailButton } from '@/components/sail-button';
@@ -110,8 +110,8 @@ function HeroCard({ hero, onPress }: { hero: HeroId; onPress: () => void }) {
         <Text style={styles.cardEpithet}>{tale.epithet}</Text>
         <Text style={styles.cardStatus}>{status}</Text>
       </View>
-      {won ? <MaterialCommunityIcons name="sword-cross" size={18} color={t.accent} /> : null}
-      {finished ? <MaterialCommunityIcons name="check-decagram" size={20} color={t.accent} /> : null}
+      {won ? <Icon name="sword-cross" size={18} color={t.accent} /> : null}
+      {finished ? <Icon name="check-decagram" size={20} color={t.accent} /> : null}
     </Pressable>
   );
 }

@@ -21,6 +21,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Glow } from '@/components/glow';
 import { NextButton } from '@/components/next-button';
 import { fetchArt } from '@/components/painting';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
@@ -31,7 +32,6 @@ import { Order, Power, SKIES, Sky } from '@/data/valar';
 import { AppFonts } from '@/theme/fonts';
 import { getRegion } from '@/theme/regions';
 
-const GLOW = require('../../assets/glow.png') as number;
 const t = getRegion('ainur');
 const GROUND = '#0b1029';
 
@@ -214,8 +214,8 @@ function Star({ power, order, x, y, beat, onPress }: { power: Power; order: numb
       accessibilityRole="button"
       accessibilityLabel={`${power.name}, ${power.tagline}`}>
       <Animated.View style={[{ position: 'absolute', left: 42 - size / 2, top: 24 - size / 2, width: size, height: size }, styles.quiet, glow]}>
-        <Image source={GLOW} style={StyleSheet.absoluteFill} contentFit="fill" tintColor={power.glow} />
-        <Image source={GLOW} style={styles.core} contentFit="fill" tintColor="#ffffff" />
+        <Glow style={StyleSheet.absoluteFill} color={power.glow} />
+        <Glow style={styles.core} color="#ffffff" />
       </Animated.View>
       <Text style={styles.name}>{power.name}</Text>
     </Pressable>

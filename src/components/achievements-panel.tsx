@@ -4,9 +4,9 @@
  * tales of the First Age, in the trials of Mordor and at the Doors of Durin. Slides up like
  * the other regions' sheets so Gondor belongs to the same app.
  */
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Icon, type IconName } from '@/components/icon';
 import { regionSheetStyle, Sheet, SheetHeader } from '@/components/sheet';
 import { CLIMB_FLOORS } from '@/data/trials';
 import { RIVENDELL_MILE, ROAD_LENGTH } from '@/data/road';
@@ -42,7 +42,7 @@ interface Deeds {
 }
 
 interface Achievement {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  icon: IconName;
   title: string;
   detail: string;
   unlocked: (deeds: Deeds) => boolean;
@@ -105,7 +105,7 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
           return (
             <View key={a.title} style={[styles.card, done && { borderColor: t.accent }]}>
               <View style={[styles.iconWrap, { backgroundColor: done ? `${t.accent}22` : t.surfaceAlt }]}>
-                <MaterialCommunityIcons
+                <Icon
                   name={done ? a.icon : 'lock-outline'}
                   size={24}
                   color={done ? t.accent : t.textMuted}
@@ -115,7 +115,7 @@ export function AchievementsPanel({ open, onClose }: { open: boolean; onClose: (
                 <Text style={[styles.cardTitle, { color: done ? t.text : t.textMuted }]}>{a.title}</Text>
                 <Text style={styles.cardDetail}>{a.detail}</Text>
               </View>
-              {done ? <MaterialCommunityIcons name="check-decagram" size={20} color={t.accent} /> : null}
+              {done ? <Icon name="check-decagram" size={20} color={t.accent} /> : null}
             </View>
           );
         })}
